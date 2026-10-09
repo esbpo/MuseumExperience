@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dv1ehgaxvqsbr"]
 
+[ext_resource type="Texture2D" uid="uid://dte7p0owuohlc" path="res://Assets/Resources/Textures/floor_basic.png" id="1_d5wov"]
 [ext_resource type="PackedScene" uid="uid://cgg7dkvphv6js" path="res://Assets/Scenes/Components/vr_player.tscn" id="1_redv6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_redv6"]
@@ -13,8 +14,23 @@ sky = SubResource("Sky_n5eui")
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_epa72"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_epa72"]
+albedo_texture = ExtResource("1_d5wov")
+albedo_texture_force_srgb = true
+uv1_triplanar = true
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_n5eui"]
 size = Vector2(1000, 1000)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_epa72"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_n5eui"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_epa72"]
+size = Vector3(0.2, 0.2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n5eui"]
+size = Vector3(0.2, 0.2, 0.2)
 
 [node name="ComponentTestArea" type="Node3D" unique_id=179771540]
 
@@ -30,6 +46,25 @@ transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.70710
 shape = SubResource("WorldBoundaryShape3D_epa72")
 
 [node name="FloorMesh" type="MeshInstance3D" parent="Floor" unique_id=475837979]
+material_override = SubResource("StandardMaterial3D_epa72")
 mesh = SubResource("PlaneMesh_n5eui")
 
 [node name="VrPlayer" parent="." unique_id=1376952339 instance=ExtResource("1_redv6")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1925383359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12343967, 0, -1.1933794)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=927553340]
+mesh = SubResource("CylinderMesh_epa72")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1469568434]
+shape = SubResource("CylinderShape3D_n5eui")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1622502270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -1.2)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=1017083153]
+mesh = SubResource("BoxMesh_epa72")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=341519671]
+shape = SubResource("BoxShape3D_n5eui")

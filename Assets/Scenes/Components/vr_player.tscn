@@ -1,12 +1,22 @@
 [gd_scene format=3 uid="uid://cgg7dkvphv6js"]
 
 [ext_resource type="Script" uid="uid://b68ys0rry0jwd" path="res://Assets/Scripts/Game/vr_player.gd" id="1_0lx0l"]
+[ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="2_r53nn"]
+[ext_resource type="PackedScene" uid="uid://bl2nuu3qhlb5k" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="2_vc2oy"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0lx0l"]
+
+[sub_resource type="Sky" id="Sky_n5eui"]
+sky_material = SubResource("ProceduralSkyMaterial_0lx0l")
+
+[sub_resource type="Environment" id="Environment_r53nn"]
+background_mode = 2
+sky = SubResource("Sky_n5eui")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_epa72"]
+radius = 0.05
 
 [sub_resource type="SphereMesh" id="SphereMesh_epa72"]
-radius = 0.05
-height = 0.1
-
-[sub_resource type="SphereMesh" id="SphereMesh_n5eui"]
 radius = 0.05
 height = 0.1
 
@@ -15,6 +25,12 @@ script = ExtResource("1_0lx0l")
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=1029669572]
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="XROrigin3D" unique_id=1236925633]
+environment = SubResource("Environment_r53nn")
+
+[node name="TestAreaLight" type="DirectionalLight3D" parent="XROrigin3D/WorldEnvironment" unique_id=260670918]
+transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 176.716, 52.063126, 0)
+
 [node name="PlayerCamera" type="XRCamera3D" parent="XROrigin3D" unique_id=2062746928]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 
@@ -22,12 +38,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, -0.5)
 tracker = &"left_hand"
 
-[node name="LeftHandMesh" type="MeshInstance3D" parent="XROrigin3D/LeftHand" unique_id=513388106]
+[node name="LeftHandBody" type="StaticBody3D" parent="XROrigin3D/LeftHand" unique_id=120124298]
+
+[node name="LeftHandShape" type="CollisionShape3D" parent="XROrigin3D/LeftHand/LeftHandBody" unique_id=155397731]
+shape = SubResource("SphereShape3D_epa72")
+
+[node name="LeftHandMesh" type="MeshInstance3D" parent="XROrigin3D/LeftHand/LeftHandBody" unique_id=513388106]
 mesh = SubResource("SphereMesh_epa72")
 
 [node name="RightHand" type="XRController3D" parent="XROrigin3D" unique_id=677009226]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, -0.5)
 tracker = &"right_hand"
 
-[node name="RightHandMesh" type="MeshInstance3D" parent="XROrigin3D/RightHand" unique_id=971791423]
-mesh = SubResource("SphereMesh_n5eui")
+[node name="RightHandBody" type="StaticBody3D" parent="XROrigin3D/RightHand" unique_id=377547479]
+
+[node name="RightHandShape" type="CollisionShape3D" parent="XROrigin3D/RightHand/RightHandBody" unique_id=680745516]
+shape = SubResource("SphereShape3D_epa72")
+
+[node name="RightHandMesh" type="MeshInstance3D" parent="XROrigin3D/RightHand/RightHandBody" unique_id=1548856949]
+mesh = SubResource("SphereMesh_epa72")
+
+[node name="MovementDirect" parent="XROrigin3D/RightHand/RightHandBody" unique_id=866065967 instance=ExtResource("2_vc2oy")]
+
+[node name="PlayerBody" parent="XROrigin3D" unique_id=1605850452 instance=ExtResource("2_r53nn")]
