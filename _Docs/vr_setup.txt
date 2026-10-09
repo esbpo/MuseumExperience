@@ -1,0 +1,8 @@
+Step 1:
+	Ensure graphics drivers are compatible with OpenXR and Direct3D12
+Step 2:
+	Ensure SteamVR is installed and set as default OpenXR launcher
+Step 3:
+	Connect headset
+Step 4:
+	Run in XR mode

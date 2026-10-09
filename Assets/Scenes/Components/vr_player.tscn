@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cgg7dkvphv6js"]
+
+[ext_resource type="Script" uid="uid://b68ys0rry0jwd" path="res://Assets/Scripts/Game/vr_player.gd" id="1_0lx0l"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_epa72"]
+radius = 0.05
+height = 0.1
+
+[sub_resource type="SphereMesh" id="SphereMesh_n5eui"]
+radius = 0.05
+height = 0.1
+
+[node name="VrPlayer" type="Node3D" unique_id=1376952339]
+script = ExtResource("1_0lx0l")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=1029669572]
+
+[node name="PlayerCamera" type="XRCamera3D" parent="XROrigin3D" unique_id=2062746928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+
+[node name="LeftHand" type="XRController3D" parent="XROrigin3D" unique_id=236880707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, -0.5)
+tracker = &"left_hand"
+
+[node name="LeftHandMesh" type="MeshInstance3D" parent="XROrigin3D/LeftHand" unique_id=513388106]
+mesh = SubResource("SphereMesh_epa72")
+
+[node name="RightHand" type="XRController3D" parent="XROrigin3D" unique_id=677009226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, -0.5)
+tracker = &"right_hand"
+
+[node name="RightHandMesh" type="MeshInstance3D" parent="XROrigin3D/RightHand" unique_id=971791423]
+mesh = SubResource("SphereMesh_n5eui")

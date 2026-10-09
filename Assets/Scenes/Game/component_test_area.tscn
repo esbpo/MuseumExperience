@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dv1ehgaxvqsbr"]
+
+[ext_resource type="PackedScene" uid="uid://cgg7dkvphv6js" path="res://Assets/Scenes/Components/vr_player.tscn" id="1_redv6"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_redv6"]
+
+[sub_resource type="Sky" id="Sky_n5eui"]
+sky_material = SubResource("ProceduralSkyMaterial_redv6")
+
+[sub_resource type="Environment" id="Environment_epa72"]
+background_mode = 2
+sky = SubResource("Sky_n5eui")
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_epa72"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_n5eui"]
+size = Vector2(1000, 1000)
+
+[node name="ComponentTestArea" type="Node3D" unique_id=179771540]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=352787595]
+environment = SubResource("Environment_epa72")
+
+[node name="TestAreaLight" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=603127644]
+transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 176.716, 52.063126, 0)
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1464479828]
+
+[node name="FloorCollider" type="CollisionShape3D" parent="Floor" unique_id=694141307]
+shape = SubResource("WorldBoundaryShape3D_epa72")
+
+[node name="FloorMesh" type="MeshInstance3D" parent="Floor" unique_id=475837979]
+mesh = SubResource("PlaneMesh_n5eui")
+
+[node name="VrPlayer" parent="." unique_id=1376952339 instance=ExtResource("1_redv6")]
