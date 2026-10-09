@@ -1,4 +1,4 @@
-Link to the repository: 
+Link to the repository: https://github.com/esbpo/MuseumExperience
 # Git Tutorial and Workflow for Our Game Project
 ## 0.0 Key sections
 The most important sections (need to know) to read is section **1, 3 and 4**. The others are more nice to know than need to know. Refer to section 6.1 for specific commands and section 2 for a deeper explanation. Section 5 is situational, and is only necessary if there is an issue.
