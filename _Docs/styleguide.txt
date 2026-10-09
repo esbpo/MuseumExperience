@@ -1,3 +1,5 @@
+Template from: https://github.com/esbpo/GodotStructureTemplate
+
 Follow these general styles, please refer to specific sections for specific styles:
 	- File names: snake_case (example: player_movement.gd)
 	- Folder names: PascalCase, keep it at one word if possible (example: Assets)
