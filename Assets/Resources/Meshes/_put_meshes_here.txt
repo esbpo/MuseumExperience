@@ -1,0 +1,6 @@
+Meshes go here (.obj, imported mesh scenes)
+
+Create subfolders as needed, naming convention:
+	Meshes (this folder)
+	|_ SubFolderName (PascalCase, name should correspond to the contents, example: meshes for UI would be called "UI")
+	   |_ _put_<sub_folder_name>_here.txt (Snake_case, write what goes in the folder)

@@ -1,0 +1,3 @@
+UI scripts go here (scripts used in UI components)
+
+Use the subfolders as appropriate

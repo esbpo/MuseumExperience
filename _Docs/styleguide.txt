@@ -1,0 +1,40 @@
+Follow these general styles, please refer to specific sections for specific styles:
+	- File names: snake_case (example: player_movement.gd)
+	- Folder names: PascalCase, keep it at one word if possible (example: Assets)
+	- Node names: PascalCase (example: StartArea)
+	- Function names: PascalCase (example: MovePlayer())
+	- Variable names: snake_case (example: movement_direction)
+
+## File names:
+	Do not use "_" prefix unless the file is a "put_here" file
+
+## Folder names:
+	Do not use "_" prefix, ever, only exception is _Docs (this folder)
+
+## Node names:
+	Keep it consistent, if appropriate child nodes should inherit parent node names:
+		Example node structure:
+			PauseMenu (parent)
+				PauseMenuBackground (child inheriting name)
+		Example of when not to do it:
+			StartArea (parent)
+				Player (child not inheriting name)
+
+## Function names:
+	Use PascalCase for most functions
+	Internal functions (godot builtins) are written as godot requires with prefixed _snake_case
+	Functions which should never be called outside the script can be written as prefixed _snake_case
+
+## Variable names:
+	Use snake_case for variables
+	Internal variable names (godot builtins) should never be overwritten (example: linear_velocity, name, etc.)
+	Variables which should never be accessed outside the script can be written as prefixed _snake_case
+	
+	Use variables in the smallest possible scope, i.e. if a variable is used only in a single function,
+	doesn't need to be accessed elsewhere, and doesn't need to be persistent across function calls,
+	register it inside the function.
+
+## Additional notes:
+	Functions and variables should have as small a scope as possible
+	If in doubt, use the general styles
+		If still in doubt, ask

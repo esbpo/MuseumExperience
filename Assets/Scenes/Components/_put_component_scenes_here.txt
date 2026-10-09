@@ -1,0 +1,2 @@
+Component scenes go here (parts of scenes, player scenes, enemy scenes, etc.)
+Scenes here should be instanced in other scenes, never called directly.

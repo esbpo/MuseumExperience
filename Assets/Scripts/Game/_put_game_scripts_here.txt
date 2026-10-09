@@ -1,0 +1,6 @@
+Game scripts go here (anything used by or in game scenes, including component scenes instanced in game scenes)
+
+Create subfolders as needed, naming convention:
+	Game (this folder)
+	|_ SubFolderName (PascalCase, name should correspond to the contents, example: game scripts for the player would be called "Player")
+	   |_ _put_<sub_folder_name>_here.txt (Snake_case, write what goes in the folder)

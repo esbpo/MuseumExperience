@@ -1,0 +1,6 @@
+Styles go here (styleboxes, other style resources)
+
+Create subfolders as needed, naming convention:
+	Styles (this folder)
+	|_ SubFolderName (PascalCase, name should correspond to the contents, example: styleboxes for UI would be called "UI")
+	   |_ _put_<sub_folder_name>_here.txt (Snake_case, write what goes in the folder)

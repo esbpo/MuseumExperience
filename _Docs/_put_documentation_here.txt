@@ -1,0 +1,6 @@
+Anything documentation goes here
+- Best practices
+- Explanations of code or scenes not appropriate for comments
+- Ideas, brainstorms, etc.
+- To-Do lists not in CoDecks for whatever reason
+- Other likewise stuff
