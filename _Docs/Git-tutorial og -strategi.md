@@ -2,7 +2,7 @@ Link to the repository: https://github.com/esbpo/MuseumExperience
 # Git Tutorial and Workflow for Our Game Project
 ## 0.0 Key sections
 The most important sections (need to know) to read is section **1, 3 and 4**. The others are more nice to know than need to know. Refer to section 6.1 for specific commands and section 2 for a deeper explanation. Section 5 is situational, and is only necessary if there is an issue.
-Primary rule: If in doubt, ask!
+Primary rule: If in doubt, **ask!**
 
 ## 1. Understanding Git
 ### 1.1 What Git Is
@@ -107,7 +107,7 @@ Use a separate branch for each substantial feature or bug fix. Before switching 
 ### 2.5 Merging Branches
 Merging integrates changes from one branch into another.
 
-To merge `feature/player-movement` into `main` locally:
+To merge `feature/player-movement` into `main` locally **(don't actually do this)**:
 
 ```bash
 git switch main
@@ -129,7 +129,7 @@ Choose the command based on what you want to undo.
 | `git revert COMMIT_ID`              | Create a new commit that reverses an earlier commit.                                                           |
 | `git reset`                         | Move the current branch reference and, depending on the options, change the staging area or working directory. |
 
-**Warning:** `git restore` can permanently discard uncommitted edits. `git reset --hard` can discard both staged and unstaged changes. Do not use destructive commands unless you understand what will be lost.
+**Warning:** `git restore` can permanently discard uncommitted edits. `git reset --hard` can discard both staged and unstaged changes. **Do not use destructive commands unless you understand what will be lost**.
 
 For commits that have already been pushed and shared, prefer `git revert` over rewriting shared history.
 
@@ -242,6 +242,8 @@ Examples:
 
 Consistency matters more than enforcing a complicated naming convention.
 
+*TL-DR: keep names and messages short and descriptive*
+
 ## 4.3 Pull Requests and Code Review
 All changes to `main` should go through a GitHub pull request.
 
@@ -280,10 +282,10 @@ Godot projects contain both text-based and binary files.
 
 Coordinate when editing the same scene, resource, or level. If a file is difficult to merge, agree on who will edit it.
 
-Never resolve a conflict by blindly overwriting a scene or resource: doing so can silently remove another person's work.
+Never resolve a conflict by blindly overwriting a scene or resource: doing so can remove another person's work.
 
 ## 4.7 `.gitignore`
-The `.gitignore` file specifies files and directories that Git should not track. There is already a `.gitignore` file, and that should not be touched.
+The `.gitignore` file specifies files and directories that Git should not track. There is already a `.gitignore` file, and it should not be touched.
 
 # 5. Troubleshooting and Recovery
 When something goes wrong, stop and inspect the repository before running additional commands.
@@ -329,7 +331,7 @@ Run:
 git status
 ```
 
-Git will identify conflicted files. Resolve them, stage the resolved files, and follow the instructions for the operation in progress.
+Git will identify conflicted files. Resolve them as explained in 4.5, stage the resolved files, and follow the instructions for the operation in progress.
 
 ```bash
 git add path/to/resolved-file
