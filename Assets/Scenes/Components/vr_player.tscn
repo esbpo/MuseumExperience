@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://cgg7dkvphv6js"]
 
 [ext_resource type="Script" uid="uid://b68ys0rry0jwd" path="res://Assets/Scripts/Game/vr_player.gd" id="1_0lx0l"]
+[ext_resource type="PackedScene" uid="uid://nqiyqnx42m61" path="res://addons/godot-xr-tools/hands/scenes/highpoly/left_fullglove_physics_hand.tscn" id="2_kfdtm"]
 [ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="2_r53nn"]
 [ext_resource type="PackedScene" uid="uid://bl2nuu3qhlb5k" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="2_vc2oy"]
+[ext_resource type="PackedScene" uid="uid://bkdeegb8w3oah" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_physics_fullglove_low.tscn" id="3_5e78i"]
+[ext_resource type="PackedScene" uid="uid://clt88d5d1dje4" path="res://addons/godot-xr-tools/functions/movement_crouch.tscn" id="5_8ogt5"]
+[ext_resource type="PackedScene" uid="uid://c2q5phg8w08o" path="res://addons/godot-xr-tools/functions/movement_jump.tscn" id="6_ybmt4"]
+[ext_resource type="PackedScene" uid="uid://drs4eeq721ojn" path="res://addons/godot-xr-tools/functions/movement_sprint.tscn" id="7_fk7ui"]
+[ext_resource type="PackedScene" uid="uid://ckt118vcpmr6q" path="res://addons/godot-xr-tools/functions/movement_physical_jump.tscn" id="9_ybmt4"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0lx0l"]
 
@@ -12,13 +18,6 @@ sky_material = SubResource("ProceduralSkyMaterial_0lx0l")
 [sub_resource type="Environment" id="Environment_r53nn"]
 background_mode = 2
 sky = SubResource("Sky_n5eui")
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_epa72"]
-radius = 0.05
-
-[sub_resource type="SphereMesh" id="SphereMesh_epa72"]
-radius = 0.05
-height = 0.1
 
 [node name="VrPlayer" type="Node3D" unique_id=1376952339]
 script = ExtResource("1_0lx0l")
@@ -38,26 +37,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, -0.5)
 tracker = &"left_hand"
 
-[node name="LeftHandBody" type="StaticBody3D" parent="XROrigin3D/LeftHand" unique_id=120124298]
-
-[node name="LeftHandShape" type="CollisionShape3D" parent="XROrigin3D/LeftHand/LeftHandBody" unique_id=155397731]
-shape = SubResource("SphereShape3D_epa72")
-
-[node name="LeftHandMesh" type="MeshInstance3D" parent="XROrigin3D/LeftHand/LeftHandBody" unique_id=513388106]
-mesh = SubResource("SphereMesh_epa72")
+[node name="LeftPhysicsHand" parent="XROrigin3D/LeftHand" unique_id=971200842 instance=ExtResource("2_kfdtm")]
 
 [node name="RightHand" type="XRController3D" parent="XROrigin3D" unique_id=677009226]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, -0.5)
 tracker = &"right_hand"
 
-[node name="RightHandBody" type="StaticBody3D" parent="XROrigin3D/RightHand" unique_id=377547479]
+[node name="RightPhysicsHand" parent="XROrigin3D/RightHand" unique_id=1471866408 instance=ExtResource("3_5e78i")]
 
-[node name="RightHandShape" type="CollisionShape3D" parent="XROrigin3D/RightHand/RightHandBody" unique_id=680745516]
-shape = SubResource("SphereShape3D_epa72")
+[node name="MovementDirect" parent="XROrigin3D/RightHand" unique_id=1533822406 instance=ExtResource("2_vc2oy")]
+strafe = true
 
-[node name="RightHandMesh" type="MeshInstance3D" parent="XROrigin3D/RightHand/RightHandBody" unique_id=1548856949]
-mesh = SubResource("SphereMesh_epa72")
+[node name="MovementCrouch" parent="XROrigin3D/RightHand" unique_id=284800644 instance=ExtResource("5_8ogt5")]
 
-[node name="MovementDirect" parent="XROrigin3D/RightHand/RightHandBody" unique_id=866065967 instance=ExtResource("2_vc2oy")]
+[node name="MovementJump" parent="XROrigin3D/RightHand" unique_id=1134352359 instance=ExtResource("6_ybmt4")]
+
+[node name="MovementSprint" parent="XROrigin3D/RightHand" unique_id=2056583034 instance=ExtResource("7_fk7ui")]
 
 [node name="PlayerBody" parent="XROrigin3D" unique_id=1605850452 instance=ExtResource("2_r53nn")]
+
+[node name="MovementPhysicalJump" parent="XROrigin3D" unique_id=247800575 instance=ExtResource("9_ybmt4")]
+arms_jump_enable = true
