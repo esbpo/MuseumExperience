@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bk8o4t4htc83k"]
+
+[ext_resource type="Texture2D" uid="uid://dgyvnr572aodk" path="res://Assets/Resources/Textures/metal_grid.png" id="1_xr7qk"]
+
+[resource]
+albedo_color = Color(0.866257, 0.691761, 0.6112659, 1)
+albedo_texture = ExtResource("1_xr7qk")
+metallic = 1.0
+roughness = 0.85
+uv1_scale = Vector3(10, 3, 4)
