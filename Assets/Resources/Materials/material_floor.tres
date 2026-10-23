@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bob1p4knw1psp"]
+
+[ext_resource type="Texture2D" uid="uid://5qxydmqs365d" path="res://Assets/Resources/Textures/floor_tiles.png" id="1_lm5y4"]
+
+[resource]
+albedo_texture = ExtResource("1_lm5y4")
+uv1_scale = Vector3(4.6, 3, 0)
+uv1_offset = Vector3(0.2, 0, 0)
