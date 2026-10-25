@@ -1,0 +1,99 @@
+extends Node3D
+
+# Body parts
+var left_wheel: Node3D
+var right_wheel: Node3D
+var screen_label: Label3D
+
+# Constants
+var speed: float = 1
+var path_points: PackedVector3Array
+var current_point: int = 0
+
+# Variable parts
+var target_coordinate: Vector3
+
+# External refs
+var path: Path3D
+var player: CharacterBody3D
+
+func _ready() -> void:
+	left_wheel = $Wheel2
+	right_wheel = $Wheel
+	screen_label = $ButlerHead/Screen/ButlerScreenLabel
+	path = $"/root/StartArea/ButlerPath"
+	
+	path_points = path.curve.get_baked_points()
+	for i in range(len(path_points)):
+		path_points[i] += path.global_position
+	target_coordinate = path_points[0]
+
+func _process(delta: float) -> void:
+	var pos2: Vector2 = Vector2(global_position.x, global_position.z)
+	var tar2: Vector2 = Vector2(target_coordinate.x, target_coordinate.z)
+	
+	global_position = lerp(global_position, target_coordinate, speed * delta)
+	rotation.y = lerp_angle(rotation.y, pos2.angle_to_point(tar2) - PI/2, 2*speed * delta)
+	
+	#if (target_coordinate / global_position).length() < 1.05 and (target_coordinate / global_position).length() > .95:
+		#tar2 = Vector2()
+		#rotation.y = lerp_angle(rotation.y, pos2.angle_to_point(tar2), 2*speed * delta)
+
+## Sets the butler's expression to a predefined mode.
+##
+## Sets the butler's expression to a predefined mode. [br]
+## 0 = :| [br]
+## 1 = :) [br]
+## 2 = :D [br]
+## 3 = Follow [br]
+## 4 = Hello [br]
+## 5 = :( [br]
+## 6 = >:( [br]
+## 7 = >:O [br]
+## 8 = Stop [br]
+## 9 = STOP [br]
+func SetExpression(e: int) -> void:
+	var text: String
+	match e:
+		0:
+			text = ":|"
+		1:
+			text = ":)"
+		2:
+			text = ":D"
+		3:
+			text = "Follow"
+		4:
+			text = "Hello"
+		5:
+			text = ":("
+		6:
+			text = ">:("
+		7:
+			text = ">:O"
+		8:
+			text = "Stop"
+		9:
+			text = "STOP"
+	screen_label.text = text
+
+## Moves to a point on the path, depending on the provided flag. [br]
+## Accepted flags: "next", "previous", "start", "end"
+func MoveToPoint(flag: StringName):
+	var l: int = len(path_points)
+	match flag:
+		&"next":
+			if current_point + 1 < l:
+				current_point += 1
+			else:
+				current_point = 0
+		&"previous":
+			if current_point - 1 >= 0:
+				current_point -= 1
+			else:
+				current_point = l
+		&"start":
+			current_point = 0
+		&"end":
+			current_point = l
+	target_coordinate = path_points[current_point]
