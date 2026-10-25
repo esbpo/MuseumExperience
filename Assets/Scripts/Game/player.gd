@@ -5,7 +5,7 @@ extends CharacterBody3D
 
 var jump_speed = WALK_SPEED
 var direction
-var speed
+@export var speed: float
 var gravity = 9.8
 
 const STAND_HEIGHT = 1.80
