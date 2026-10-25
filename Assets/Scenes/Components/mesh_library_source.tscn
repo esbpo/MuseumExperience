@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://c6m1ku5vjxk1p"]
+
+[ext_resource type="Material" uid="uid://dl7dw3rmapdns" path="res://Assets/Resources/Materials/material_wall.tres" id="1_tr8my"]
+[ext_resource type="Material" uid="uid://bob1p4knw1psp" path="res://Assets/Resources/Materials/material_floor.tres" id="2_lieos"]
+[ext_resource type="Material" uid="uid://bk8o4t4htc83k" path="res://Assets/Resources/Materials/material_bridge.tres" id="3_cptbk"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_epa72"]
+material = ExtResource("1_tr8my")
+size = Vector3(2.19, 4, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cptbk"]
+size = Vector3(2.2, 4, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n5eui"]
+material = ExtResource("2_lieos")
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tr8my"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0nt2x"]
+material = ExtResource("1_tr8my")
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ooapk"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fohw8"]
+material = ExtResource("3_cptbk")
+size = Vector3(2, 0.2, 0.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rdy4c"]
+size = Vector3(2, 0.2, 0.7)
+
+[node name="MeshLibrarySource" type="Node3D" unique_id=231030146]
+
+[node name="Wall" type="MeshInstance3D" parent="." unique_id=2100644010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -0.9)
+mesh = SubResource("BoxMesh_epa72")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Wall" unique_id=1420528127]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall/StaticBody3D" unique_id=690838001]
+shape = SubResource("BoxShape3D_cptbk")
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=1920646534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.1, 0)
+mesh = SubResource("BoxMesh_n5eui")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=1446026262]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=1379984211]
+shape = SubResource("BoxShape3D_tr8my")
+
+[node name="Ceiling" type="MeshInstance3D" parent="." unique_id=319458943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.1, 0)
+mesh = SubResource("BoxMesh_0nt2x")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ceiling" unique_id=1829333456]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ceiling/StaticBody3D" unique_id=570572885]
+shape = SubResource("BoxShape3D_ooapk")
+
+[node name="Bridge" type="MeshInstance3D" parent="." unique_id=2138487311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.1, 2)
+mesh = SubResource("BoxMesh_fohw8")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Bridge" unique_id=1742631441]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bridge/StaticBody3D" unique_id=26257465]
+shape = SubResource("BoxShape3D_rdy4c")
