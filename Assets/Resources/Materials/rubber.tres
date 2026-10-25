@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://jo38qv1b0yvv"]
+
+[sub_resource type="Gradient" id="Gradient_ub4ya"]
+interpolation_mode = 2
+interpolation_color_space = 2
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_08ya0"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_swbki"]
+noise = SubResource("FastNoiseLite_08ya0")
+color_ramp = SubResource("Gradient_ub4ya")
+
+[resource]
+albedo_color = Color(0.20080861, 0.20080861, 0.20080861, 1)
+albedo_texture = SubResource("NoiseTexture2D_swbki")

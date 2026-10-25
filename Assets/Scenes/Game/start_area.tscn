@@ -3,6 +3,9 @@
 [ext_resource type="Material" uid="uid://dl7dw3rmapdns" path="res://Assets/Resources/Materials/material_wall.tres" id="1_e5www"]
 [ext_resource type="Material" uid="uid://bob1p4knw1psp" path="res://Assets/Resources/Materials/material_floor.tres" id="2_voejd"]
 [ext_resource type="Material" uid="uid://bk8o4t4htc83k" path="res://Assets/Resources/Materials/material_bridge.tres" id="3_vhiyv"]
+[ext_resource type="PackedScene" uid="uid://do05m1j545a82" path="res://Assets/Scenes/Components/butler_npc.tscn" id="4_vhiyv"]
+
+[sub_resource type="Environment" id="Environment_epa72"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_epa72"]
 
@@ -149,12 +152,18 @@ metadata/_editor_source_scene = "res://Assets/Scenes/Components/mesh_library_sou
 
 [sub_resource type="Curve3D" id="Curve3D_s08gj"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0.5065093, 0, 0.21370316, 0, 0, 0, 0, 0, 0, -0.65047073, 0, 1.890367, 0, 0, 0, 0, 0, 0, -5.2433705, 0, 1.9051514, 0, 0, 0, 0, 0, 0, -6.1277814, 0, 3.962801, 0, 0, 0, 0, 0, 0, -6.079247, 0, 8.032874, 0, 0, 0, 0, 0, 0, -6.363138, 0, 13.779846),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -0.00036096573, 0, 0.016918182, 0, 0, 0, 0, 0, 0, 0.013481379, 0, 1.5893917, 0, 0, 0, 0, 0, 0, -6.758144, 0, 2.718913, 0, 0, 0, 0, 0, 0, -6.064053, 0, 3.962801, 0, 0, 0, 0, 0, 0, -6.079247, 0, 8.032874, 0, 0, 0, 0, 0, 0, -6.047034, 0, 14.077234, 0, 0, 0, 0, 0, 0, -6.0654693, 0, 17.00898, 0, 0, 0, 0, 0, 0, -4.0179763, 4.7683716e-07, 16.993078, 0, 0, 0, 0, 0, 0, -4.033734, 0, 19.032507, 0, 0, 0, 0, 0, 0, -0.028979301, 0, 19.06485, 0, 0, 0, 0, 0, 0, 0.35840797, 0, 14.352549, 0, 0, 0, 0, 0, 0, 0.9739151, 0, 15.00098, 0, 0, 0, 0, 0, 0, 5.0089784, 0, 14.996939, 0, 0, 0, 0, 0, 0, 12.7050495, 0, 16.919867, 0, 0, 0, 0, 0, 0, 11.949636, 0, 19.986935, 0, 0, 0, 0, 0, 0, 11.938442, 0, 28.080902, 0, 0, 0, 0, 0, 0, 10.76067, 0, 30.727188, 0, 0, 0, 0, 0, 0, 10.366287, 0, 33.772175, 0, 0, 0, 0, 0, 0, 8.017981, 0, 33.04341, 0, 0, 0, 0, 0, 0, 5.8448257, 0, 33.052135, 0, 0, 0, 0, 0, 0, 1.8895719, 0, 33.306187, 0, 0, 0, 0, 0, 0, 1.1820707, 0, 35.76077, 0, 0, 0, 0, 0, 0, 1.9657078, 0, 30.03983, 0, 0, 0, 0, 0, 0, 1.9739008, 0, 25.995926, 0, 0, 0, 0, 0, 0, -0.98568714, 0, 22.431583, 0, 0, 0, 0, 0, 0, -5.0720587, 0, 24.893429, 0, 0, 0, 0, 0, 0, -5.040503, 0, 27.963657, 0, 0, 0, 0, 0, 0, -5.1010885, 0, 31.99672, 0, 0, 0, 0, 0, 0, -6.118698, 0, 35.773655, 0, 0, 0, 0, 0, 0, -10.728212, 0, 36.099426, 0, 0, 0, 0, 0, 0, -10.990868, 0, 34.9494, 0, 0, 0, 0, 0, 0, -17.058046, 0, 35.038654, 0, 0, 0, 0, 0, 0, -24.785679, 0, 34.99113),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 }
-point_count = 6
+point_count = 33
 
 [node name="StartArea" type="Node3D" unique_id=277110915]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=679154369]
+environment = SubResource("Environment_epa72")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=784158054]
+transform = Transform3D(1, 0, 0, 0, -2.9802322e-08, 1.0000001, 0, -1.0000001, -2.9802322e-08, 0, 6.7601476, 0)
 
 [node name="WorldFloor" type="StaticBody3D" parent="." unique_id=1693754036]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -70.76097, 0)
@@ -173,6 +182,13 @@ data = {
 }
 metadata/_editor_floor_ = Vector3(0, 2, 0)
 
-[node name="Path3D" type="Path3D" parent="." unique_id=887012430]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05228567, 0.1, 4.9944153)
+[node name="ButlerPath" type="Path3D" parent="." unique_id=887012430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052, 0.45, 4.994)
 curve = SubResource("Curve3D_s08gj")
+metadata/_edit_lock_ = true
+
+[node name="ButlerFollow" type="PathFollow3D" parent="ButlerPath" unique_id=862545932]
+transform = Transform3D(-0.9999474, 0, -0.008802329, 0, 1, 0, 0.008802329, 0, -0.9999474, -0.00036096573, 0, 0.016918182)
+
+[node name="ButlerNpc" parent="." unique_id=1146258784 instance=ExtResource("4_vhiyv")]
+transform = Transform3D(-0.7, 0, -6.119594e-08, 0, 0.7, 0, 6.119594e-08, 0, -0.7, 0.0018059909, 0.44783223, 5.8724413)
