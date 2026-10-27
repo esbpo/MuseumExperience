@@ -28,9 +28,8 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("Interact"):
 		if interact_ray.is_colliding() and collider is PlayerInteractables:
 			collider.PlayerInteract()
-	
+
 func _physics_process(delta: float) -> void:
-	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity.y -= gravity * delta

@@ -171,6 +171,9 @@ data = PackedVector3Array(0, 0.5, 0, 0, 0.5, 0, 0, 0.49769998, 0.0475, 0, 0.5, 0
 
 [node name="StartArea" type="Node3D" unique_id=277110915]
 
+[node name="Player" parent="." unique_id=740230122 instance=ExtResource("5_k0fpo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=679154369]
 environment = SubResource("Environment_epa72")
 
@@ -205,9 +208,11 @@ transform = Transform3D(-0.9999474, 0, -0.008802329, 0, 1, 0, 0.008802329, 0, -0
 [node name="ButlerNpc" parent="." unique_id=1146258784 instance=ExtResource("4_vhiyv")]
 transform = Transform3D(-0.7, 0, -6.119594e-08, 0, 0.7, 0, 6.119594e-08, 0, -0.7, 0.0018059909, 0.44783223, 5.8724413)
 
-[node name="PlayerInteractables" type="Area3D" parent="." unique_id=606839269]
+[node name="PlayerInteractables" type="Area3D" parent="." unique_id=606839269 node_paths=PackedStringArray("node")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7633095, 2.722941)
 script = ExtResource("6_1tyno")
+callback = "MoveToPoint"
+node = NodePath("../ButlerNpc")
 metadata/_custom_type_script = "uid://1u3jhvq8yn34"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="PlayerInteractables" unique_id=833960412]
@@ -215,9 +220,6 @@ mesh = SubResource("BoxMesh_6cw5p")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerInteractables" unique_id=1995092659]
 shape = SubResource("ConcavePolygonShape3D_mgl07")
-
-[node name="Player" parent="." unique_id=740230122 instance=ExtResource("5_k0fpo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 
 [node name="Area3D" type="Area3D" parent="." unique_id=84442718]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6016535, 1.7560501, 2.7384722)
