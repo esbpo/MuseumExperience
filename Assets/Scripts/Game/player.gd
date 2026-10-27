@@ -3,15 +3,15 @@ extends CharacterBody3D
 @onready var player_camera_pivot: Node3D = $PlayerCameraPivot
 @onready var player_camera: Camera3D = $PlayerCameraPivot/PlayerCamera
 
-var jump_speed = WALK_SPEED
-var direction
 @export var speed: float
-var gravity = 9.8
+var jump_speed: float = WALK_SPEED
+var direction: Vector3
+var gravity: float = 9.8
 
-const STAND_HEIGHT = 1.80
-const WALK_SPEED = 2.0
-const SENSITIViTY = 0.003
-const JUMP_VELOCITY = 4.5
+const STAND_HEIGHT: float = 1.80
+const WALK_SPEED: float = 2.0
+const SENSITIViTY: float = 0.003
+const JUMP_VELOCITY: float = 4.5
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)

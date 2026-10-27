@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dnq3mdb2fm52u"]
 
+[ext_resource type="Script" uid="uid://d2hd1mbomaao3" path="res://Assets/Scripts/Game/player.gd" id="1_d4ihb"]
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2uckb"]
 height = 1.8
 
@@ -7,6 +9,7 @@ height = 1.8
 height = 1.8
 
 [node name="Player" type="CharacterBody3D" unique_id=740230122]
+script = ExtResource("1_d4ihb")
 
 [node name="PlayerCollisionShape" type="CollisionShape3D" parent="." unique_id=1939976483]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
