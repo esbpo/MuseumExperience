@@ -30,11 +30,21 @@ func _physics_process(delta: float) -> void:
 	# Handle throw
 	if Input.is_action_just_pressed("throw"):
 		var throwable_object: ThrowableObject = ThrowableObject.new()
-		throwable_object.set_global_position($ThrowMarker.global_position)
-		throwable_object.set_global_rotation($PlayerCameraPivot/PlayerCamera.global_rotation)
+		throwable_object.set_global_transform($PlayerCameraPivot/PlayerCamera/ThrowMarker.global_transform)
 		get_parent().add_child(throwable_object)
-
-		#throw_object.linear_velocity = Vector3(1,0,0)
+		
+		#Calculate velocity
+		var marker = $PlayerCameraPivot/PlayerCamera/ThrowMarker
+		var player_pos = Vector2(global_position.x,global_position.z)
+		var marker_pos = Vector2(marker.global_position.x,marker.global_position.z)
+		var flat_angle = player_pos.angle_to_point(marker_pos)
+		var throw_velocity = Vector3(
+			cos(flat_angle) * cos(marker.global_rotation.x),
+			marker.global_rotation.x,
+			sin(flat_angle) * cos(marker.global_rotation.x)
+		) * 5
+		throwable_object.linear_velocity = throw_velocity
+		throwable_object.create("can")
 	
 	var input_dir = Input.get_vector("Left", "Right", "Forward", "Backward")
 	direction = (player_camera_pivot.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
@@ -53,6 +63,7 @@ func _physics_process(delta: float) -> void:
 		velocity.z = lerp(velocity.z, direction.z * jump_speed, delta * 5.0)
 	
 	move_and_slide()
+
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
 		player_camera_pivot.rotate_y(-event.relative.x * SENSITIViTY)

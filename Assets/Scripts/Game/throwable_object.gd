@@ -5,14 +5,18 @@ var col_name: String
 
 
 func _ready() -> void:
+	pass
+
+func create(mesh_name: String) -> void:
+	col_name = mesh_name + "_col"
+
 	var mesh: MeshInstance3D = MeshInstance3D.new()
-	mesh.mesh = load("res://Assets/Resources/Meshes/can.tres")
+	mesh.mesh = load("res://Assets/Resources/Meshes/"+mesh_name+".tres")
+	
 	var col: CollisionShape3D = CollisionShape3D.new()
-	col.shape = load("res://Assets/Resources/Meshes/can_col.tres")
+	col.shape = load("res://Assets/Resources/Meshes/"+col_name+".tres")
+	
 	add_child(mesh)
 	add_child(col)
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	
+	#linear_velocity = velocity
