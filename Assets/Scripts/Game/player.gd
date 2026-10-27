@@ -27,6 +27,15 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 		jump_speed = speed
 	
+	# Handle throw
+	if Input.is_action_just_pressed("throw"):
+		var throwable_object: ThrowableObject = ThrowableObject.new()
+		throwable_object.set_global_position($ThrowMarker.global_position)
+		throwable_object.set_global_rotation($PlayerCameraPivot/PlayerCamera.global_rotation)
+		get_parent().add_child(throwable_object)
+
+		#throw_object.linear_velocity = Vector3(1,0,0)
+	
 	var input_dir = Input.get_vector("Left", "Right", "Forward", "Backward")
 	direction = (player_camera_pivot.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
