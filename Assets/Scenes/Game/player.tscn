@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dnq3mdb2fm52u"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2uckb"]
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_6pqxs"]
+height = 1.8
+
+[node name="Player" type="CharacterBody3D" unique_id=740230122]
+
+[node name="PlayerCollisionShape" type="CollisionShape3D" parent="." unique_id=1939976483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_2uckb")
+
+[node name="PlayerMesh" type="MeshInstance3D" parent="PlayerCollisionShape" unique_id=878476030]
+mesh = SubResource("CapsuleMesh_6pqxs")
+
+[node name="PlayerCameraPivot" type="Node3D" parent="." unique_id=2085844598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+
+[node name="PlayerCamera" type="Camera3D" parent="PlayerCameraPivot" unique_id=940297326]
