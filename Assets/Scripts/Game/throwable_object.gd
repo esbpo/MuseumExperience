@@ -3,7 +3,6 @@ class_name ThrowableObject
 var mesh_name: String
 var col_name: String
 
-
 func _ready() -> void:
 	pass
 
@@ -22,3 +21,5 @@ func create(mesh_name: String) -> void:
 	# Cannot push others but can be pushed
 	collision_mask = 1
 	collision_layer = 0
+	
+	physics_material_override = load("res://Assets/Resources/Materials/bouncy.tres")
