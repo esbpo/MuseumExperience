@@ -6,12 +6,13 @@ var right_wheel: Node3D
 var screen_label: Label3D
 
 # Constants
-var speed: float = 2
+var speed: float = 1
 var path_points: PackedVector3Array
 var current_point: int = 0
 
 # Variable parts
 var target_coordinate: Vector3
+var wheel_rotation_weight: float = 0
 
 # External refs
 var path: Path3D
@@ -32,15 +33,21 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var pos2: Vector2 = Vector2(global_position.x, global_position.z)
 	var tar2: Vector2 = Vector2(target_coordinate.x, target_coordinate.z)
+	var angle: float = pos2.angle_to_point(tar2)
 	
-	global_position = lerp(global_position, target_coordinate, speed * delta)
-	rotation.y = lerp_angle(rotation.y, pos2.angle_to_point(tar2) - PI/2, 2*speed * delta)
-	
-	if (target_coordinate / global_position).length() < 1.8 and (target_coordinate / global_position).length() > 1.65: # 1.8 and 1.65 are close to sqrt(3)
+	if (target_coordinate / global_position).length() < 1.74 and (target_coordinate / global_position).length() > 1.72: # 1.8 and 1.65 are close to sqrt(3)
 		tar2 = Vector2(player.global_position.x, player.global_position.z)
-		rotation.y = lerp_angle(rotation.y, -(pos2.angle_to_point(tar2) - PI/2), 1)
-		
-		
+		angle = pos2.angle_to_point(tar2)
+		rotation.y = -angle + PI/2
+	else:
+		_rotate_wheels(speed * delta)
+		var movement: Vector3 = Vector3(target_coordinate.x * cos(angle), 0, target_coordinate.z * sin(angle)).normalized() * speed * delta
+		global_position += movement
+		rotation.y = angle - PI/2
+
+func _rotate_wheels(s: float):
+	left_wheel.rotate_x(s)
+	right_wheel.rotate_x(s)
 
 ## Sets the butler's expression to a predefined mode.
 ##
