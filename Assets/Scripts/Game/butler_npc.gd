@@ -6,7 +6,7 @@ var right_wheel: Node3D
 var screen_label: Label3D
 
 # Constants
-var speed: float = 1
+var speed: float = 2
 var path_points: PackedVector3Array
 var current_point: int = 0
 
@@ -22,6 +22,7 @@ func _ready() -> void:
 	right_wheel = $Wheel
 	screen_label = $ButlerHead/Screen/ButlerScreenLabel
 	path = $"/root/StartArea/ButlerPath"
+	player = $"../Player"
 	
 	path_points = path.curve.get_baked_points()
 	for i in range(len(path_points)):
@@ -35,9 +36,11 @@ func _process(delta: float) -> void:
 	global_position = lerp(global_position, target_coordinate, speed * delta)
 	rotation.y = lerp_angle(rotation.y, pos2.angle_to_point(tar2) - PI/2, 2*speed * delta)
 	
-	#if (target_coordinate / global_position).length() < 1.05 and (target_coordinate / global_position).length() > .95:
-		#tar2 = Vector2()
-		#rotation.y = lerp_angle(rotation.y, pos2.angle_to_point(tar2), 2*speed * delta)
+	if (target_coordinate / global_position).length() < 1.8 and (target_coordinate / global_position).length() > 1.65: # 1.8 and 1.65 are close to sqrt(3)
+		tar2 = Vector2(player.global_position.x, player.global_position.z)
+		rotation.y = lerp_angle(rotation.y, -(pos2.angle_to_point(tar2) - PI/2), 1)
+		
+		
 
 ## Sets the butler's expression to a predefined mode.
 ##
@@ -51,7 +54,7 @@ func _process(delta: float) -> void:
 ## 6 = >:( [br]
 ## 7 = >:O [br]
 ## 8 = Stop [br]
-## 9 = STOP [br]
+## 9 = STOP
 func SetExpression(e: int) -> void:
 	var text: String
 	match e:
@@ -79,8 +82,8 @@ func SetExpression(e: int) -> void:
 
 ## Moves to a point on the path, depending on the provided flag. [br]
 ## Accepted flags: "next", "previous", "start", "end"
-func MoveToPoint(flag: StringName):
-	var l: int = len(path_points)
+func MoveToPoint(flag: StringName) -> void:
+	var l: int = len(path_points)	
 	match flag:
 		&"next":
 			if current_point + 1 < l:
@@ -95,5 +98,5 @@ func MoveToPoint(flag: StringName):
 		&"start":
 			current_point = 0
 		&"end":
-			current_point = l
+			current_point = l - 1
 	target_coordinate = path_points[current_point]
