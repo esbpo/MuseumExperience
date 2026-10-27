@@ -24,4 +24,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
 [node name="PlayerCamera" type="Camera3D" parent="PlayerCameraPivot" unique_id=940297326]
 
 [node name="ThrowMarker" type="Marker3D" parent="PlayerCameraPivot/PlayerCamera" unique_id=456169402]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.049999952, -1.4830095)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -1)

@@ -19,4 +19,6 @@ func create(mesh_name: String) -> void:
 	add_child(mesh)
 	add_child(col)
 	
-	#linear_velocity = velocity
+	# Cannot push others but can be pushed
+	collision_mask = 1
+	collision_layer = 0

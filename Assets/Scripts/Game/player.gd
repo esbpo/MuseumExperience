@@ -32,6 +32,7 @@ func _physics_process(delta: float) -> void:
 		var throwable_object: ThrowableObject = ThrowableObject.new()
 		throwable_object.set_global_transform($PlayerCameraPivot/PlayerCamera/ThrowMarker.global_transform)
 		get_parent().add_child(throwable_object)
+		throwable_object.create("can")
 		
 		#Calculate velocity
 		var marker = $PlayerCameraPivot/PlayerCamera/ThrowMarker
@@ -42,9 +43,8 @@ func _physics_process(delta: float) -> void:
 			cos(flat_angle) * cos(marker.global_rotation.x),
 			marker.global_rotation.x,
 			sin(flat_angle) * cos(marker.global_rotation.x)
-		) * 5
+		) * 10
 		throwable_object.linear_velocity = throw_velocity
-		throwable_object.create("can")
 	
 	var input_dir = Input.get_vector("Left", "Right", "Forward", "Backward")
 	direction = (player_camera_pivot.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
