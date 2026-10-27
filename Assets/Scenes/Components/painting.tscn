@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://qepipqi7l1i1"]
+
+[ext_resource type="Texture2D" uid="uid://caod1mdj8d0ve" path="res://Assets/Resources/Textures/icon.svg" id="1_06ti1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_6pqxs"]
+size = Vector3(0.1, 1, 1.6)
+
+[node name="Painting" type="MeshInstance3D" unique_id=1619484672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_6pqxs")
+
+[node name="MeshInstance3D" type="Sprite3D" parent="." unique_id=1791448980]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.05138606, 0, 0)
+texture = ExtResource("1_06ti1")
