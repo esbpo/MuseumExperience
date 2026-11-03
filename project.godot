@@ -16,11 +16,11 @@ config/icon="res://Assets/Resources/Textures/icon.svg"
 
 [autoload]
 
-XRToolsUserSettings="uid://bqgb8i74tm0t"
-XRToolsRumbleManager="uid://by853dk86g1qw"
+Debug="*uid://cyjsvoahgvnb"
 
 [display]
 
+window/size/mode=2
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
@@ -81,6 +81,5 @@ rendering_device/driver.windows="d3d12"
 
 [xr]
 
-openxr/enabled=true
 openxr/default_action_map="res://Assets/Resources/Controls/openxr_action_map.tres"
 shaders/enabled=true
