@@ -32,7 +32,7 @@ func _physics_process(delta: float) -> void:
 		var throwable_object: ThrowableObject = ThrowableObject.new()
 		throwable_object.set_global_transform($PlayerCameraPivot/PlayerCamera/ThrowMarker.global_transform)
 		get_parent().add_child(throwable_object)
-		throwable_object.create("can")
+		throwable_object.create("can", 1)
 		
 		#Calculate velocity
 		var marker = $PlayerCameraPivot/PlayerCamera/ThrowMarker

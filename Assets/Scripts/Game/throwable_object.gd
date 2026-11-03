@@ -1,15 +1,15 @@
 extends RigidBody3D
 class_name ThrowableObject
-var mesh_name: String
-var col_name: String
-
+var speed_tresh: int
+var despawn_timer: Timer
 
 func _ready() -> void:
 	pass
 
 
-func create(mesh_name: String) -> void:
-	col_name = mesh_name + "_col"
+func create(mesh_name: String, min_speed: int = 0.5) -> void:
+	var col_name: String = mesh_name + "_col"
+	speed_tresh = min_speed
 
 	var mesh: MeshInstance3D = MeshInstance3D.new()
 	mesh.mesh = load("res://Assets/Resources/Meshes/"+mesh_name+".tres")
@@ -17,8 +17,12 @@ func create(mesh_name: String) -> void:
 	var col: CollisionShape3D = CollisionShape3D.new()
 	col.shape = load("res://Assets/Resources/Meshes/"+col_name+".tres")
 	
+	despawn_timer = Timer.new()
+	despawn_timer.timeout.connect(_on_despawn_timeout)
+		
 	add_child(mesh)
 	add_child(col)
+	add_child(despawn_timer)
 	
 	# Cannot push others but can be pushed
 	collision_mask = 1
@@ -28,12 +32,10 @@ func create(mesh_name: String) -> void:
 
 
 func _process(delta: float) -> void:
-	if linear_velocity.is_zero_approx() and angular_velocity.is_zero_approx():
-		var despawn_timer = Timer.new()
-		despawn_timer.timeout.connect(_on_despawn_timeout)
-		
-		add_child(despawn_timer)
-		despawn_timer.start(3)
+	if (abs(linear_velocity.length_squared()) < speed_tresh
+			and abs(angular_velocity.length_squared()) < speed_tresh
+			and despawn_timer.is_stopped()):
+		despawn_timer.start(0.5)
 
 
 func _on_despawn_timeout() -> void:
