@@ -1,0 +1,8 @@
+extends Node3D
+# IMPORTANT
+# Do NOT make packed_scene a default value in this scene. Instead, change it in the instanced scene under start_area
+@export var packed_scene: PackedScene 
+
+
+func SwitchScene():
+	get_tree().change_scene_to_packed(packed_scene)

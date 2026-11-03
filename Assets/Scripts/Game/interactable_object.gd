@@ -11,4 +11,4 @@ class_name PlayerInteractables
 func PlayerInteract():
 	#mesh_instance_3d.visible = not mesh_instance_3d.visible
 	var c: Callable = Callable(node, callback)
-	c.call("next")
+	c.call()

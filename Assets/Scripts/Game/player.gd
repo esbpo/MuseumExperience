@@ -18,7 +18,7 @@ const JUMP_VELOCITY: float = 4.5
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if interact_ray.is_colliding():
 		collider = interact_ray.get_collider()
 		if collider is PlayerInteractables:
