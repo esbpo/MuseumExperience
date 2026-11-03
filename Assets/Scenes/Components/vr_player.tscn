@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://cgg7dkvphv6js"]
 
-[ext_resource type="Script" uid="uid://b68ys0rry0jwd" path="res://Assets/Scripts/Game/vr_player.gd" id="1_0lx0l"]
 [ext_resource type="PackedScene" uid="uid://nqiyqnx42m61" path="res://addons/godot-xr-tools/hands/scenes/highpoly/left_fullglove_physics_hand.tscn" id="2_kfdtm"]
 [ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="2_r53nn"]
 [ext_resource type="PackedScene" uid="uid://bl2nuu3qhlb5k" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="2_vc2oy"]
@@ -8,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://clt88d5d1dje4" path="res://addons/godot-xr-tools/functions/movement_crouch.tscn" id="5_8ogt5"]
 [ext_resource type="PackedScene" uid="uid://c2q5phg8w08o" path="res://addons/godot-xr-tools/functions/movement_jump.tscn" id="6_ybmt4"]
 [ext_resource type="PackedScene" uid="uid://drs4eeq721ojn" path="res://addons/godot-xr-tools/functions/movement_sprint.tscn" id="7_fk7ui"]
+[ext_resource type="PackedScene" uid="uid://clc5dre31iskm" path="res://addons/godot-xr-tools/xr/start_xr.tscn" id="9_fk7ui"]
 [ext_resource type="PackedScene" uid="uid://ckt118vcpmr6q" path="res://addons/godot-xr-tools/functions/movement_physical_jump.tscn" id="9_ybmt4"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0lx0l"]
@@ -20,7 +20,6 @@ background_mode = 2
 sky = SubResource("Sky_n5eui")
 
 [node name="VrPlayer" type="Node3D" unique_id=1376952339]
-script = ExtResource("1_0lx0l")
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=1029669572]
 
@@ -58,3 +57,5 @@ strafe = true
 
 [node name="MovementPhysicalJump" parent="XROrigin3D" unique_id=247800575 instance=ExtResource("9_ybmt4")]
 arms_jump_enable = true
+
+[node name="StartXR" parent="." unique_id=551044374 instance=ExtResource("9_fk7ui")]
