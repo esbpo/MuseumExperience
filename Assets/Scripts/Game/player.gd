@@ -34,7 +34,7 @@ func _physics_process(delta: float) -> void:
 		get_parent().add_child(throwable_object)
 		throwable_object.create("can", 1)
 		
-		#Calculate velocity
+		#Calculate velocity with flat angles
 		var marker = $PlayerCameraPivot/PlayerCamera/ThrowMarker
 		var player_pos = Vector2(global_position.x,global_position.z)
 		var marker_pos = Vector2(marker.global_position.x,marker.global_position.z)

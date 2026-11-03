@@ -11,12 +11,13 @@ func create(mesh_name: String, min_speed: int = 0.5) -> void:
 	var col_name: String = mesh_name + "_col"
 	speed_tresh = min_speed
 
+	# Mesh
 	var mesh: MeshInstance3D = MeshInstance3D.new()
 	mesh.mesh = load("res://Assets/Resources/Meshes/"+mesh_name+".tres")
-	
+	# CollisionShape
 	var col: CollisionShape3D = CollisionShape3D.new()
 	col.shape = load("res://Assets/Resources/Meshes/"+col_name+".tres")
-	
+	# Despawn Timer
 	despawn_timer = Timer.new()
 	despawn_timer.timeout.connect(_on_despawn_timeout)
 		
@@ -24,7 +25,7 @@ func create(mesh_name: String, min_speed: int = 0.5) -> void:
 	add_child(col)
 	add_child(despawn_timer)
 	
-	# Cannot push others but can be pushed
+	# Can't push others but can be pushed itself
 	collision_mask = 1
 	collision_layer = 0
 	
@@ -34,7 +35,7 @@ func create(mesh_name: String, min_speed: int = 0.5) -> void:
 func _process(delta: float) -> void:
 	if (abs(linear_velocity.length_squared()) < speed_tresh
 			and abs(angular_velocity.length_squared()) < speed_tresh
-			and despawn_timer.is_stopped()):
+			and despawn_timer.is_stopped()): # If not moving and timer isn't started
 		despawn_timer.start(0.5)
 
 
