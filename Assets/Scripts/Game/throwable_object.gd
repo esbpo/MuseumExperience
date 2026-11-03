@@ -3,8 +3,10 @@ class_name ThrowableObject
 var mesh_name: String
 var col_name: String
 
+
 func _ready() -> void:
 	pass
+
 
 func create(mesh_name: String) -> void:
 	col_name = mesh_name + "_col"
@@ -23,3 +25,16 @@ func create(mesh_name: String) -> void:
 	collision_layer = 0
 	
 	physics_material_override = load("res://Assets/Resources/Materials/bouncy.tres")
+
+
+func _process(delta: float) -> void:
+	if linear_velocity.is_zero_approx() and angular_velocity.is_zero_approx():
+		var despawn_timer = Timer.new()
+		despawn_timer.timeout.connect(_on_despawn_timeout)
+		
+		add_child(despawn_timer)
+		despawn_timer.start(3)
+
+
+func _on_despawn_timeout() -> void:
+	queue_free()
