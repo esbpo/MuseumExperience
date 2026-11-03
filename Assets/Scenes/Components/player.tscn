@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dqjie244vm10f"]
 
-[ext_resource type="Script" path="res://Assets/Scripts/Game/player.gd" id="1_p574l"]
+[ext_resource type="Script" uid="uid://d2hd1mbomaao3" path="res://Assets/Scripts/Game/player.gd" id="1_p574l"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2uckb"]
 height = 1.8
