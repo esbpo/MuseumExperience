@@ -13,6 +13,7 @@ var current_point: int = 0
 # Variable parts
 var target_coordinate: Vector3
 var wheel_rotation_weight: float = 0
+var moving: bool = true
 
 # External refs
 var path: Path3D
@@ -35,15 +36,19 @@ func _process(delta: float) -> void:
 	var tar2: Vector2 = Vector2(target_coordinate.x, target_coordinate.z)
 	var angle: float = pos2.angle_to_point(tar2)
 	
-	if (target_coordinate / global_position).length() < 1.74 and (target_coordinate / global_position).length() > 1.72: # 1.8 and 1.65 are close to sqrt(3)
-		tar2 = Vector2(player.global_position.x, player.global_position.z)
-		angle = pos2.angle_to_point(tar2)
-		rotation.y = -angle + PI/2
-	else:
+	if pos2.distance_squared_to(tar2) < 0.5 or not moving:
+		if moving:
+			MoveToPoint("next")
+		else:
+			tar2 = Vector2(player.global_position.x, player.global_position.z)
+			angle = pos2.angle_to_point(tar2)
+			rotation.y = -angle + PI/2
+	if moving:
 		_rotate_wheels(speed * delta)
-		var movement: Vector3 = Vector3(target_coordinate.x * cos(angle), 0, target_coordinate.z * sin(angle)).normalized() * speed * delta
+		var movement: Vector3 = Vector3(tar2.x - pos2.x, 0, tar2.y - pos2.y).normalized()
+		movement *= delta * speed
 		global_position += movement
-		rotation.y = angle - PI/2
+		rotation.y = -angle + PI/2
 
 func _rotate_wheels(s: float):
 	left_wheel.rotate_x(s)
@@ -107,3 +112,11 @@ func MoveToPoint(flag: StringName) -> void:
 		&"end":
 			current_point = l - 1
 	target_coordinate = path_points[current_point]
+
+## Start the butler moving
+func StartMoving() -> void:
+	moving = true
+
+## Stop the butler moving
+func StopMoving() -> void:
+	moving = false

@@ -5,6 +5,7 @@
 [ext_resource type="Material" uid="uid://bk8o4t4htc83k" path="res://Assets/Resources/Materials/material_bridge.tres" id="3_vhiyv"]
 [ext_resource type="PackedScene" uid="uid://do05m1j545a82" path="res://Assets/Scenes/Components/butler_npc.tscn" id="4_vhiyv"]
 [ext_resource type="PackedScene" uid="uid://dqjie244vm10f" path="res://Assets/Scenes/Components/player.tscn" id="5_k0fpo"]
+[ext_resource type="PackedScene" uid="uid://cd5gtl6wqb06w" path="res://Assets/Scenes/Components/butler_stop_area.tscn" id="6_1tyno"]
 
 [sub_resource type="Environment" id="Environment_epa72"]
 
@@ -192,8 +193,14 @@ metadata/_edit_lock_ = true
 transform = Transform3D(-0.9999474, 0, -0.008802329, 0, 1, 0, 0.008802329, 0, -0.9999474, -0.00036096573, 0, 0.016918182)
 
 [node name="ButlerNpc" parent="." unique_id=1146258784 instance=ExtResource("4_vhiyv")]
-transform = Transform3D(-0.7, 0, -6.119594e-08, 0, 0.7, 0, 6.119594e-08, 0, -0.7, 0.0018059909, 0.44783223, 12.932925)
+transform = Transform3D(-0.7, 0, -6.119594e-08, 0, 0.7, 0, 6.119594e-08, 0, -0.7, 0.0018059909, 0.44783223, 4.9065313)
 
 [node name="Player" parent="." unique_id=740230122 instance=ExtResource("5_k0fpo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 speed = 2.0
+
+[node name="ButlerStopArea" parent="." unique_id=1457149453 instance=ExtResource("6_1tyno")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.958527, 0.09999943, 9.21075)
+
+[node name="ButlerStopArea2" parent="." unique_id=2087520015 instance=ExtResource("6_1tyno")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 5.0004034)
