@@ -22,7 +22,7 @@ var player: CharacterBody3D
 func _ready() -> void:
 	left_wheel = $Wheel2
 	right_wheel = $Wheel
-	screen_label = $ButlerHead/Screen/ButlerScreenLabel
+	screen_label = $Screen/ButlerScreenLabel
 	path = $"/root/StartArea/ButlerPath"
 	player = $"../Player"
 	
