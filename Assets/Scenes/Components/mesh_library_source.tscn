@@ -6,10 +6,10 @@
 
 [sub_resource type="BoxMesh" id="BoxMesh_epa72"]
 material = ExtResource("1_tr8my")
-size = Vector3(2.19, 4, 0.2)
+size = Vector3(2, 4, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cptbk"]
-size = Vector3(2.2, 4, 0.2)
+size = Vector3(2, 4, 0.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_n5eui"]
 material = ExtResource("2_lieos")
@@ -31,6 +31,13 @@ size = Vector3(2, 0.2, 0.7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rdy4c"]
 size = Vector3(2, 0.2, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cptbk"]
+material = ExtResource("1_tr8my")
+size = Vector3(1, 4, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gdbd6"]
+size = Vector3(1, 4, 0.2)
 
 [node name="MeshLibrarySource" type="Node3D" unique_id=231030146]
 
@@ -69,3 +76,12 @@ mesh = SubResource("BoxMesh_fohw8")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bridge/StaticBody3D" unique_id=26257465]
 shape = SubResource("BoxShape3D_rdy4c")
+
+[node name="HalfWall" type="MeshInstance3D" parent="." unique_id=1169811798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2, -0.9)
+mesh = SubResource("BoxMesh_cptbk")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HalfWall" unique_id=1934798700]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HalfWall/StaticBody3D" unique_id=306317582]
+shape = SubResource("BoxShape3D_gdbd6")
