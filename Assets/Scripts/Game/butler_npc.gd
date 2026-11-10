@@ -21,6 +21,7 @@ var player: CharacterBody3D
 
 # Anger level
 var anger: int = 0
+var last_collision: ThrowableObject
 
 func _ready() -> void:
 	left_wheel = $Wheel2
@@ -126,7 +127,8 @@ func StopMoving() -> void:
 
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
-	if body is ThrowableObject and anger <= 7:
+	if body is ThrowableObject and anger <= 7 and body != last_collision:
+		last_collision = body
 		if anger <= 6:
 			anger += 1
 		SetExpression(anger)
