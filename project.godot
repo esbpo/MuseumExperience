@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Museum Experience"
+run/main_scene="uid://c06so7xeaunt"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://Assets/Resources/Textures/icon.svg"
 
@@ -20,7 +21,6 @@ Debug="*uid://cyjsvoahgvnb"
 
 [display]
 
-window/size/mode=2
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
