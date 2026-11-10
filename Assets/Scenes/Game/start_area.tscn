@@ -4,7 +4,7 @@
 [ext_resource type="Material" uid="uid://bob1p4knw1psp" path="res://Assets/Resources/Materials/material_floor.tres" id="2_voejd"]
 [ext_resource type="Material" uid="uid://bk8o4t4htc83k" path="res://Assets/Resources/Materials/material_bridge.tres" id="3_vhiyv"]
 [ext_resource type="PackedScene" uid="uid://do05m1j545a82" path="res://Assets/Scenes/Components/butler_npc.tscn" id="4_vhiyv"]
-[ext_resource type="PackedScene" uid="uid://dqjie244vm10f" path="res://Assets/Scenes/Components/player.tscn" id="5_k0fpo"]
+[ext_resource type="PackedScene" uid="uid://76xin4542ifw" path="res://Assets/Scenes/Components/player.tscn" id="5_k0fpo"]
 [ext_resource type="PackedScene" uid="uid://cd5gtl6wqb06w" path="res://Assets/Scenes/Components/butler_stop_area.tscn" id="6_1tyno"]
 
 [sub_resource type="Environment" id="Environment_epa72"]
