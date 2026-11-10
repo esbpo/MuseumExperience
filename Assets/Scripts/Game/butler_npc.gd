@@ -19,6 +19,9 @@ var moving: bool = true
 var path: Path3D
 var player: CharacterBody3D
 
+# Anger level
+var anger: int = 0
+
 func _ready() -> void:
 	left_wheel = $Wheel2
 	right_wheel = $Wheel
@@ -71,25 +74,25 @@ func SetExpression(e: int) -> void:
 	var text: String
 	match e:
 		0:
-			text = ":|"
+			text = ":D"
 		1:
 			text = ":)"
 		2:
-			text = ":D"
+			text = ":|"
 		3:
-			text = "Follow"
-		4:
-			text = "Hello"
-		5:
 			text = ":("
-		6:
+		4:
 			text = ">:("
-		7:
+		5:
 			text = ">:O"
-		8:
+		6:
 			text = "Stop"
-		9:
+		7:
 			text = "STOP"
+		8:
+			text = "Hello"
+		9:
+			text = "Follow"
 	screen_label.text = text
 
 ## Moves to a point on the path, depending on the provided flag. [br]
@@ -120,3 +123,15 @@ func StartMoving() -> void:
 ## Stop the butler moving
 func StopMoving() -> void:
 	moving = false
+
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	if body is ThrowableObject and anger <= 7:
+		if anger <= 6:
+			anger += 1
+		SetExpression(anger)
+		if anger == 7:
+			AttackPlayer()
+		
+func AttackPlayer() -> void:
+	print("Death 8")

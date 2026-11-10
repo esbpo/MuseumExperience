@@ -27,7 +27,7 @@ func create(mesh_name: String, min_speed: int = 0.5) -> void:
 	
 	# Can't push others but can be pushed itself
 	collision_mask = 1
-	collision_layer = 0
+	collision_layer = 2
 	
 	physics_material_override = load("res://Assets/Resources/Materials/bouncy.tres")
 
