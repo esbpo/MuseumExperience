@@ -1,3 +1,9 @@
-[gd_resource type="StyleBoxFlat" format=3 uid="uid://du05f2jgquvix"]
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://du05f2jgquvix"]
+
+[ext_resource type="Texture2D" uid="uid://cmuxxxgdlmcmd" path="res://Assets/Resources/Textures/bricks.png" id="1_nlfuc"]
 
 [resource]
+texture = ExtResource("1_nlfuc")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0.35606432, 0.35606432, 0.35606432, 1)

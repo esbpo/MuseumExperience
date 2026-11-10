@@ -17,7 +17,6 @@ func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 func _physics_process(delta: float) -> void:
-	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity.y -= gravity * delta
@@ -44,6 +43,7 @@ func _physics_process(delta: float) -> void:
 		velocity.z = lerp(velocity.z, direction.z * jump_speed, delta * 5.0)
 	
 	move_and_slide()
+
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
 		player_camera_pivot.rotate_y(-event.relative.x * SENSITIViTY)
