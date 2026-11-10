@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://cc2y3u4earfwa"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n5eui"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_n5eui"]
+material = SubResource("StandardMaterial3D_n5eui")
+size = Vector2(0.5, 0.4)
+
+[sub_resource type="PrismMesh" id="PrismMesh_epa72"]
+size = Vector3(0.6, 0.4, 0.7)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vij0y"]
+points = PackedVector3Array(0.3, -0.2, 0.3499315, 0, 0.2, 0.3499315, -0.3, -0.2, 0.3499315, 0.3, -0.2, -0.35, 0, 0.2, -0.35, -0.3, -0.2, -0.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh_epa72"]
+size = Vector3(0.3, 0.354, 0.342)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fsbjp"]
+points = PackedVector3Array(0.15, 0.177, 0.171, -0.15, 0.177, 0.171, 0.15, -0.177, 0.171, 0.15, 0.177, -0.171, -0.15, 0.177, -0.171, -0.15, -0.177, 0.171, 0.15, -0.177, -0.171, -0.15, -0.177, -0.171)
+
+[sub_resource type="PrismMesh" id="PrismMesh_n5eui"]
+left_to_right = 0.3
+size = Vector3(0.3, 0.2, 0.6)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_pycq4"]
+points = PackedVector3Array(0.15, -0.1, 0.3, -0.060023494, 0.1, 0.3, -0.15, -0.1, 0.3, 0.15, -0.1, -0.3, -0.060023494, 0.1, -0.3, -0.15, -0.1, -0.3)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_epa72"]
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.05
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fomby"]
+points = PackedVector3Array(0, -0.025, -0.15, -0.0147122145, -0.025, -0.14929523, 0, 0.025, -0.15, 0.014682844, -0.025, -0.14929523, -0.0147122145, 0.025, -0.14929523, -0.029277608, -0.025, -0.14712217, 0.014682844, 0.025, -0.14929523, 0.029248238, -0.025, -0.14712217, -0.029277608, 0.025, -0.14712217, -0.043549336, -0.025, -0.14356892, 0.029248238, 0.025, -0.14712217, 0.04351996, -0.025, -0.14356892, -0.043549336, 0.025, -0.14356892, -0.05740995, -0.025, -0.13860612, 0.04351996, 0.025, -0.14356892, 0.057380572, -0.025, -0.13860612, -0.05740995, 0.025, -0.13860612, -0.07071261, -0.025, -0.1322925, 0.057380572, 0.025, -0.13860612, 0.07068324, -0.025, -0.1322925, -0.07071261, 0.025, -0.1322925, -0.08333986, -0.025, -0.1247455, 0.07068324, 0.025, -0.1322925, 0.083310485, -0.025, -0.1247455, -0.08333986, 0.025, -0.1247455, -0.09517424, -0.025, -0.11596516, 0.083310485, 0.025, -0.1247455, 0.09514487, -0.025, -0.11596516, -0.09517424, 0.025, -0.11596516, -0.10606892, -0.025, -0.10606892, 0.09514487, 0.025, -0.11596516, 0.106039554, -0.025, -0.10606892, -0.10606892, 0.025, -0.10606892, -0.11596516, -0.025, -0.09517424, 0.106039554, 0.025, -0.10606892, 0.11593577, -0.025, -0.09517424, -0.11596516, 0.025, -0.09517424, -0.1247455, -0.025, -0.08333986, 0.11593577, 0.025, -0.09517424, 0.12471613, -0.025, -0.08333986, -0.1247455, 0.025, -0.08333986, -0.1322925, -0.025, -0.07071261, 0.12471613, 0.025, -0.08333986, 0.13226312, -0.025, -0.07071261, -0.1322925, 0.025, -0.07071261, -0.13860612, -0.025, -0.05740995, 0.13226312, 0.025, -0.07071261, 0.13857675, -0.025, -0.05740995, -0.13860612, 0.025, -0.05740995, -0.14356892, -0.025, -0.043549336, 0.13857675, 0.025, -0.05740995, 0.14353955, -0.025, -0.043549336, -0.14356892, 0.025, -0.043549336, -0.14712217, -0.025, -0.029277608, 0.14353955, 0.025, -0.043549336, 0.14709279, -0.025, -0.029277608, -0.14712217, 0.025, -0.029277608, -0.14929523, -0.025, -0.0147122145, 0.14709279, 0.025, -0.029277608, 0.14926586, -0.025, -0.0147122145, -0.14929523, 0.025, -0.0147122145, -0.15, -0.025, 0, 0.14926586, 0.025, -0.0147122145, 0.15, -0.025, 0, -0.15, 0.025, 0, -0.14929523, -0.025, 0.014682844, 0.15, 0.025, 0, 0.14926586, -0.025, 0.014682844, -0.14929523, 0.025, 0.014682844, -0.14712217, -0.025, 0.029248238, 0.14926586, 0.025, 0.014682844, 0.14709279, -0.025, 0.029248238, -0.14712217, 0.025, 0.029248238, -0.14356892, -0.025, 0.04351996, 0.14709279, 0.025, 0.029248238, 0.14353955, -0.025, 0.04351996, -0.14356892, 0.025, 0.04351996, -0.13860612, -0.025, 0.057380572, 0.14353955, 0.025, 0.04351996, 0.13857675, -0.025, 0.057380572, -0.13860612, 0.025, 0.057380572, -0.1322925, -0.025, 0.07068324, 0.13857675, 0.025, 0.057380572, 0.13226312, -0.025, 0.07068324, -0.1322925, 0.025, 0.07068324, -0.1247455, -0.025, 0.083310485, 0.13226312, 0.025, 0.07068324, 0.12471613, -0.025, 0.083310485, -0.1247455, 0.025, 0.083310485, -0.11596516, -0.025, 0.09514487, 0.12471613, 0.025, 0.083310485, 0.11593577, -0.025, 0.09514487, -0.11596516, 0.025, 0.09514487, -0.10606892, -0.025, 0.106039554, 0.11593577, 0.025, 0.09514487, 0.106039554, -0.025, 0.106039554, -0.10606892, 0.025, 0.106039554, -0.09517424, -0.025, 0.11593577, 0.106039554, 0.025, 0.106039554, 0.09514487, -0.025, 0.11593577, -0.09517424, 0.025, 0.11593577, -0.08333986, -0.025, 0.12471613, 0.09514487, 0.025, 0.11593577, 0.083310485, -0.025, 0.12471613, -0.08333986, 0.025, 0.12471613, -0.07071261, -0.025, 0.13226312, 0.083310485, 0.025, 0.12471613, 0.07068324, -0.025, 0.13226312, -0.07071261, 0.025, 0.13226312, -0.05740995, -0.025, 0.13857675, 0.07068324, 0.025, 0.13226312, 0.057380572, -0.025, 0.13857675, -0.05740995, 0.025, 0.13857675, -0.043549336, -0.025, 0.14353955, 0.057380572, 0.025, 0.13857675, 0.04351996, -0.025, 0.14353955, -0.043549336, 0.025, 0.14353955, -0.029277608, -0.025, 0.14709279, 0.04351996, 0.025, 0.14353955, 0.029248238, -0.025, 0.14709279, -0.029277608, 0.025, 0.14709279, -0.0147122145, -0.025, 0.14926586, 0.029248238, 0.025, 0.14709279, 0.014682844, -0.025, 0.14926586, -0.0147122145, 0.025, 0.14926586, 0, -0.025, 0.15, 0.014682844, 0.025, 0.14926586, 0, 0.025, 0.15)
+
+[sub_resource type="PrismMesh" id="PrismMesh_xdo38"]
+left_to_right = 0.0
+size = Vector3(0.35, 0.18, 0.3)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_njrv6"]
+points = PackedVector3Array(-0.175, -0.09, -0.15, -0.175, 0.09, -0.15, 0.17496575, -0.09, -0.15, -0.175, -0.09, 0.15, -0.175, 0.09, 0.15, 0.17496575, -0.09, 0.15)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_16n30"]
+points = PackedVector3Array(-0.175, -0.09, -0.15, -0.175, 0.09, -0.15, 0.17496575, -0.09, -0.15, -0.175, -0.09, 0.15, -0.175, 0.09, 0.15, 0.17496575, -0.09, 0.15)
+
+[node name="ButlerHead" type="Node3D" unique_id=1132411661]
+
+[node name="Screen" type="MeshInstance3D" parent="." unique_id=1731240250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.091563165)
+mesh = SubResource("QuadMesh_n5eui")
+
+[node name="ButlerScreenLabel" type="Label3D" parent="Screen" unique_id=1368014442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.001)
+double_sided = false
+text = ":D"
+
+[node name="MainBody" type="MeshInstance3D" parent="." unique_id=432470666]
+transform = Transform3D(-4.371139e-08, 0, 1, -1, -4.371139e-08, -4.371139e-08, 4.371139e-08, -1, 1.9106855e-15, 0, 0, -0.10892992)
+mesh = SubResource("PrismMesh_epa72")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MainBody" unique_id=1652771567]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MainBody/StaticBody3D" unique_id=1784709364]
+shape = SubResource("ConvexPolygonShape3D_vij0y")
+
+[node name="Stand" type="MeshInstance3D" parent="." unique_id=359887220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0013916045, -0.1769485, -0.12737331)
+mesh = SubResource("BoxMesh_epa72")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Stand" unique_id=2036496282]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stand/StaticBody3D" unique_id=370668040]
+shape = SubResource("ConvexPolygonShape3D_fsbjp")
+
+[node name="StandTop" type="MeshInstance3D" parent="." unique_id=1884999809]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, 0, 0.16192567, -0.07251738)
+mesh = SubResource("PrismMesh_n5eui")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StandTop" unique_id=1880533662]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StandTop/StaticBody3D" unique_id=1724327652]
+shape = SubResource("ConvexPolygonShape3D_pycq4")
+
+[node name="Bottom" type="MeshInstance3D" parent="." unique_id=322936892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.37169212, -0.11605254)
+mesh = SubResource("CylinderMesh_epa72")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Bottom" unique_id=100568189]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bottom/StaticBody3D" unique_id=1870300941]
+shape = SubResource("ConvexPolygonShape3D_fomby")
+
+[node name="SideLeft" type="MeshInstance3D" parent="." unique_id=1389818239]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.23988211, -0.17180032, -0.12909131)
+mesh = SubResource("PrismMesh_xdo38")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SideLeft" unique_id=1950073635]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SideLeft/StaticBody3D" unique_id=2098458216]
+shape = SubResource("ConvexPolygonShape3D_njrv6")
+
+[node name="SideRight" type="MeshInstance3D" parent="." unique_id=898532981]
+transform = Transform3D(4.371139e-08, -1, 8.742278e-08, -1, -4.371139e-08, 0, 3.821371e-15, -8.742278e-08, -1, -0.24, -0.172, -0.129)
+mesh = SubResource("PrismMesh_xdo38")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SideRight" unique_id=1371769344]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SideRight/StaticBody3D" unique_id=1903610704]
+shape = SubResource("ConvexPolygonShape3D_16n30")

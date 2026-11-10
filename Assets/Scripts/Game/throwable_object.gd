@@ -1,13 +1,9 @@
 extends RigidBody3D
 class_name ThrowableObject
-var speed_tresh: int
+var speed_tresh: float
 var despawn_timer: Timer
 
-func _ready() -> void:
-	pass
-
-
-func create(mesh_name: String, min_speed: int = 0.5) -> void:
+func create(mesh_name: String, min_speed: float = 0.5) -> void:
 	var col_name: String = mesh_name + "_col"
 	speed_tresh = min_speed
 
@@ -32,7 +28,7 @@ func create(mesh_name: String, min_speed: int = 0.5) -> void:
 	physics_material_override = load("res://Assets/Resources/Materials/bouncy.tres")
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if (abs(linear_velocity.length_squared()) < speed_tresh
 			and abs(angular_velocity.length_squared()) < speed_tresh
 			and despawn_timer.is_stopped()): # If not moving and timer isn't started
