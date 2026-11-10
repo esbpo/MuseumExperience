@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bwpdyjpmvua13"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_epa72"]
+
+[node name="Lamp" type="StaticBody3D" unique_id=337987304]
+
+[node name="LampMesh" type="MeshInstance3D" parent="." unique_id=1517600599]
+mesh = SubResource("BoxMesh_epa72")
