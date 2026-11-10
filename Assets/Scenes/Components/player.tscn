@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dqjie244vm10f"]
 
 [ext_resource type="Script" uid="uid://d2hd1mbomaao3" path="res://Assets/Scripts/Game/player.gd" id="1_p574l"]
+[ext_resource type="PackedScene" uid="uid://co1qjpj7ospo2" path="res://Assets/Scenes/UI/pause_menu.tscn" id="2_2lari"]
+[ext_resource type="Script" uid="uid://ll6ld6eahdtl" path="res://Assets/Scripts/UI/open_pause_menu.gd" id="2_jxt5p"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2uckb"]
 height = 1.8
@@ -45,3 +47,11 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 20
 text = "Press [e] to interact"
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1485139442]
+process_mode = 3
+visible = false
+script = ExtResource("2_jxt5p")
+
+[node name="PauseMenu" parent="PauseMenu" unique_id=369091014 instance=ExtResource("2_2lari")]
+[node name="ThrowMarker" type="Marker3D" parent="PlayerCameraPivot/PlayerCamera" unique_id=456169402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -1)

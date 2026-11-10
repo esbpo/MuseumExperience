@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://co1qjpj7ospo2"]
+
+[ext_resource type="StyleBox" uid="uid://5g3olj0ptprd" path="res://Assets/Resources/Styles/style_menu_outline.tres" id="1_p1bbj"]
+[ext_resource type="StyleBox" uid="uid://du05f2jgquvix" path="res://Assets/Resources/Styles/style_menu_background.tres" id="2_skb4u"]
+[ext_resource type="StyleBox" uid="uid://djy2ag2vrykyi" path="res://Assets/Resources/Styles/style_menu_button_base.tres" id="3_qdfea"]
+[ext_resource type="StyleBox" uid="uid://bcvulmd05fauv" path="res://Assets/Resources/Styles/style_menu_button_pressed.tres" id="4_uuhoj"]
+[ext_resource type="StyleBox" uid="uid://cqqmvlgtyb454" path="res://Assets/Resources/Styles/style_menu_button_hover.tres" id="5_55vab"]
+[ext_resource type="Script" uid="uid://g7ih01p3wbi3" path="res://Assets/Scripts/UI/Buttons/exit_game_button.gd" id="6_ldtt3"]
+[ext_resource type="Script" uid="uid://ba6nkrede6ug1" path="res://Assets/Scripts/UI/Buttons/resume_button.gd" id="6_skb4u"]
+[ext_resource type="Script" uid="uid://dplv03tjkltth" path="res://Assets/Scripts/UI/Buttons/switch_scene_button.gd" id="7_qdfea"]
+
+[node name="PauseMenu" type="Control" unique_id=369091014]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=486045803]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -200.0
+offset_right = 220.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("1_p1bbj")
+
+[node name="PauseMenuBackground" type="PanelContainer" parent="PanelContainer" unique_id=169062704]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_skb4u")
+
+[node name="PauseMenuMargin" type="MarginContainer" parent="PanelContainer/PauseMenuBackground" unique_id=41812472]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 40
+
+[node name="PauseMenuVAlign" type="VBoxContainer" parent="PanelContainer/PauseMenuBackground/PauseMenuMargin" unique_id=1057471080]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="ResumeButton" type="Button" parent="PanelContainer/PauseMenuBackground/PauseMenuMargin/PauseMenuVAlign" unique_id=702100778]
+custom_minimum_size = Vector2(400, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = ExtResource("3_qdfea")
+theme_override_styles/pressed = ExtResource("4_uuhoj")
+theme_override_styles/hover = ExtResource("5_55vab")
+text = "Resume"
+script = ExtResource("6_skb4u")
+
+[node name="QuitMenuButton" type="Button" parent="PanelContainer/PauseMenuBackground/PauseMenuMargin/PauseMenuVAlign" unique_id=635749209]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = ExtResource("3_qdfea")
+theme_override_styles/pressed = ExtResource("4_uuhoj")
+theme_override_styles/hover = ExtResource("5_55vab")
+text = "Quit to main menu"
+script = ExtResource("7_qdfea")
+scene = "res://Assets/Scenes/UI/main_menu.tscn"
+
+[node name="QuitGameButton" type="Button" parent="PanelContainer/PauseMenuBackground/PauseMenuMargin/PauseMenuVAlign" unique_id=1031666879]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = ExtResource("3_qdfea")
+theme_override_styles/pressed = ExtResource("4_uuhoj")
+theme_override_styles/hover = ExtResource("5_55vab")
+text = "Quit to desktop"
+script = ExtResource("6_ldtt3")
