@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dqjie244vm10f"]
+
+[ext_resource type="Script" uid="uid://d2hd1mbomaao3" path="res://Assets/Scripts/Game/player.gd" id="1_p574l"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2uckb"]
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_6pqxs"]
+height = 1.8
+
+[node name="Player" type="CharacterBody3D" unique_id=740230122]
+script = ExtResource("1_p574l")
+
+[node name="PlayerCollisionShape" type="CollisionShape3D" parent="." unique_id=1939976483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_2uckb")
+
+[node name="PlayerMesh" type="MeshInstance3D" parent="PlayerCollisionShape" unique_id=878476030]
+mesh = SubResource("CapsuleMesh_6pqxs")
+
+[node name="PlayerCameraPivot" type="Node3D" parent="." unique_id=2085844598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+
+[node name="PlayerCamera" type="Camera3D" parent="PlayerCameraPivot" unique_id=940297326]
+
+[node name="InteractRay" type="RayCast3D" parent="PlayerCameraPivot/PlayerCamera" unique_id=1809476762]
+target_position = Vector3(0, 0, -1.5)
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=996271449]
+
+[node name="InteractLabel" type="Label" parent="CanvasLayer" unique_id=1293942769]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -77.0
+offset_top = 12.0
+offset_right = 74.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "Press [e] to interact"
