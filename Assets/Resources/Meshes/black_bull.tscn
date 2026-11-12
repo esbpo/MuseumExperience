@@ -471,7 +471,7 @@ blend_shape_mode = 0
 [node name="Sketchfab_Scene" type="Node3D" unique_id=1284261493]
 
 [node name="Sketchfab_model" type="Node3D" parent="." unique_id=2006807450]
-transform = Transform3D(1, 0, 0, 0, 2.220446e-16, 1, 0, -1, 2.220446e-16, 0, -1, -0.7)
+transform = Transform3D(0.5, 0, 0, 0, -2.1855694e-08, 0.5, 0, -0.5, -2.1855694e-08, 0, -0.5, -0.35)
 
 [node name="178d99703d994b6ab73196d903ff5fa9_fbx" type="Node3D" parent="Sketchfab_model" unique_id=666150534]
 transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
