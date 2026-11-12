@@ -7,21 +7,27 @@ func _ready() -> void:
 	pass
 
 
-func create(mesh_name: String, min_speed: int = 0.5) -> void:
+func create(mesh_name: String, min_speed: int = 0.5, scene: bool = false) -> void:
 	var col_name: String = mesh_name + "_col"
 	speed_tresh = min_speed
 
-	# Mesh
-	var mesh: MeshInstance3D = MeshInstance3D.new()
-	mesh.mesh = load("res://Assets/Resources/Meshes/"+mesh_name+".tres")
+	if scene:
+		var mesh: PackedScene = load("res://Assets/Resources/Meshes/"+mesh_name+".tscn")
+		var loadedmesh: Node3D = mesh.instantiate()
+		add_child(loadedmesh)
+	else:
+		# Mesh
+		var mesh: MeshInstance3D = MeshInstance3D.new()
+		mesh.mesh = load("res://Assets/Resources/Meshes/"+mesh_name+".tres")
+		add_child(mesh)
+	
 	# CollisionShape
 	var col: CollisionShape3D = CollisionShape3D.new()
 	col.shape = load("res://Assets/Resources/Meshes/"+col_name+".tres")
 	# Despawn Timer
 	despawn_timer = Timer.new()
 	despawn_timer.timeout.connect(_on_despawn_timeout)
-		
-	add_child(mesh)
+	
 	add_child(col)
 	add_child(despawn_timer)
 	

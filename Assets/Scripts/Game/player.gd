@@ -13,6 +13,9 @@ const WALK_SPEED = 2.0
 const SENSITIViTY = 0.003
 const JUMP_VELOCITY = 4.5
 
+const OBJECTS: Array = ["can", "defibrillator", "flatscreen", "hose", "gas_mask"]
+var objectcycle: int = 0
+
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
@@ -32,7 +35,11 @@ func _physics_process(delta: float) -> void:
 		var throwable_object: ThrowableObject = ThrowableObject.new()
 		throwable_object.set_global_transform($PlayerCameraPivot/PlayerCamera/ThrowMarker.global_transform)
 		get_parent().add_child(throwable_object)
-		throwable_object.create("can", 1)
+		var sceneflag = true if objectcycle == 5 else false
+		throwable_object.create(OBJECTS[objectcycle], 1, sceneflag)
+		#throwable_object.create("black_bull", 1, true)
+		
+		objectcycle = (objectcycle + 1) % len(OBJECTS)
 		
 		#Calculate velocity with flat angles
 		var marker = $PlayerCameraPivot/PlayerCamera/ThrowMarker
@@ -43,7 +50,7 @@ func _physics_process(delta: float) -> void:
 			cos(flat_angle) * cos(marker.global_rotation.x),
 			marker.global_rotation.x,
 			sin(flat_angle) * cos(marker.global_rotation.x)
-		) * 10
+		).normalized() * 10
 		throwable_object.linear_velocity = throw_velocity
 	
 	var input_dir = Input.get_vector("Left", "Right", "Forward", "Backward")
