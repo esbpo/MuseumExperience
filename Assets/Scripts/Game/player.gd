@@ -2,19 +2,32 @@ extends CharacterBody3D
 
 @onready var player_camera_pivot: Node3D = $PlayerCameraPivot
 @onready var player_camera: Camera3D = $PlayerCameraPivot/PlayerCamera
+@onready var interact_ray: RayCast3D = $PlayerCameraPivot/PlayerCamera/InteractRay
+@onready var interact_label: Label = $CanvasLayer/InteractLabel
 
-var jump_speed = WALK_SPEED
-var direction
 @export var speed: float
-var gravity = 9.8
-
-const STAND_HEIGHT = 1.80
-const WALK_SPEED = 2.0
-const SENSITIViTY = 0.003
-const JUMP_VELOCITY = 4.5
+var jump_speed: float = WALK_SPEED
+var direction: Vector3
+var gravity: float = 9.8
+var collider: Area3D
+const STAND_HEIGHT: float = 1.80
+const WALK_SPEED: float = 2.0
+const SENSITIViTY: float = 0.003
+const JUMP_VELOCITY: float = 4.5
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	
+func _process(_delta: float) -> void:
+	if interact_ray.is_colliding():
+		collider = interact_ray.get_collider()
+		if collider is PlayerInteractables:
+			interact_label.visible = true
+		else:
+			interact_label.visible = false
+	if Input.is_action_just_pressed("Interact"):
+		if interact_ray.is_colliding() and collider is PlayerInteractables:
+			collider.PlayerInteract()
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
