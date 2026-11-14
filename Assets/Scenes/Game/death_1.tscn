@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://bwpdyjpmvua13" path="res://Assets/Scenes/Components/lamp.tscn" id="2_adt4g"]
 [ext_resource type="LightmapGIData" uid="uid://dhlpkmrhg1r3c" path="res://_Internal/death_1.lmbake" id="3_tutky"]
 [ext_resource type="PackedScene" uid="uid://biu3laf2ux7m8" path="res://Assets/Scenes/Components/bed.tscn" id="4_n3fhb"]
+[ext_resource type="Script" uid="uid://1u3jhvq8yn34" path="res://Assets/Scripts/Game/interactable_object.gd" id="5_1tihg"]
+[ext_resource type="Script" uid="uid://bvcajrxjtxcre" path="res://Assets/Scripts/Game/give_heart_attack.gd" id="5_mncfe"]
+[ext_resource type="StyleBox" uid="uid://0qfwwp2586be" path="res://Assets/Resources/Styles/style_damage_tick.tres" id="7_32tqj"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xdo38"]
 
@@ -97,6 +100,9 @@ size = Vector3(3, 0.1, 10)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_43r2n"]
 size = Vector3(3, 0.1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_epa72"]
+size = Vector3(1, 1, 2.0674438)
 
 [node name="Death1" type="Node3D" unique_id=423395139]
 
@@ -245,3 +251,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.945, -2)
 
 [node name="Bed" parent="." unique_id=1550571157 instance=ExtResource("4_n3fhb")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.45, -3.808)
+script = ExtResource("5_mncfe")
+
+[node name="PlayerInteractables" type="Area3D" parent="Bed" unique_id=277126744 node_paths=PackedStringArray("node")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.472973e-09, -0.45, -0.028287888)
+script = ExtResource("5_1tihg")
+callback = "callback"
+node = NodePath("..")
+metadata/_custom_type_script = "uid://1u3jhvq8yn34"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bed/PlayerInteractables" unique_id=680188300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.423, 0)
+shape = SubResource("BoxShape3D_epa72")
+
+[node name="DamageLayer" type="CanvasLayer" parent="." unique_id=293740315]
+
+[node name="Panel" type="Panel" parent="DamageLayer" unique_id=586418735]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("7_32tqj")
