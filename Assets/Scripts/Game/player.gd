@@ -25,6 +25,8 @@ func _process(_delta: float) -> void:
 			interact_label.visible = true
 		else:
 			interact_label.visible = false
+	else:
+		interact_label.visible = false
 	if Input.is_action_just_pressed("Interact"):
 		if interact_ray.is_colliding() and collider is PlayerInteractables:
 			collider.PlayerInteract()
@@ -76,8 +78,12 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 
-func _unhandled_input(event):
-	if event is InputEventMouseMotion:
+func _input(event):
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		player_camera_pivot.rotate_y(-event.relative.x * SENSITIViTY)
 		player_camera.rotate_x(-event.relative.y * SENSITIViTY)
 		player_camera.rotation.x = clamp(player_camera.rotation.x, deg_to_rad(-90), deg_to_rad(90))
+
+func Die(for_real_for_real: bool = false):
+	if not for_real_for_real:
+		get_tree().change_scene_to_file("res://Assets/Scenes/Game/start_area.tscn")
