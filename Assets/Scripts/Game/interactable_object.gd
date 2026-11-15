@@ -6,7 +6,9 @@ class_name PlayerInteractables
 @export var callback: String
 @export var node: Node
 
-
+func _ready() -> void:
+	set_collision_layer_value(8, true)
+	set_collision_layer_value(1, false)
 
 func PlayerInteract():
 	#mesh_instance_3d.visible = not mesh_instance_3d.visible

@@ -28,8 +28,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
 
 [node name="InteractRay" type="RayCast3D" parent="PlayerCameraPivot/PlayerCamera" unique_id=1809476762]
 target_position = Vector3(0, 0, -1.5)
+collision_mask = 128
 collide_with_areas = true
 collide_with_bodies = false
+
+[node name="ThrowMarker" type="Marker3D" parent="PlayerCameraPivot/PlayerCamera" unique_id=456169402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -1)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=996271449]
 
@@ -48,8 +52,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 20
 text = "Press [e] to interact"
-[node name="ThrowMarker" type="Marker3D" parent="PlayerCameraPivot/PlayerCamera" unique_id=456169402]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -1)
 
 [node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1485139442]
 process_mode = 3

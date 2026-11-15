@@ -6,14 +6,15 @@ var right_wheel: Node3D
 var screen_label: Label3D
 
 # Constants
-var speed: float = 1
+const speed: float = 1
 var path_points: PackedVector3Array
-var current_point: int = 0
 
 # Variable parts
+var current_point: int = 0
 var target_coordinate: Vector3
 var wheel_rotation_weight: float = 0
 var moving: bool = true
+var can_move: bool = true
 
 # External refs
 var path: Path3D
@@ -29,7 +30,7 @@ func _ready() -> void:
 	screen_label = $Screen/ButlerScreenLabel
 	path = $"/root/StartArea/ButlerPath"
 	player = $"../Player"
-	
+	SetExpression(anger)
 	path_points = path.curve.get_baked_points()
 	for i in range(len(path_points)):
 		path_points[i] += path.global_position
@@ -120,11 +121,12 @@ func MoveToPoint(flag: StringName) -> void:
 ## Start the butler moving
 func StartMoving() -> void:
 	moving = true
+	can_move = false
+	MoveToPoint("Current")
 
 ## Stop the butler moving
 func StopMoving() -> void:
 	moving = false
-
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is ThrowableObject and anger <= 7 and body != last_collision:
@@ -137,3 +139,17 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 		
 func AttackPlayer() -> void:
 	print("Death 8")
+
+func callback() -> void:
+	if can_move:
+		StartMoving()
+		
+func GetInfo() -> Dictionary:
+	var dict: Dictionary = {"current_point": current_point, "target_coordinate": target_coordinate, "anger": anger}
+	return dict
+
+func SetInfo(dict: Dictionary) -> void:
+	current_point = dict["current_point"]
+	target_coordinate = dict["target_coordinate"]
+	anger = dict["anger"]
+	

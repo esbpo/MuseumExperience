@@ -86,4 +86,4 @@ func _input(event):
 
 func Die(for_real_for_real: bool = false):
 	if not for_real_for_real:
-		get_tree().change_scene_to_file("res://Assets/Scenes/Game/start_area.tscn")
+		ScoreKeeper.ReturnToMain()
