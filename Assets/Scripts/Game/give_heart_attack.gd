@@ -15,6 +15,7 @@ func callback() -> void:
 		add_child(damage_tick_timer)
 		heart_attack_timer.connect("timeout", SwitchTimer)
 		HeartAttackBegin()
+		remove_child($PlayerInteractables)
 
 func HeartAttackBegin() -> void:
 	heart_attack_timer.start(1)

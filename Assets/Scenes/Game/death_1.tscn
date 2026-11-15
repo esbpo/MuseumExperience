@@ -227,7 +227,6 @@ shape = SubResource("BoxShape3D_43r2n")
 
 [node name="Player" parent="." unique_id=740230122 instance=ExtResource("1_3phnj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02225894, 0.29321122, 14.0956135)
-speed = 2.0
 
 [node name="Lamps" type="Node3D" parent="." unique_id=1108822921]
 
