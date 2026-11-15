@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dbl7ximkqpgbh"]
+
+[ext_resource type="Script" uid="uid://dygv86xp55s3p" path="res://Assets/Scripts/UI/inventory.gd" id="1_ylihq"]
+
+[node name="Inventory" type="Control" unique_id=310136271]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_ylihq")
