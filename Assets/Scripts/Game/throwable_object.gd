@@ -2,6 +2,7 @@ extends RigidBody3D
 class_name ThrowableObject
 var speed_tresh: int
 var despawn_timer: Timer
+var icon
 
 func _ready() -> void:
 	pass
@@ -27,6 +28,8 @@ func create(mesh_name: String, min_speed: int = 0.5, scene: bool = false) -> voi
 	# Despawn Timer
 	despawn_timer = Timer.new()
 	despawn_timer.timeout.connect(_on_despawn_timeout)
+	
+	icon = load("res://Assets/Resources/Textures/"+mesh_name+".png")
 	
 	add_child(col)
 	add_child(despawn_timer)
