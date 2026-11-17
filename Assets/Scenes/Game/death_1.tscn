@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dqjie244vm10f" path="res://Assets/Scenes/Components/player.tscn" id="1_3phnj"]
 [ext_resource type="PackedScene" uid="uid://bwpdyjpmvua13" path="res://Assets/Scenes/Components/lamp.tscn" id="2_adt4g"]
+[ext_resource type="Texture2D" uid="uid://cvw0d4uhksuam" path="res://Assets/Resources/Textures/texture_wood_floor.png" id="2_cacf0"]
 [ext_resource type="LightmapGIData" uid="uid://dhlpkmrhg1r3c" path="res://_Internal/death_1.lmbake" id="3_tutky"]
 [ext_resource type="PackedScene" uid="uid://biu3laf2ux7m8" path="res://Assets/Scenes/Components/bed.tscn" id="4_n3fhb"]
 [ext_resource type="Script" uid="uid://1u3jhvq8yn34" path="res://Assets/Scripts/Game/interactable_object.gd" id="5_1tihg"]
@@ -16,6 +17,10 @@ sky_material = SubResource("ProceduralSkyMaterial_xdo38")
 [sub_resource type="Environment" id="Environment_epa72"]
 background_mode = 2
 sky = SubResource("Sky_n5eui")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_32tqj"]
+albedo_texture = ExtResource("2_cacf0")
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_epa72"]
 lightmap_size_hint = Vector2i(104, 57)
@@ -102,7 +107,7 @@ size = Vector3(3, 0.1, 10)
 size = Vector3(3, 0.1, 10)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_epa72"]
-size = Vector3(1, 1, 2.0674438)
+size = Vector3(1.9, 1, 2.067)
 
 [node name="Death1" type="Node3D" unique_id=423395139]
 
@@ -120,6 +125,7 @@ light_data = ExtResource("3_tutky")
 [node name="Floor" type="StaticBody3D" parent="." unique_id=1250462202]
 
 [node name="FloorMesh" type="MeshInstance3D" parent="Floor" unique_id=804476332]
+material_override = SubResource("StandardMaterial3D_32tqj")
 mesh = SubResource("BoxMesh_epa72")
 
 [node name="FloorShape" type="CollisionShape3D" parent="Floor" unique_id=142657969]
@@ -127,6 +133,7 @@ shape = SubResource("BoxShape3D_6njx1")
 
 [node name="FloorHallMesh" type="MeshInstance3D" parent="Floor" unique_id=2142934658]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+material_override = SubResource("StandardMaterial3D_32tqj")
 mesh = SubResource("BoxMesh_n5eui")
 
 [node name="FloorHallShape" type="CollisionShape3D" parent="Floor" unique_id=1415223789]

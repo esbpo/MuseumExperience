@@ -206,3 +206,24 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0
 [node name="Exhibition" parent="." unique_id=432974244 instance=ExtResource("7_s08gj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8750005, 1.4825395, 7.0467205)
 packed_scene = ExtResource("8_yyqdm")
+
+[node name="ButlerStopArea3" parent="." unique_id=1589703079 instance=ExtResource("6_1tyno")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2429744, 0.099999905, 20.006264)
+
+[node name="ButlerStopArea4" parent="." unique_id=1717916132 instance=ExtResource("6_1tyno")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.981183, 0.10000014, 25.217157)
+
+[node name="ButlerStopArea5" parent="." unique_id=333084732 instance=ExtResource("6_1tyno")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7913065, 0.100000024, 37.990845)
+
+[node name="ButlerStopArea6" parent="." unique_id=1546957772 instance=ExtResource("6_1tyno")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.2905676, 0.099999905, 40.810078)
+
+[node name="ButlerStopArea7" parent="." unique_id=1342009436 instance=ExtResource("6_1tyno")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.8929267, 0.099999905, 27.136244)
+
+[node name="ButlerStopArea8" parent="." unique_id=601820564 instance=ExtResource("6_1tyno")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.153609, 0.100000024, 39.960648)
+
+[node name="ButlerStopArea9" parent="." unique_id=1186315467 instance=ExtResource("6_1tyno")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.442167, 0.099999666, 39.91355)

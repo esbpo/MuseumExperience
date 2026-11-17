@@ -1,47 +1,72 @@
 [gd_scene format=3 uid="uid://biu3laf2ux7m8"]
 
+[ext_resource type="Texture2D" uid="uid://c6tvx1rldbm7p" path="res://Assets/Resources/Textures/texture_fabric.png" id="1_cwtws"]
 [ext_resource type="CylinderMesh" uid="uid://c48xurkigig30" path="res://Assets/Resources/Meshes/bed_leg.tres" id="1_qqmdt"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_xidto"]
-lightmap_size_hint = Vector2i(18, 20)
-add_uv2 = true
-size = Vector3(0.9, 0.4, 2)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cxdf6"]
+albedo_texture = ExtResource("1_cwtws")
+uv1_triplanar = true
 
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_cwtws"]
-data = PackedVector3Array(-0.45, 0.19999999, 1, 0.45, 0.19999999, 1, -0.45, -0.19999999, 1, 0.45, 0.19999999, 1, 0.45, -0.19999999, 1, -0.45, -0.19999999, 1, 0.45, 0.19999999, -1, -0.45, 0.19999999, -1, 0.45, -0.19999999, -1, -0.45, 0.19999999, -1, -0.45, -0.19999999, -1, 0.45, -0.19999999, -1, 0.45, 0.19999999, 1, 0.45, 0.19999999, -1, 0.45, -0.19999999, 1, 0.45, 0.19999999, -1, 0.45, -0.19999999, -1, 0.45, -0.19999999, 1, -0.45, 0.19999999, -1, -0.45, 0.19999999, 1, -0.45, -0.19999999, -1, -0.45, 0.19999999, 1, -0.45, -0.19999999, 1, -0.45, -0.19999999, -1, 0.45, 0.19999999, 1, -0.45, 0.19999999, 1, 0.45, 0.19999999, -1, -0.45, 0.19999999, 1, -0.45, 0.19999999, -1, 0.45, 0.19999999, -1, -0.45, -0.19999999, 1, 0.45, -0.19999999, 1, -0.45, -0.19999999, -1, 0.45, -0.19999999, 1, 0.45, -0.19999999, -1, -0.45, -0.19999999, -1)
+[sub_resource type="BoxMesh" id="BoxMesh_xidto"]
+lightmap_size_hint = Vector2i(23, 20)
+add_uv2 = true
+size = Vector3(1.8, 0.4, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cwtws"]
+size = Vector3(1.8, 0.4, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cwtws"]
+albedo_color = Color(0.5663658, 0.4341487, 0.15572506, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fe7v0"]
+albedo_color = Color(0.5647059, 0.43529412, 0.15686275, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v23sf"]
+albedo_color = Color(0.5647059, 0.43529412, 0.15686275, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ejdta"]
+albedo_color = Color(0.5647059, 0.43529412, 0.15686275, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kdmrb"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_epa72"]
-lightmap_size_hint = Vector2i(6, 5)
+lightmap_size_hint = Vector2i(6, 8)
 add_uv2 = true
 radius = 0.14794922
-height = 0.6226196
+height = 1.2
 
 [node name="Bed" type="StaticBody3D" unique_id=1550571157]
 
 [node name="Mattress" type="MeshInstance3D" parent="." unique_id=1329142240]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+material_override = SubResource("StandardMaterial3D_cxdf6")
 mesh = SubResource("BoxMesh_xidto")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=451111706]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=172239110]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-shape = SubResource("ConcavePolygonShape3D_cwtws")
+shape = SubResource("BoxShape3D_cwtws")
 
 [node name="LegFR" type="MeshInstance3D" parent="." unique_id=416672629]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, -0.2, 0.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, -0.2, 0.9)
+material_override = SubResource("StandardMaterial3D_cwtws")
 mesh = ExtResource("1_qqmdt")
 
 [node name="LegFL" type="MeshInstance3D" parent="." unique_id=248443592]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.2, 0.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, -0.2, 0.9)
+material_override = SubResource("StandardMaterial3D_fe7v0")
 mesh = ExtResource("1_qqmdt")
 
 [node name="LegBR" type="MeshInstance3D" parent="." unique_id=847515946]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, -0.2, -0.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, -0.2, -0.9)
+material_override = SubResource("StandardMaterial3D_v23sf")
 mesh = ExtResource("1_qqmdt")
 
 [node name="LegBL" type="MeshInstance3D" parent="." unique_id=614090908]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.2, -0.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, -0.2, -0.9)
+material_override = SubResource("StandardMaterial3D_ejdta")
 mesh = ExtResource("1_qqmdt")
 
 [node name="Pillow" type="MeshInstance3D" parent="." unique_id=1226246974]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.37, 0.796)
+material_override = SubResource("StandardMaterial3D_kdmrb")
 mesh = SubResource("CapsuleMesh_epa72")
