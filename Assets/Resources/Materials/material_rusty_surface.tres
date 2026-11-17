@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dad7voqnlrcfw"]
+
+[ext_resource type="Texture2D" uid="uid://cx2u34u5a1chq" path="res://Assets/Resources/Textures/black_grey_rust.png" id="1_5dn7w"]
+
+[resource]
+albedo_texture = ExtResource("1_5dn7w")
+uv1_scale = Vector3(2.5, 0.5, 1)
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv2_triplanar = true
+disable_receive_shadows = true
