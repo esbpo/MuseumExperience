@@ -19,6 +19,10 @@ func _process(_delta: float) -> void:
 		move_inventory_slot(1)
 	if Input.is_action_just_pressed("InventoryDown"):
 		move_inventory_slot(-1)
+	if Input.is_action_just_pressed("_add_to_slot"):
+		var object = ThrowableObject.new()
+		object.create(OBJECTS[objectcycle])
+		add_to_slot(object)
 	if Input.is_action_just_pressed("_add"):
 		var object = ThrowableObject.new()
 		object.create(OBJECTS[objectcycle])
@@ -48,7 +52,7 @@ func move_inventory_slot(amount: int) -> void:
 	inventory[current_slot].show_cursor()
 
 
-func add_to_inventory(object: ThrowableObject) -> void:
+func add_to_slot(object: ThrowableObject) -> void:
 	inventory[current_slot].add_item(object)
 
 
@@ -63,3 +67,9 @@ func remove_from_inventory(slot: int) -> void: # Remove from specific slot
 
 func get_slot() -> InventorySlot:
 	return inventory[current_slot]
+
+
+func add_to_inventory(object: ThrowableObject) -> void:
+	for slot in inventory:
+		if slot.add_item(object):
+			return
