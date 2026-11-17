@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dqjie244vm10f"]
 
 [ext_resource type="Script" uid="uid://d2hd1mbomaao3" path="res://Assets/Scripts/Game/player.gd" id="1_p574l"]
-[ext_resource type="PackedScene" uid="uid://dbl7ximkqpgbh" path="res://Assets/Scenes/UI/inventory.tscn" id="2_2lari"]
 [ext_resource type="PackedScene" uid="uid://co1qjpj7ospo2" path="res://Assets/Scenes/UI/pause_menu.tscn" id="2_2fedf"]
+[ext_resource type="PackedScene" uid="uid://dbl7ximkqpgbh" path="res://Assets/Scenes/UI/inventory.tscn" id="2_2lari"]
 [ext_resource type="Script" uid="uid://ll6ld6eahdtl" path="res://Assets/Scripts/UI/open_pause_menu.gd" id="2_jxt5p"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2uckb"]
@@ -27,9 +27,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
 
 [node name="PlayerCamera" type="Camera3D" parent="PlayerCameraPivot" unique_id=940297326]
 
-[node name="InventoryCanvasLayer" type="CanvasLayer" parent="." unique_id=997992204]
-
-[node name="Inventory" parent="InventoryCanvasLayer" unique_id=1853530417 instance=ExtResource("2_2lari")]
 [node name="InteractRay" type="RayCast3D" parent="PlayerCameraPivot/PlayerCamera" unique_id=1809476762]
 target_position = Vector3(0, 0, -1.5)
 collision_mask = 128
@@ -38,6 +35,10 @@ collide_with_bodies = false
 
 [node name="ThrowMarker" type="Marker3D" parent="PlayerCameraPivot/PlayerCamera" unique_id=456169402]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -1)
+
+[node name="InventoryCanvasLayer" type="CanvasLayer" parent="." unique_id=997992204]
+
+[node name="Inventory" parent="InventoryCanvasLayer" unique_id=1853530417 instance=ExtResource("2_2lari")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=996271449]
 
@@ -62,4 +63,4 @@ process_mode = 3
 visible = false
 script = ExtResource("2_jxt5p")
 
-[node name="PauseMenu" parent="PauseMenu" unique_id=369091014 instance=ExtResource("2_2lari")]
+[node name="PauseMenu" parent="PauseMenu" unique_id=369091014 instance=ExtResource("2_2fedf")]
