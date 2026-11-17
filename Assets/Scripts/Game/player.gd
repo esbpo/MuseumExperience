@@ -13,7 +13,7 @@ const WALK_SPEED = 2.0
 const SENSITIViTY = 0.003
 const JUMP_VELOCITY = 4.5
 
-@onready var Inventory = $CanvasLayer/Inventory
+@onready var Inventory = $InventoryCanvasLayer/Inventory
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)

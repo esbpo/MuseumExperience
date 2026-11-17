@@ -27,6 +27,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
 [node name="ThrowMarker" type="Marker3D" parent="PlayerCameraPivot/PlayerCamera" unique_id=456169402]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -1)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=997992204]
+[node name="InventoryCanvasLayer" type="CanvasLayer" parent="." unique_id=997992204]
 
-[node name="Inventory" parent="CanvasLayer" unique_id=1853530417 instance=ExtResource("2_2lari")]
+[node name="Inventory" parent="InventoryCanvasLayer" unique_id=1853530417 instance=ExtResource("2_2lari")]
