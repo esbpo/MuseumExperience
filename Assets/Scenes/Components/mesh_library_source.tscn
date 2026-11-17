@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://c6m1ku5vjxk1p"]
 
-[ext_resource type="Material" uid="uid://dl7dw3rmapdns" path="res://Assets/Resources/Materials/material_wall.tres" id="1_tr8my"]
+[ext_resource type="Material" uid="uid://bt0pxgw3o072u" path="res://Assets/Resources/Materials/material_plaster.tres" id="1_ooapk"]
 [ext_resource type="Material" uid="uid://bob1p4knw1psp" path="res://Assets/Resources/Materials/material_floor.tres" id="2_lieos"]
 [ext_resource type="Material" uid="uid://bk8o4t4htc83k" path="res://Assets/Resources/Materials/material_bridge.tres" id="3_cptbk"]
+[ext_resource type="ArrayMesh" path="res://Assets/Resources/Meshes/ceiling2.tres" id="6_gdbd6"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_epa72"]
-material = ExtResource("1_tr8my")
+material = ExtResource("1_ooapk")
 size = Vector3(2, 4, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cptbk"]
@@ -16,10 +17,6 @@ material = ExtResource("2_lieos")
 size = Vector3(2, 0.2, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tr8my"]
-size = Vector3(2, 0.2, 2)
-
-[sub_resource type="BoxMesh" id="BoxMesh_0nt2x"]
-material = ExtResource("1_tr8my")
 size = Vector3(2, 0.2, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ooapk"]
@@ -33,7 +30,7 @@ size = Vector3(2, 0.2, 0.7)
 size = Vector3(2, 0.2, 0.7)
 
 [sub_resource type="BoxMesh" id="BoxMesh_cptbk"]
-material = ExtResource("1_tr8my")
+material = ExtResource("1_ooapk")
 size = Vector3(1, 4, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gdbd6"]
@@ -60,10 +57,12 @@ mesh = SubResource("BoxMesh_n5eui")
 shape = SubResource("BoxShape3D_tr8my")
 
 [node name="Ceiling" type="MeshInstance3D" parent="." unique_id=319458943]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.1, 0)
-mesh = SubResource("BoxMesh_0nt2x")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2.1, -1)
+material_override = ExtResource("2_lieos")
+mesh = ExtResource("6_gdbd6")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Ceiling" unique_id=1829333456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ceiling/StaticBody3D" unique_id=570572885]
 shape = SubResource("BoxShape3D_ooapk")
