@@ -16,6 +16,8 @@ const JUMP_VELOCITY = 4.5
 const OBJECTS: Array = ["can", "defibrillator", "flatscreen", "hose", "gas_mask"]
 var objectcycle: int = 0
 
+@onready var Inventory = $CanvasLayer/Inventory
+
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
@@ -32,26 +34,27 @@ func _physics_process(delta: float) -> void:
 	
 	# Handle throw
 	if Input.is_action_just_pressed("Throw"):
-		var throwable_object: ThrowableObject = ThrowableObject.new()
-		throwable_object.set_global_transform($PlayerCameraPivot/PlayerCamera/ThrowMarker.global_transform)
-		get_parent().add_child(throwable_object)
-		var sceneflag = true if objectcycle == 5 else false
-		throwable_object.create(OBJECTS[objectcycle], 1, sceneflag)
-		#throwable_object.create("black_bull", 1, true)
+		var item: ThrowableObject = Inventory.get_slot().throwable_object
+		if item:
+			var throwable_object: ThrowableObject = ThrowableObject.new()
+			throwable_object.set_global_transform($PlayerCameraPivot/PlayerCamera/ThrowMarker.global_transform)
+			get_parent().add_child(throwable_object)
+			var sceneflag = true if item.object_name == "black_bull" else false
+			throwable_object.create(item.object_name, 1, sceneflag)
+			
+			Inventory.throw()
 		
-		objectcycle = (objectcycle + 1) % len(OBJECTS)
-		
-		#Calculate velocity with flat angles
-		var marker = $PlayerCameraPivot/PlayerCamera/ThrowMarker
-		var player_pos = Vector2(global_position.x,global_position.z)
-		var marker_pos = Vector2(marker.global_position.x,marker.global_position.z)
-		var flat_angle = player_pos.angle_to_point(marker_pos)
-		var throw_velocity = Vector3(
-			cos(flat_angle) * cos(marker.global_rotation.x),
-			marker.global_rotation.x,
-			sin(flat_angle) * cos(marker.global_rotation.x)
-		).normalized() * 10
-		throwable_object.linear_velocity = throw_velocity
+			#Calculate velocity with flat angles
+			var marker = $PlayerCameraPivot/PlayerCamera/ThrowMarker
+			var player_pos = Vector2(global_position.x,global_position.z)
+			var marker_pos = Vector2(marker.global_position.x,marker.global_position.z)
+			var flat_angle = player_pos.angle_to_point(marker_pos)
+			var throw_velocity = Vector3(
+				cos(flat_angle) * cos(marker.global_rotation.x),
+				marker.global_rotation.x,
+				sin(flat_angle) * cos(marker.global_rotation.x)
+			).normalized() * 10
+			throwable_object.linear_velocity = throw_velocity
 	
 	var input_dir = Input.get_vector("Left", "Right", "Forward", "Backward")
 	direction = (player_camera_pivot.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()

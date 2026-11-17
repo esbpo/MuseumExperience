@@ -30,12 +30,9 @@ func add_item(object: ThrowableObject) -> bool:
 		return true
 	return false
 
-func remove_item() -> bool:
-	if throwable_object != null:
-		InventoryItem.texture = null
-		throwable_object = null
-		return true
-	return false
+func remove_item() -> void:
+	InventoryItem.texture = null
+	throwable_object = null
 
 func show_cursor() -> void:
 	InventoryCursor.show()

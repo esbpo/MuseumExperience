@@ -3,12 +3,14 @@ class_name ThrowableObject
 var speed_tresh: int
 var despawn_timer: Timer
 var icon
+var object_name
 
 func _ready() -> void:
 	pass
 
 
 func create(mesh_name: String, min_speed: int = 0.5, scene: bool = false) -> void:
+	object_name = mesh_name
 	var col_name: String = mesh_name + "_col"
 	speed_tresh = min_speed
 

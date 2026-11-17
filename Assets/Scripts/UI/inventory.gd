@@ -23,8 +23,6 @@ func _process(_delta: float) -> void:
 		move_inventory_slot(-1)
 	if Input.is_action_just_pressed("Jump"):
 		add_to_inventory(can)
-	if Input.is_action_just_pressed("Throw"):
-		throw()
 
 
 func create(inv_size: int) -> void:
@@ -50,10 +48,14 @@ func add_to_inventory(object: ThrowableObject) -> void:
 	inventory[current_slot].add_item(object)
 
 
-func throw() -> bool:
-	return inventory[current_slot].remove_item()
+func throw() -> void:
+	inventory[current_slot].remove_item()
 
 
 func remove_from_inventory(slot: int) -> void: # Remove from specific slot
 	if slot < inventory_size - 1:
 		inventory[slot] = null
+
+
+func get_slot() -> InventorySlot:
+	return inventory[current_slot]
