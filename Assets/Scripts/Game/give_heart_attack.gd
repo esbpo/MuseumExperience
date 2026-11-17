@@ -36,7 +36,7 @@ func _process(_delta: float) -> void:
 		
 		if heart_durability <= 0:
 			attacking_heart = false
-			player.Die()
+			player.Die("defibrillator")
 	
 	# Modulate the damage colour
 	damage_style.border_color = Color(0.788, 0.0, 0.0, clampf(clampf(.3/(abs(damage_tick_timer.time_left - .5)+0.001), 0, 1)-0.4, 0,1))
