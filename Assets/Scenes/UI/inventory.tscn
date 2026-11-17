@@ -19,10 +19,5 @@ theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 script = ExtResource("1_ylihq")
 
-[node name="Label" type="Label" parent="." unique_id=905557078]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-
 [node name="InventoryRow" type="HBoxContainer" parent="." unique_id=1741879561]
 layout_mode = 2
