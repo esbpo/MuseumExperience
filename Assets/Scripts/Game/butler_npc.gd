@@ -6,23 +6,31 @@ var right_wheel: Node3D
 var screen_label: Label3D
 
 # Constants
-var speed: float = 1
+const speed: float = 1
 var path_points: PackedVector3Array
-var current_point: int = 0
 
 # Variable parts
+var current_point: int = 0
 var target_coordinate: Vector3
+var wheel_rotation_weight: float = 0
+var moving: bool = true
+var can_move: bool = true
 
 # External refs
 var path: Path3D
 var player: CharacterBody3D
 
+# Anger level
+var anger: int = 0
+var last_collision: ThrowableObject
+
 func _ready() -> void:
 	left_wheel = $Wheel2
 	right_wheel = $Wheel
-	screen_label = $ButlerHead/Screen/ButlerScreenLabel
+	screen_label = $Screen/ButlerScreenLabel
 	path = $"/root/StartArea/ButlerPath"
-	
+	player = $"../Player"
+	SetExpression(anger)
 	path_points = path.curve.get_baked_points()
 	for i in range(len(path_points)):
 		path_points[i] += path.global_position
@@ -31,13 +39,25 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var pos2: Vector2 = Vector2(global_position.x, global_position.z)
 	var tar2: Vector2 = Vector2(target_coordinate.x, target_coordinate.z)
+	var angle: float = pos2.angle_to_point(tar2)
 	
-	global_position = lerp(global_position, target_coordinate, speed * delta)
-	rotation.y = lerp_angle(rotation.y, pos2.angle_to_point(tar2) - PI/2, 2*speed * delta)
-	
-	#if (target_coordinate / global_position).length() < 1.05 and (target_coordinate / global_position).length() > .95:
-		#tar2 = Vector2()
-		#rotation.y = lerp_angle(rotation.y, pos2.angle_to_point(tar2), 2*speed * delta)
+	if pos2.distance_squared_to(tar2) < 0.5 or not moving:
+		if moving:
+			MoveToPoint("next")
+		else:
+			tar2 = Vector2(player.global_position.x, player.global_position.z)
+			angle = pos2.angle_to_point(tar2)
+			rotation.y = -angle + PI/2
+	if moving:
+		_rotate_wheels(speed * delta)
+		var movement: Vector3 = Vector3(tar2.x - pos2.x, 0, tar2.y - pos2.y).normalized()
+		movement *= delta * speed
+		global_position += movement
+		rotation.y = -angle + PI/2
+
+func _rotate_wheels(s: float):
+	left_wheel.rotate_x(s)
+	right_wheel.rotate_x(s)
 
 ## Sets the butler's expression to a predefined mode.
 ##
@@ -51,36 +71,36 @@ func _process(delta: float) -> void:
 ## 6 = >:( [br]
 ## 7 = >:O [br]
 ## 8 = Stop [br]
-## 9 = STOP [br]
+## 9 = STOP
 func SetExpression(e: int) -> void:
 	var text: String
 	match e:
 		0:
-			text = ":|"
+			text = ":D"
 		1:
 			text = ":)"
 		2:
-			text = ":D"
+			text = ":|"
 		3:
-			text = "Follow"
-		4:
-			text = "Hello"
-		5:
 			text = ":("
-		6:
+		4:
 			text = ">:("
-		7:
+		5:
 			text = ">:O"
-		8:
+		6:
 			text = "Stop"
-		9:
+		7:
 			text = "STOP"
+		8:
+			text = "Hello"
+		9:
+			text = "Follow"
 	screen_label.text = text
 
 ## Moves to a point on the path, depending on the provided flag. [br]
 ## Accepted flags: "next", "previous", "start", "end"
-func MoveToPoint(flag: StringName):
-	var l: int = len(path_points)
+func MoveToPoint(flag: StringName) -> void:
+	var l: int = len(path_points)	
 	match flag:
 		&"next":
 			if current_point + 1 < l:
@@ -95,5 +115,41 @@ func MoveToPoint(flag: StringName):
 		&"start":
 			current_point = 0
 		&"end":
-			current_point = l
+			current_point = l - 1
 	target_coordinate = path_points[current_point]
+
+## Start the butler moving
+func StartMoving() -> void:
+	moving = true
+	can_move = false
+	MoveToPoint("Current")
+
+## Stop the butler moving
+func StopMoving() -> void:
+	moving = false
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	if body is ThrowableObject and anger <= 7 and body != last_collision:
+		last_collision = body
+		if anger <= 6:
+			anger += 1
+		SetExpression(anger)
+		if anger == 7:
+			AttackPlayer()
+		
+func AttackPlayer() -> void:
+	print("Death 8")
+
+func callback() -> void:
+	if can_move:
+		StartMoving()
+		
+func GetInfo() -> Dictionary:
+	var dict: Dictionary = {"current_point": current_point, "target_coordinate": target_coordinate, "anger": anger}
+	return dict
+
+func SetInfo(dict: Dictionary) -> void:
+	current_point = dict["current_point"]
+	target_coordinate = dict["target_coordinate"]
+	anger = dict["anger"]
+	

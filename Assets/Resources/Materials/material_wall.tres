@@ -5,4 +5,5 @@
 [resource]
 albedo_color = Color(0.78521717, 0.7852172, 0.78521717, 1)
 albedo_texture = ExtResource("1_nalql")
-uv1_scale = Vector3(10, 10, 10)
+uv1_scale = Vector3(2, 2, 2)
+uv1_triplanar = true

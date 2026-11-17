@@ -38,12 +38,12 @@ func create(mesh_name: String, min_speed: int = 0.5, scene: bool = false) -> voi
 	
 	# Can't push others but can be pushed itself
 	collision_mask = 1
-	collision_layer = 0
+	collision_layer = 2
 	
 	physics_material_override = load("res://Assets/Resources/Materials/bouncy.tres")
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if (abs(linear_velocity.length_squared()) < speed_tresh
 			and abs(angular_velocity.length_squared()) < speed_tresh
 			and despawn_timer.is_stopped()): # If not moving and timer isn't started
