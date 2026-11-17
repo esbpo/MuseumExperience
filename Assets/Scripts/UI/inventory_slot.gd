@@ -6,7 +6,7 @@ var throwable_object
 var InventoryBackground: TextureRect
 var InventoryItem: TextureRect
 var InventoryCursor: ColorRect
-var cursor_color: Color = Color(130, 130, 130, 0.2)
+var cursor_color: Color = Color(100, 100, 100, 0.2)
 
 func create() -> void:
 	throwable_object = null
@@ -24,7 +24,7 @@ func create() -> void:
 	InventoryCursor.hide()
 
 func add_item(object: ThrowableObject) -> bool:
-	if throwable_object == null:
+	if !throwable_object:
 		InventoryItem.texture = object.icon
 		throwable_object = object
 		return true

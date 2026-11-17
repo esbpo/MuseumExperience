@@ -5,15 +5,13 @@ var inventory_size: int
 var inventory: Array[InventorySlot] = []
 var current_slot: int = 0
 
-var can
-
+const OBJECTS: Array = ["can", "defibrillator", "flatscreen", "hose", "gas_mask", "black_bull"]
+var objectcycle: int = 0
 
 var label: Label
 
 func _ready() -> void:
 	create(7)
-	can = ThrowableObject.new()
-	can.create("can")
 
 # Test inputs
 func _process(_delta: float) -> void:
@@ -21,8 +19,14 @@ func _process(_delta: float) -> void:
 		move_inventory_slot(1)
 	if Input.is_action_just_pressed("InventoryDown"):
 		move_inventory_slot(-1)
-	if Input.is_action_just_pressed("Jump"):
-		add_to_inventory(can)
+	if Input.is_action_just_pressed("_add"):
+		var object = ThrowableObject.new()
+		object.create(OBJECTS[objectcycle])
+		add_to_inventory(object)
+	if Input.is_action_just_pressed("_itemup"):
+		objectcycle = (objectcycle + 1) % len(OBJECTS)
+	if Input.is_action_just_pressed("_itemdown"):
+		objectcycle = ((objectcycle - 1) % len(OBJECTS) + len(OBJECTS)) % len(OBJECTS)
 
 
 func create(inv_size: int) -> void:

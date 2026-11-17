@@ -13,9 +13,6 @@ const WALK_SPEED = 2.0
 const SENSITIViTY = 0.003
 const JUMP_VELOCITY = 4.5
 
-const OBJECTS: Array = ["can", "defibrillator", "flatscreen", "hose", "gas_mask"]
-var objectcycle: int = 0
-
 @onready var Inventory = $CanvasLayer/Inventory
 
 func _ready():
