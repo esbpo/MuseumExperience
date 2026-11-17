@@ -19,6 +19,8 @@ const JUMP_VELOCITY: float = 4.5
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	if get_tree().current_scene.name != "StartArea":
+		Inventory.hide()
 	
 func _process(_delta: float) -> void:
 	if interact_ray.is_colliding():
@@ -91,6 +93,6 @@ func _input(event):
 		player_camera.rotate_x(-event.relative.y * SENSITIViTY)
 		player_camera.rotation.x = clamp(player_camera.rotation.x, deg_to_rad(-90), deg_to_rad(90))
 
-func Die(for_real_for_real: bool = false):
+func Die(item: String, for_real_for_real: bool = false):
 	if not for_real_for_real:
-		ScoreKeeper.ReturnToMain()
+		ScoreKeeper.ReturnToMain(item)

@@ -39,3 +39,6 @@ func show_cursor() -> void:
 
 func hide_cursor() -> void:
 	InventoryCursor.hide()
+
+func get_object_name():
+	return throwable_object.object_name if throwable_object else null
