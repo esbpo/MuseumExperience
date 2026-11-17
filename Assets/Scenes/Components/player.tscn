@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://76xin4542ifw"]
 
 [ext_resource type="Script" uid="uid://d2hd1mbomaao3" path="res://Assets/Scripts/Game/player.gd" id="1_p574l"]
+[ext_resource type="PackedScene" uid="uid://dbl7ximkqpgbh" path="res://Assets/Scenes/UI/inventory.tscn" id="2_2lari"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2uckb"]
 height = 1.8
@@ -25,3 +26,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
 
 [node name="ThrowMarker" type="Marker3D" parent="PlayerCameraPivot/PlayerCamera" unique_id=456169402]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=997992204]
+
+[node name="Inventory" parent="CanvasLayer" unique_id=1853530417 instance=ExtResource("2_2lari")]

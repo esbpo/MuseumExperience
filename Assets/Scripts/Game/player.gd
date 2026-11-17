@@ -31,7 +31,7 @@ func _physics_process(delta: float) -> void:
 		jump_speed = speed
 	
 	# Handle throw
-	if Input.is_action_just_pressed("throw"):
+	if Input.is_action_just_pressed("Throw"):
 		var throwable_object: ThrowableObject = ThrowableObject.new()
 		throwable_object.set_global_transform($PlayerCameraPivot/PlayerCamera/ThrowMarker.global_transform)
 		get_parent().add_child(throwable_object)

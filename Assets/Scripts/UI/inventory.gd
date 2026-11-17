@@ -11,19 +11,19 @@ var can
 var label: Label
 
 func _ready() -> void:
-	create(5)
+	create(7)
 	can = ThrowableObject.new()
 	can.create("can")
 
 # Test inputs
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("Forward"):
+	if Input.is_action_just_pressed("InventoryUp"):
 		move_inventory_slot(1)
-	if Input.is_action_just_pressed("Backward"):
+	if Input.is_action_just_pressed("InventoryDown"):
 		move_inventory_slot(-1)
 	if Input.is_action_just_pressed("Jump"):
 		add_to_inventory(can)
-	if Input.is_action_just_pressed("throw"):
+	if Input.is_action_just_pressed("Throw"):
 		throw()
 
 
