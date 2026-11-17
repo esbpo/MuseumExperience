@@ -18,6 +18,7 @@ config/icon="res://Assets/Resources/Textures/icon.svg"
 [autoload]
 
 Debug="*uid://cyjsvoahgvnb"
+ScoreKeeper="*uid://b5nhpdvuxf1w0"
 
 [display]
 

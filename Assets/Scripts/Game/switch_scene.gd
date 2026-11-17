@@ -5,4 +5,6 @@ extends Node3D
 
 
 func SwitchScene():
-	get_tree().change_scene_to_packed(packed_scene)
+	if not $"../ButlerNpc".moving:
+		ScoreKeeper.UpdatePos()
+		get_tree().change_scene_to_packed(packed_scene)
