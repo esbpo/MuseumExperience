@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d2hd1mbomaao3" path="res://Assets/Scripts/Game/player.gd" id="1_p574l"]
 [ext_resource type="PackedScene" uid="uid://dbl7ximkqpgbh" path="res://Assets/Scenes/UI/inventory.tscn" id="2_2lari"]
-[ext_resource type="PackedScene" uid="uid://co1qjpj7ospo2" path="res://Assets/Scenes/UI/pause_menu.tscn" id="2_2lari"]
+[ext_resource type="PackedScene" uid="uid://co1qjpj7ospo2" path="res://Assets/Scenes/UI/pause_menu.tscn" id="2_2fedf"]
 [ext_resource type="Script" uid="uid://ll6ld6eahdtl" path="res://Assets/Scripts/UI/open_pause_menu.gd" id="2_jxt5p"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2uckb"]
