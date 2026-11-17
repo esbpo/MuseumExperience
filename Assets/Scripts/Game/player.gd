@@ -19,6 +19,8 @@ const JUMP_VELOCITY: float = 4.5
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	if get_tree().current_scene.name != "StartArea":
+		Inventory.hide()
 	
 func _process(_delta: float) -> void:
 	if interact_ray.is_colliding():
