@@ -1,23 +1,38 @@
 extends RigidBody3D
 class_name ThrowableObject
-var speed_tresh: float
+var speed_tresh: int
 var despawn_timer: Timer
+var icon
+var object_name
 
-func create(mesh_name: String, min_speed: float = 0.5) -> void:
+func _ready() -> void:
+	pass
+
+
+func create(mesh_name: String, min_speed: int = 0.5, scene: bool = false) -> void:
+	object_name = mesh_name
 	var col_name: String = mesh_name + "_col"
 	speed_tresh = min_speed
 
-	# Mesh
-	var mesh: MeshInstance3D = MeshInstance3D.new()
-	mesh.mesh = load("res://Assets/Resources/Meshes/"+mesh_name+".tres")
+	if scene:
+		var mesh: PackedScene = PreloadThrowableobjects.meshes[mesh_name]
+		var loadedmesh: Node3D = mesh.instantiate()
+		add_child(loadedmesh)
+	else:
+		# Mesh
+		var mesh: MeshInstance3D = MeshInstance3D.new()
+		mesh.mesh = PreloadThrowableobjects.meshes[mesh_name]
+		add_child(mesh)
+	
 	# CollisionShape
 	var col: CollisionShape3D = CollisionShape3D.new()
 	col.shape = load("res://Assets/Resources/Meshes/"+col_name+".tres")
 	# Despawn Timer
 	despawn_timer = Timer.new()
 	despawn_timer.timeout.connect(_on_despawn_timeout)
-		
-	add_child(mesh)
+	
+	icon = load("res://Assets/Resources/Textures/"+mesh_name+".png")
+	
 	add_child(col)
 	add_child(despawn_timer)
 	
