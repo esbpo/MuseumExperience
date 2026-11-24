@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://sll36jkmhhkr"]
+
+[ext_resource type="Script" uid="uid://c8y7sg5v1o62" path="res://Assets/Scripts/Game/dripping.gd" id="1_kq2qu"]
+[ext_resource type="AudioStream" uid="uid://cca7qfxpsge04" path="res://Assets/Resources/Sounds/dripping_water.tres" id="2_gy2hw"]
+
+[node name="DrippingNode3D" type="Node3D" unique_id=86561120]
+script = ExtResource("1_kq2qu")
+
+[node name="DrippingAudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=767418593]
+stream = ExtResource("2_gy2hw")
+volume_db = -12.0
+unit_size = 4.0
+bus = &"Dripping"
