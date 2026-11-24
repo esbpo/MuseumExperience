@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://do05m1j545a82" path="res://Assets/Scenes/Components/butler_npc.tscn" id="4_vhiyv"]
 [ext_resource type="PackedScene" uid="uid://dqjie244vm10f" path="res://Assets/Scenes/Components/player.tscn" id="5_k0fpo"]
 [ext_resource type="PackedScene" uid="uid://cd5gtl6wqb06w" path="res://Assets/Scenes/Components/butler_stop_area.tscn" id="6_1tyno"]
-[ext_resource type="PackedScene" uid="uid://lndrn6b7jaol" path="res://Assets/Scenes/Components/exhibition.tscn" id="7_s08gj"]
+[ext_resource type="PackedScene" uid="uid://d3h5skvj8rxca" path="res://Assets/Scenes/Components/exhibition.tscn" id="7_s08gj"]
 [ext_resource type="PackedScene" uid="uid://dxynpxoe8t4f0" path="res://Assets/Scenes/Game/death_1.tscn" id="8_yyqdm"]
 
 [sub_resource type="Environment" id="Environment_epa72"]
@@ -67,6 +67,7 @@ environment = SubResource("Environment_epa72")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=784158054]
 transform = Transform3D(1, 0, 0, 0, 1.5298e-07, 1, 0, -1, 1.5298e-07, 0, 3.3829205, 1.7794077)
 light_color = Color(0.38321832, 0.38321835, 0.38321832, 1)
+shadow_enabled = true
 
 [node name="LightmapGI" type="LightmapGI" parent="." unique_id=568433080]
 interior = true
