@@ -1,48 +1,80 @@
 [gd_scene format=3 uid="uid://vun30q81slre"]
 
 [ext_resource type="PackedScene" uid="uid://dqjie244vm10f" path="res://Assets/Scenes/Components/player.tscn" id="1_cmfxs"]
+[ext_resource type="LightmapGIData" uid="uid://dh4aswulreqb3" path="res://_Internal/death_3.lmbake" id="1_xlqd3"]
 [ext_resource type="Material" uid="uid://dad7voqnlrcfw" path="res://Assets/Resources/Materials/material_rusty_surface.tres" id="2_uraxl"]
+[ext_resource type="PackedScene" uid="uid://d3gb3r1nn3c85" path="res://Assets/Scenes/Components/torch.tscn" id="4_fm5i8"]
+
+[sub_resource type="Environment" id="Environment_epa72"]
+fog_enabled = true
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_6cw5p"]
+lightmap_size_hint = Vector2i(60, 60)
+add_uv2 = true
+uv2_padding = 10.0
 size = Vector2(10, 10)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_cmfxs"]
 data = PackedVector3Array(5, 0, 5, -5, 0, 5, 5, 0, -5, -5, 0, 5, -5, 0, -5, 5, 0, -5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_6cw5p"]
+lightmap_size_hint = Vector2i(77, 135)
+add_uv2 = true
+uv2_padding = 10.0
 size = Vector3(0.5, 5, 11)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_uraxl"]
 data = PackedVector3Array(-0.25, 2.5, 5.5, 0.25, 2.5, 5.5, -0.25, -2.5, 5.5, 0.25, 2.5, 5.5, 0.25, -2.5, 5.5, -0.25, -2.5, 5.5, 0.25, 2.5, -5.5, -0.25, 2.5, -5.5, 0.25, -2.5, -5.5, -0.25, 2.5, -5.5, -0.25, -2.5, -5.5, 0.25, -2.5, -5.5, 0.25, 2.5, 5.5, 0.25, 2.5, -5.5, 0.25, -2.5, 5.5, 0.25, 2.5, -5.5, 0.25, -2.5, -5.5, 0.25, -2.5, 5.5, -0.25, 2.5, -5.5, -0.25, 2.5, 5.5, -0.25, -2.5, -5.5, -0.25, 2.5, 5.5, -0.25, -2.5, 5.5, -0.25, -2.5, -5.5, 0.25, 2.5, 5.5, -0.25, 2.5, 5.5, 0.25, 2.5, -5.5, -0.25, 2.5, 5.5, -0.25, 2.5, -5.5, 0.25, 2.5, -5.5, -0.25, -2.5, 5.5, 0.25, -2.5, 5.5, -0.25, -2.5, -5.5, 0.25, -2.5, 5.5, 0.25, -2.5, -5.5, -0.25, -2.5, -5.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_6pqxs"]
+lightmap_size_hint = Vector2i(72, 130)
+add_uv2 = true
+uv2_padding = 10.0
 size = Vector3(10, 5, 0.5)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_xlqd3"]
 data = PackedVector3Array(-5, 2.5, 0.25, 5, 2.5, 0.25, -5, -2.5, 0.25, 5, 2.5, 0.25, 5, -2.5, 0.25, -5, -2.5, 0.25, 5, 2.5, -0.25, -5, 2.5, -0.25, 5, -2.5, -0.25, -5, 2.5, -0.25, -5, -2.5, -0.25, 5, -2.5, -0.25, 5, 2.5, 0.25, 5, 2.5, -0.25, 5, -2.5, 0.25, 5, 2.5, -0.25, 5, -2.5, -0.25, 5, -2.5, 0.25, -5, 2.5, -0.25, -5, 2.5, 0.25, -5, -2.5, -0.25, -5, 2.5, 0.25, -5, -2.5, 0.25, -5, -2.5, -0.25, 5, 2.5, 0.25, -5, 2.5, 0.25, 5, 2.5, -0.25, -5, 2.5, 0.25, -5, 2.5, -0.25, 5, 2.5, -0.25, -5, -2.5, 0.25, 5, -2.5, 0.25, -5, -2.5, -0.25, 5, -2.5, 0.25, 5, -2.5, -0.25, -5, -2.5, -0.25)
 
 [sub_resource type="BoxMesh" id="BoxMesh_2uckb"]
+lightmap_size_hint = Vector2i(77, 135)
+add_uv2 = true
+uv2_padding = 10.0
 size = Vector3(0.5, 5, 11)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_fm5i8"]
 data = PackedVector3Array(-0.25, 2.5, 5.5, 0.25, 2.5, 5.5, -0.25, -2.5, 5.5, 0.25, 2.5, 5.5, 0.25, -2.5, 5.5, -0.25, -2.5, 5.5, 0.25, 2.5, -5.5, -0.25, 2.5, -5.5, 0.25, -2.5, -5.5, -0.25, 2.5, -5.5, -0.25, -2.5, -5.5, 0.25, -2.5, -5.5, 0.25, 2.5, 5.5, 0.25, 2.5, -5.5, 0.25, -2.5, 5.5, 0.25, 2.5, -5.5, 0.25, -2.5, -5.5, 0.25, -2.5, 5.5, -0.25, 2.5, -5.5, -0.25, 2.5, 5.5, -0.25, -2.5, -5.5, -0.25, 2.5, 5.5, -0.25, -2.5, 5.5, -0.25, -2.5, -5.5, 0.25, 2.5, 5.5, -0.25, 2.5, 5.5, 0.25, 2.5, -5.5, -0.25, 2.5, 5.5, -0.25, 2.5, -5.5, 0.25, 2.5, -5.5, -0.25, -2.5, 5.5, 0.25, -2.5, 5.5, -0.25, -2.5, -5.5, 0.25, -2.5, 5.5, 0.25, -2.5, -5.5, -0.25, -2.5, -5.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_0511e"]
-lightmap_size_hint = Vector2i(56, 106)
+lightmap_size_hint = Vector2i(72, 130)
 material = ExtResource("2_uraxl")
 add_uv2 = true
+uv2_padding = 10.0
 size = Vector3(10, 5, 0.5)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_xkqur"]
 data = PackedVector3Array(-5, 2.5, 0.25, 5, 2.5, 0.25, -5, -2.5, 0.25, 5, 2.5, 0.25, 5, -2.5, 0.25, -5, -2.5, 0.25, 5, 2.5, -0.25, -5, 2.5, -0.25, 5, -2.5, -0.25, -5, 2.5, -0.25, -5, -2.5, -0.25, 5, -2.5, -0.25, 5, 2.5, 0.25, 5, 2.5, -0.25, 5, -2.5, 0.25, 5, 2.5, -0.25, 5, -2.5, -0.25, 5, -2.5, 0.25, -5, 2.5, -0.25, -5, 2.5, 0.25, -5, -2.5, -0.25, -5, 2.5, 0.25, -5, -2.5, 0.25, -5, -2.5, -0.25, 5, 2.5, 0.25, -5, 2.5, 0.25, 5, 2.5, -0.25, -5, 2.5, 0.25, -5, 2.5, -0.25, 5, 2.5, -0.25, -5, -2.5, 0.25, 5, -2.5, 0.25, -5, -2.5, -0.25, 5, -2.5, 0.25, 5, -2.5, -0.25, -5, -2.5, -0.25)
 
 [sub_resource type="BoxMesh" id="BoxMesh_8nir0"]
+lightmap_size_hint = Vector2i(130, 90)
+add_uv2 = true
+uv2_padding = 10.0
 size = Vector3(11, 0.5, 11)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_fashp"]
 data = PackedVector3Array(-5.5, 0.25, 5.5, 5.5, 0.25, 5.5, -5.5, -0.25, 5.5, 5.5, 0.25, 5.5, 5.5, -0.25, 5.5, -5.5, -0.25, 5.5, 5.5, 0.25, -5.5, -5.5, 0.25, -5.5, 5.5, -0.25, -5.5, -5.5, 0.25, -5.5, -5.5, -0.25, -5.5, 5.5, -0.25, -5.5, 5.5, 0.25, 5.5, 5.5, 0.25, -5.5, 5.5, -0.25, 5.5, 5.5, 0.25, -5.5, 5.5, -0.25, -5.5, 5.5, -0.25, 5.5, -5.5, 0.25, -5.5, -5.5, 0.25, 5.5, -5.5, -0.25, -5.5, -5.5, 0.25, 5.5, -5.5, -0.25, 5.5, -5.5, -0.25, -5.5, 5.5, 0.25, 5.5, -5.5, 0.25, 5.5, 5.5, 0.25, -5.5, -5.5, 0.25, 5.5, -5.5, 0.25, -5.5, 5.5, 0.25, -5.5, -5.5, -0.25, 5.5, 5.5, -0.25, 5.5, -5.5, -0.25, -5.5, 5.5, -0.25, 5.5, 5.5, -0.25, -5.5, -5.5, -0.25, -5.5)
 
 [node name="Death3" type="Node3D" unique_id=1964017330]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=922718007]
+environment = SubResource("Environment_epa72")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=888811974]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 9.125311, 0)
+shadow_enabled = true
+
+[node name="LightmapGI" type="LightmapGI" parent="." unique_id=876881085]
+interior = true
+light_data = ExtResource("1_xlqd3")
 
 [node name="Player" parent="." unique_id=740230122 instance=ExtResource("1_cmfxs")]
 
@@ -92,10 +124,15 @@ shape = SubResource("ConcavePolygonShape3D_xkqur")
 
 [node name="Roof" type="StaticBody3D" parent="." unique_id=1857720046]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.25, 0)
-visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Roof" unique_id=2062482655]
 mesh = SubResource("BoxMesh_8nir0")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Roof" unique_id=851472684]
 shape = SubResource("ConcavePolygonShape3D_fashp")
+
+[node name="Torch" parent="." unique_id=1136608150 instance=ExtResource("4_fm5i8")]
+transform = Transform3D(1, 0, 0, 0, 0.83022565, -0.5574274, 0, 0.5574274, 0.83022565, -0.34318137, 2.01874, -4.901039)
+
+[node name="Torch2" parent="." unique_id=99373607 instance=ExtResource("4_fm5i8")]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0.43593025, 2.2346838, 4.938464)

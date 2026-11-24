@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://d3gb3r1nn3c85"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tqc2r"]
+albedo_color = Color(0.59100735, 0.4472984, 0.23100469, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_epa72"]
+lightmap_size_hint = Vector2i(5, 7)
+material = SubResource("StandardMaterial3D_tqc2r")
+add_uv2 = true
+top_radius = 0.1
+bottom_radius = 0.05
+height = 0.5
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_o446t"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_tqc2r"]
+noise = SubResource("FastNoiseLite_o446t")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_wqnpd"]
+noise = SubResource("FastNoiseLite_o446t")
+seamless = true
+normalize = false
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6mv2p"]
+noise = SubResource("FastNoiseLite_o446t")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_8o16l"]
+noise = SubResource("FastNoiseLite_o446t")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wqnpd"]
+transparency = 1
+depth_draw_mode = 1
+albedo_color = Color(0.7490196, 0.2627451, 0, 0.54509807)
+emission_enabled = true
+emission = Color(0.8389743, 0.28780493, 0, 1)
+emission_energy_multiplier = 16.0
+emission_operator = 1
+emission_on_uv2 = true
+emission_texture = SubResource("NoiseTexture2D_wqnpd")
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_6mv2p")
+ao_enabled = true
+ao_texture = SubResource("NoiseTexture2D_tqc2r")
+refraction_enabled = true
+refraction_texture = SubResource("NoiseTexture2D_8o16l")
+
+[sub_resource type="SphereMesh" id="SphereMesh_epa72"]
+lightmap_size_hint = Vector2i(5, 3)
+material = SubResource("StandardMaterial3D_wqnpd")
+add_uv2 = true
+radius = 0.1
+height = 0.2
+
+[node name="Torch" type="StaticBody3D" unique_id=1136608150]
+
+[node name="Handle" type="MeshInstance3D" parent="." unique_id=71858540]
+mesh = SubResource("CylinderMesh_epa72")
+
+[node name="Top" type="MeshInstance3D" parent="." unique_id=667968012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2952484, 0)
+mesh = SubResource("SphereMesh_epa72")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=462690733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30934596, 0)
+light_color = Color(0.99999994, 0.61244446, 0.23608467, 1)
+light_energy = 2.0
+omni_range = 20.0
