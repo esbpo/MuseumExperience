@@ -1,6 +1,6 @@
 extends RigidBody3D
 class_name ThrowableObject
-var speed_tresh: int
+var speed_tresh: float
 var despawn_timer: Timer
 var icon
 var object_name
@@ -9,7 +9,7 @@ func _ready() -> void:
 	pass
 
 
-func create(mesh_name: String, min_speed: int = 0.5, scene: bool = false) -> void:
+func create(mesh_name: String, min_speed: float = 0.5, scene: bool = false) -> void:
 	object_name = mesh_name
 	var col_name: String = mesh_name + "_col"
 	speed_tresh = min_speed
