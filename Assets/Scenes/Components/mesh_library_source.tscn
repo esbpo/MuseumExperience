@@ -3,17 +3,21 @@
 [ext_resource type="Material" uid="uid://bt0pxgw3o072u" path="res://Assets/Resources/Materials/material_plaster.tres" id="1_ooapk"]
 [ext_resource type="Material" uid="uid://bob1p4knw1psp" path="res://Assets/Resources/Materials/material_floor.tres" id="2_lieos"]
 [ext_resource type="Material" uid="uid://bk8o4t4htc83k" path="res://Assets/Resources/Materials/material_bridge.tres" id="3_cptbk"]
-[ext_resource type="ArrayMesh" path="res://Assets/Resources/Meshes/ceiling2.tres" id="6_gdbd6"]
+[ext_resource type="ArrayMesh" uid="uid://8krxj4tkdehl" path="res://Assets/Resources/Meshes/ceiling2.tres" id="6_gdbd6"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_epa72"]
+lightmap_size_hint = Vector2i(15, 56)
 material = ExtResource("1_ooapk")
+add_uv2 = true
 size = Vector3(2, 4, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cptbk"]
 size = Vector3(2, 4, 0.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_n5eui"]
+lightmap_size_hint = Vector2i(24, 18)
 material = ExtResource("2_lieos")
+add_uv2 = true
 size = Vector3(2, 0.2, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tr8my"]
@@ -23,14 +27,18 @@ size = Vector3(2, 0.2, 2)
 size = Vector3(2, 0.2, 2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_fohw8"]
+lightmap_size_hint = Vector2i(17, 18)
 material = ExtResource("3_cptbk")
+add_uv2 = true
 size = Vector3(2, 0.2, 0.7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rdy4c"]
 size = Vector3(2, 0.2, 0.7)
 
 [sub_resource type="BoxMesh" id="BoxMesh_cptbk"]
+lightmap_size_hint = Vector2i(10, 51)
 material = ExtResource("1_ooapk")
+add_uv2 = true
 size = Vector3(1, 4, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gdbd6"]
