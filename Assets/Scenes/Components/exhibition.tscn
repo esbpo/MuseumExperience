@@ -1,8 +1,8 @@
-[gd_scene format=3 uid="uid://d3h5skvj8rxca"]
+[gd_scene format=3 uid="uid://lndrn6b7jaol"]
 
-[ext_resource type="Script" path="res://Assets/Scripts/Game/interactable_object.gd" id="1_06ti1"]
-[ext_resource type="Script" path="res://Assets/Scripts/Game/switch_scene.gd" id="1_aivo6"]
-[ext_resource type="Texture2D" path="res://Assets/Resources/Textures/1.jpg" id="2_2the1"]
+[ext_resource type="Script" uid="uid://1u3jhvq8yn34" path="res://Assets/Scripts/Game/interactable_object.gd" id="1_06ti1"]
+[ext_resource type="Script" uid="uid://bo425f6yvanly" path="res://Assets/Scripts/Game/switch_scene.gd" id="1_aivo6"]
+[ext_resource type="Texture2D" uid="uid://cml5d23xcrhc4" path="res://Assets/Resources/Textures/1.jpg" id="2_2the1"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_6pqxs"]
 size = Vector3(0.05, 2, 3.2)

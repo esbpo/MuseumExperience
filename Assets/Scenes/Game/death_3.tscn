@@ -5,8 +5,10 @@
 [ext_resource type="LightmapGIData" uid="uid://dh4aswulreqb3" path="res://_Internal/death_3.lmbake" id="1_xlqd3"]
 [ext_resource type="Material" uid="uid://dad7voqnlrcfw" path="res://Assets/Resources/Materials/material_rusty_surface.tres" id="2_uraxl"]
 [ext_resource type="Material" uid="uid://bob1p4knw1psp" path="res://Assets/Resources/Materials/material_floor.tres" id="3_fashp"]
-[ext_resource type="Material" uid="uid://dl7dw3rmapdns" path="res://Assets/Resources/Materials/material_wall.tres" id="4_2vkra"]
 [ext_resource type="PackedScene" uid="uid://d3gb3r1nn3c85" path="res://Assets/Scenes/Components/torch.tscn" id="4_fm5i8"]
+[ext_resource type="Texture2D" uid="uid://c5tgjqxd0a3po" path="res://Assets/Resources/Textures/wall/damaged_plaster_diff_1k.png" id="5_tdjcq"]
+[ext_resource type="Texture2D" uid="uid://bdws1syipuc2i" path="res://Assets/Resources/Textures/wall/damaged_plaster_nor_gl_1k.png" id="6_piqpq"]
+[ext_resource type="Texture2D" uid="uid://dwd8sa2q8b8ao" path="res://Assets/Resources/Textures/wall/damaged_plaster_rough_1k.png" id="7_fj3hs"]
 
 [sub_resource type="Environment" id="Environment_epa72"]
 fog_enabled = true
@@ -20,6 +22,17 @@ size = Vector2(10, 10)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_cmfxs"]
 data = PackedVector3Array(5, 0, 5, -5, 0, 5, 5, 0, -5, -5, 0, 5, -5, 0, -5, 5, 0, -5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iji5m"]
+albedo_color = Color(0.44755095, 0.44755095, 0.44755095, 1)
+albedo_texture = ExtResource("5_tdjcq")
+roughness_texture = ExtResource("7_fj3hs")
+roughness_texture_channel = 4
+normal_enabled = true
+normal_scale = 0.3
+normal_texture = ExtResource("6_piqpq")
+uv1_scale = Vector3(0.4, 0.4, 0.4)
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_6cw5p"]
 lightmap_size_hint = Vector2i(77, 135)
@@ -4657,6 +4670,7 @@ interior = true
 light_data = ExtResource("1_xlqd3")
 
 [node name="Player" parent="." unique_id=740230122 instance=ExtResource("1_cmfxs")]
+speed = 0.0
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=458179825]
 
@@ -4670,7 +4684,7 @@ shape = SubResource("ConcavePolygonShape3D_cmfxs")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 2.5, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Wall_x+" unique_id=1924874212]
-material_override = ExtResource("4_2vkra")
+material_override = SubResource("StandardMaterial3D_iji5m")
 mesh = SubResource("BoxMesh_6cw5p")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_x+" unique_id=1956508252]
@@ -4680,7 +4694,7 @@ shape = SubResource("ConcavePolygonShape3D_uraxl")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 5.25)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Wall_z+" unique_id=2079205177]
-material_override = ExtResource("4_2vkra")
+material_override = SubResource("StandardMaterial3D_iji5m")
 mesh = SubResource("BoxMesh_6pqxs")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_z+" unique_id=536991791]
@@ -4690,7 +4704,7 @@ shape = SubResource("ConcavePolygonShape3D_xlqd3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 2.5, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Wall_x-" unique_id=1029348480]
-material_override = ExtResource("4_2vkra")
+material_override = SubResource("StandardMaterial3D_iji5m")
 mesh = SubResource("BoxMesh_2uckb")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_x-" unique_id=776184275]
@@ -4700,7 +4714,7 @@ shape = SubResource("ConcavePolygonShape3D_fm5i8")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -5.25)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Wall_z-" unique_id=1988179869]
-material_override = ExtResource("4_2vkra")
+material_override = SubResource("StandardMaterial3D_iji5m")
 mesh = SubResource("BoxMesh_0511e")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_z-" unique_id=77945006]
@@ -4722,6 +4736,7 @@ transform = Transform3D(1, 0, 0, 0, 0.83022565, -0.5574274, 0, 0.5574274, 0.8302
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0.43593025, 2.2346838, 4.938464)
 
 [node name="finished_snake_animation" type="Node3D" parent="." unique_id=1038625901]
+visible = false
 
 [node name="Armature" type="Node3D" parent="finished_snake_animation" unique_id=16588270]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3796508, 0, 0)
