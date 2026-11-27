@@ -1,14 +1,16 @@
-extends Node3D
+extends AudioStreamPlayer3D
 
-var time: float = 0
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+var timer_started: bool = false
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	time += delta
-	if (int(time*100) % 200) <= 1:
-		$AudioStreamPlayer3D.play()
+func _process(_delta: float) -> void:
+	if !timer_started:
+		var time: float = randf_range(2.0,8.0)
+		print(time)
+		$Timer.start(time)
+		timer_started = true
+
+
+func _on_timer_timeout() -> void:
+	play()
+	timer_started = false
