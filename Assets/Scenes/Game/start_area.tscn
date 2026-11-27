@@ -5,12 +5,14 @@
 [ext_resource type="PackedScene" uid="uid://do05m1j545a82" path="res://Assets/Scenes/Components/butler_npc.tscn" id="4_vhiyv"]
 [ext_resource type="PackedScene" uid="uid://dqjie244vm10f" path="res://Assets/Scenes/Components/player.tscn" id="5_k0fpo"]
 [ext_resource type="PackedScene" uid="uid://cd5gtl6wqb06w" path="res://Assets/Scenes/Components/butler_stop_area.tscn" id="6_1tyno"]
-[ext_resource type="PackedScene" uid="uid://lndrn6b7jaol" path="res://Assets/Scenes/Components/exhibition.tscn" id="7_s08gj"]
-[ext_resource type="PackedScene" uid="uid://7iopgjw3fap0" path="res://Assets/Scenes/Components/torch.tscn" id="8_s08gj"]
+[ext_resource type="PackedScene" uid="uid://d3h5skvj8rxca" path="res://Assets/Scenes/Components/exhibition.tscn" id="7_s08gj"]
+[ext_resource type="PackedScene" uid="uid://d3gb3r1nn3c85" path="res://Assets/Scenes/Components/torch.tscn" id="8_s08gj"]
 [ext_resource type="Texture2D" uid="uid://cml5d23xcrhc4" path="res://Assets/Resources/Textures/1.jpg" id="8_tviqx"]
 [ext_resource type="PackedScene" uid="uid://dxynpxoe8t4f0" path="res://Assets/Scenes/Game/death_1.tscn" id="8_yyqdm"]
 [ext_resource type="PackedScene" uid="uid://bqxqvhu5mc8mx" path="res://Assets/Scenes/Game/death_2.tscn" id="9_yyqdm"]
 [ext_resource type="Texture2D" uid="uid://bsctj40d53gtm" path="res://Assets/Resources/Textures/2.jpg" id="10_7ivgu"]
+[ext_resource type="PackedScene" uid="uid://vun30q81slre" path="res://Assets/Scenes/Game/death_3.tscn" id="12_eqile"]
+[ext_resource type="Texture2D" uid="uid://dx8vucerkdguy" path="res://Assets/Resources/Textures/3.jpg" id="13_43o3y"]
 
 [sub_resource type="Environment" id="Environment_epa72"]
 background_energy_multiplier = 0.5
@@ -185,3 +187,8 @@ transform = Transform3D(-0.8660254, -0.5, 8.742277e-08, -0.5, 0.8660254, 0, -7.5
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.8739996, 1.0695493, 22.803055)
 packed_scene = ExtResource("9_yyqdm")
 image = ExtResource("10_7ivgu")
+
+[node name="Exhibition3" parent="." unique_id=1004366655 instance=ExtResource("7_s08gj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 12.874, 1.315965, 22.782713)
+packed_scene = ExtResource("12_eqile")
+image = ExtResource("13_43o3y")
