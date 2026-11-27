@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://lndrn6b7jaol"]
+
+[ext_resource type="Script" uid="uid://1u3jhvq8yn34" path="res://Assets/Scripts/Game/interactable_object.gd" id="1_06ti1"]
+[ext_resource type="Script" uid="uid://bo425f6yvanly" path="res://Assets/Scripts/Game/switch_scene.gd" id="1_aivo6"]
+[ext_resource type="Texture2D" uid="uid://cml5d23xcrhc4" path="res://Assets/Resources/Textures/1.jpg" id="2_2the1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_6pqxs"]
+size = Vector3(0.05, 2, 3.2)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_y2v25"]
+data = PackedVector3Array(-0.024999999, 1, 1.5999999, 0.024999999, 1, 1.5999999, -0.024999999, -1, 1.5999999, 0.024999999, 1, 1.5999999, 0.024999999, -1, 1.5999999, -0.024999999, -1, 1.5999999, 0.024999999, 1, -1.5999999, -0.024999999, 1, -1.5999999, 0.024999999, -1, -1.5999999, -0.024999999, 1, -1.5999999, -0.024999999, -1, -1.5999999, 0.024999999, -1, -1.5999999, 0.024999999, 1, 1.5999999, 0.024999999, 1, -1.5999999, 0.024999999, -1, 1.5999999, 0.024999999, 1, -1.5999999, 0.024999999, -1, -1.5999999, 0.024999999, -1, 1.5999999, -0.024999999, 1, -1.5999999, -0.024999999, 1, 1.5999999, -0.024999999, -1, -1.5999999, -0.024999999, 1, 1.5999999, -0.024999999, -1, 1.5999999, -0.024999999, -1, -1.5999999, 0.024999999, 1, 1.5999999, -0.024999999, 1, 1.5999999, 0.024999999, 1, -1.5999999, -0.024999999, 1, 1.5999999, -0.024999999, 1, -1.5999999, 0.024999999, 1, -1.5999999, -0.024999999, -1, 1.5999999, 0.024999999, -1, 1.5999999, -0.024999999, -1, -1.5999999, 0.024999999, -1, 1.5999999, 0.024999999, -1, -1.5999999, -0.024999999, -1, -1.5999999)
+
+[node name="Exhibition" type="Node3D" unique_id=432974244]
+script = ExtResource("1_aivo6")
+
+[node name="ExhibitionScreen" type="Area3D" parent="." unique_id=882435709 node_paths=PackedStringArray("node")]
+script = ExtResource("1_06ti1")
+callback = "SwitchScene"
+node = NodePath("..")
+metadata/_custom_type_script = "uid://1u3jhvq8yn34"
+
+[node name="ScreenMesh" type="MeshInstance3D" parent="ExhibitionScreen" unique_id=1619484672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_6pqxs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExhibitionScreen" unique_id=2790757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("ConcavePolygonShape3D_y2v25")
+
+[node name="IdleScreenSprite" type="Sprite3D" parent="ExhibitionScreen" unique_id=1065167628]
+transform = Transform3D(-8.742278e-08, 0, 1, 0, 2, 0, -2, 0, -4.371139e-08, 0.026, 0.5, 0)
+pixel_size = 0.001
+texture = ExtResource("2_2the1")

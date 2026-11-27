@@ -1,0 +1,8 @@
+[gd_resource type="CylinderMesh" format=3 uid="uid://c48xurkigig30"]
+
+[resource]
+lightmap_size_hint = Vector2i(5, 6)
+add_uv2 = true
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.4

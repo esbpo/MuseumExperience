@@ -1,15 +1,21 @@
-[gd_scene format=3 uid="uid://76xin4542ifw"]
+[gd_scene format=3 uid="uid://dqjie244vm10f"]
 
 [ext_resource type="Script" uid="uid://d2hd1mbomaao3" path="res://Assets/Scripts/Game/player.gd" id="1_p574l"]
+[ext_resource type="PackedScene" uid="uid://co1qjpj7ospo2" path="res://Assets/Scenes/UI/pause_menu.tscn" id="2_2fedf"]
+[ext_resource type="PackedScene" uid="uid://dbl7ximkqpgbh" path="res://Assets/Scenes/UI/inventory.tscn" id="2_2lari"]
+[ext_resource type="Script" uid="uid://ll6ld6eahdtl" path="res://Assets/Scripts/UI/open_pause_menu.gd" id="2_jxt5p"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2uckb"]
 height = 1.8
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_6pqxs"]
+lightmap_size_hint = Vector2i(17, 13)
+add_uv2 = true
 height = 1.8
 
 [node name="Player" type="CharacterBody3D" unique_id=740230122]
 script = ExtResource("1_p574l")
+speed = 2.0
 
 [node name="PlayerCollisionShape" type="CollisionShape3D" parent="." unique_id=1939976483]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -22,3 +28,41 @@ mesh = SubResource("CapsuleMesh_6pqxs")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
 
 [node name="PlayerCamera" type="Camera3D" parent="PlayerCameraPivot" unique_id=940297326]
+
+[node name="InteractRay" type="RayCast3D" parent="PlayerCameraPivot/PlayerCamera" unique_id=1809476762]
+target_position = Vector3(0, 0, -1.5)
+collision_mask = 128
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="ThrowMarker" type="Marker3D" parent="PlayerCameraPivot/PlayerCamera" unique_id=456169402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -1)
+
+[node name="InventoryCanvasLayer" type="CanvasLayer" parent="." unique_id=997992204]
+
+[node name="Inventory" parent="InventoryCanvasLayer" unique_id=1853530417 instance=ExtResource("2_2lari")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=996271449]
+
+[node name="InteractLabel" type="Label" parent="CanvasLayer" unique_id=1293942769]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -77.0
+offset_top = 12.0
+offset_right = 74.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "Press [e] to interact"
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1485139442]
+process_mode = 3
+visible = false
+script = ExtResource("2_jxt5p")
+
+[node name="PauseMenu" parent="PauseMenu" unique_id=369091014 instance=ExtResource("2_2fedf")]
