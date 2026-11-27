@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://do05m1j545a82" path="res://Assets/Scenes/Components/butler_npc.tscn" id="4_vhiyv"]
 [ext_resource type="PackedScene" uid="uid://dqjie244vm10f" path="res://Assets/Scenes/Components/player.tscn" id="5_k0fpo"]
 [ext_resource type="PackedScene" uid="uid://cd5gtl6wqb06w" path="res://Assets/Scenes/Components/butler_stop_area.tscn" id="6_1tyno"]
-[ext_resource type="PackedScene" uid="uid://d3h5skvj8rxca" path="res://Assets/Scenes/Components/exhibition.tscn" id="7_s08gj"]
+[ext_resource type="PackedScene" uid="uid://lndrn6b7jaol" path="res://Assets/Scenes/Components/exhibition.tscn" id="7_s08gj"]
 [ext_resource type="PackedScene" uid="uid://7iopgjw3fap0" path="res://Assets/Scenes/Components/torch.tscn" id="8_s08gj"]
 [ext_resource type="PackedScene" uid="uid://dxynpxoe8t4f0" path="res://Assets/Scenes/Game/death_1.tscn" id="8_yyqdm"]
 
@@ -154,4 +154,25 @@ transform = Transform3D(0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0, 1, -8.84327
 transform = Transform3D(-1.4901161e-08, 5.9604645e-08, 1, -0.5, 0.8660254, 0, -0.86602545, -0.50000006, 2.9802322e-08, -5.779331, 1.483027, 22.829206)
 
 [node name="Torch8" parent="." unique_id=713743185 instance=ExtResource("8_s08gj")]
-transform = Transform3D(0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0, 1, -2.8627028, 1.483027, 21.868103)
+transform = Transform3D(0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0, 1, -0.8418423, 1.483027, 21.868103)
+
+[node name="Torch9" parent="." unique_id=1108554237 instance=ExtResource("8_s08gj")]
+transform = Transform3D(-0.8660254, -0.5, 8.742278e-08, -0.5, 0.8660254, 0, -7.5710346e-08, -4.371139e-08, -1, 4.8304124, 1.483027, 21.868103)
+
+[node name="Torch10" parent="." unique_id=740780442 instance=ExtResource("8_s08gj")]
+transform = Transform3D(-0.8660254, -0.5, 8.742278e-08, -0.5, 0.8660254, 0, -7.5710346e-08, -4.371139e-08, -1, 12.842983, 1.483027, 20.852285)
+
+[node name="Torch11" parent="." unique_id=915932244 instance=ExtResource("8_s08gj")]
+transform = Transform3D(-3.7855173e-08, -2.1855694e-08, -1, -0.5, 0.8660254, 0, 0.8660254, 0.5, -4.371139e-08, 9.204493, 1.483027, 17.158552)
+
+[node name="Torch12" parent="." unique_id=753717563 instance=ExtResource("8_s08gj")]
+transform = Transform3D(1.1356552e-07, 6.556708e-08, 1, -0.5, 0.8660254, 0, -0.8660254, -0.5, 1.3113416e-07, 7.3966465, 1.483027, 24.818695)
+
+[node name="Torch13" parent="." unique_id=920377214 instance=ExtResource("8_s08gj")]
+transform = Transform3D(1.1356552e-07, 6.556708e-08, 1, -0.5, 0.8660254, 0, -0.8660254, -0.5, 1.3113416e-07, 10.013793, 1.483027, 32.826817)
+
+[node name="Torch14" parent="." unique_id=1095167582 instance=ExtResource("8_s08gj")]
+transform = Transform3D(1.1356552e-07, 6.556708e-08, 1, -0.5, 0.8660254, 0, -0.8660254, -0.5, 1.3113416e-07, 10.418161, 1.483027, 38.837082)
+
+[node name="Torch15" parent="." unique_id=774780541 instance=ExtResource("8_s08gj")]
+transform = Transform3D(-0.8660254, -0.5, 8.742277e-08, -0.5, 0.8660254, 0, -7.5710346e-08, -4.3711385e-08, -1, 13.820255, 1.483027, 35.249756)
