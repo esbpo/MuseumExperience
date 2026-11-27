@@ -1,6 +1,6 @@
 extends RigidBody3D
 class_name ThrowableObject
-var speed_tresh: int
+var speed_tresh: float
 var despawn_timer: Timer
 var icon
 var object_name

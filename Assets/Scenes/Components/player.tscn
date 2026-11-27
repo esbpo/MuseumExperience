@@ -9,6 +9,8 @@
 height = 1.8
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_6pqxs"]
+lightmap_size_hint = Vector2i(17, 13)
+add_uv2 = true
 height = 1.8
 
 [node name="Player" type="CharacterBody3D" unique_id=740230122]
