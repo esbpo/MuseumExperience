@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dbl7ximkqpgbh"]
+
+[ext_resource type="Script" uid="uid://dygv86xp55s3p" path="res://Assets/Scripts/UI/inventory.gd" id="1_ylihq"]
+
+[node name="Inventory" type="MarginContainer" unique_id=1853530417]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.5
+offset_top = -63.0
+offset_right = 20.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+script = ExtResource("1_ylihq")
+
+[node name="InventoryRow" type="HBoxContainer" parent="." unique_id=1741879561]
+layout_mode = 2

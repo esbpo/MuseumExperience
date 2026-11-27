@@ -1,0 +1,19 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://cca7qfxpsge04"]
+
+[ext_resource type="AudioStream" uid="uid://c5ag8fj36a847" path="res://Assets/Resources/Sounds/dripping_water1.mp3" id="1_su5u5"]
+[ext_resource type="AudioStream" uid="uid://tgf5yavku13d" path="res://Assets/Resources/Sounds/dripping_water2.mp3" id="2_i8xah"]
+[ext_resource type="AudioStream" uid="uid://daute2gahwg6b" path="res://Assets/Resources/Sounds/dripping_water3.mp3" id="3_dv24b"]
+[ext_resource type="AudioStream" uid="uid://cgaxan35rut5k" path="res://Assets/Resources/Sounds/dripping_water4.mp3" id="4_ujrr4"]
+[ext_resource type="AudioStream" uid="uid://bti3ldooyfp0k" path="res://Assets/Resources/Sounds/dripping_water5.mp3" id="5_i8xah"]
+[ext_resource type="AudioStream" uid="uid://bef3sl2rixama" path="res://Assets/Resources/Sounds/dripping_water6.mp3" id="6_dv24b"]
+
+[resource]
+random_pitch = 1.122462
+random_volume_offset_db = 2.0
+streams_count = 6
+stream_0/stream = ExtResource("1_su5u5")
+stream_1/stream = ExtResource("2_i8xah")
+stream_2/stream = ExtResource("3_dv24b")
+stream_3/stream = ExtResource("4_ujrr4")
+stream_4/stream = ExtResource("5_i8xah")
+stream_5/stream = ExtResource("6_dv24b")

@@ -6,26 +6,31 @@ var right_wheel: Node3D
 var screen_label: Label3D
 
 # Constants
-var speed: float = 1
+const speed: float = 1
 var path_points: PackedVector3Array
-var current_point: int = 0
 
 # Variable parts
+var current_point: int = 0
 var target_coordinate: Vector3
 var wheel_rotation_weight: float = 0
 var moving: bool = true
+var can_move: bool = true
 
 # External refs
 var path: Path3D
 var player: CharacterBody3D
 
+# Anger level
+var anger: int = 0
+var last_collision: ThrowableObject
+
 func _ready() -> void:
 	left_wheel = $Wheel2
 	right_wheel = $Wheel
-	screen_label = $ButlerHead/Screen/ButlerScreenLabel
+	screen_label = $Screen/ButlerScreenLabel
 	path = $"/root/StartArea/ButlerPath"
 	player = $"../Player"
-	
+	SetExpression(anger)
 	path_points = path.curve.get_baked_points()
 	for i in range(len(path_points)):
 		path_points[i] += path.global_position
@@ -71,25 +76,25 @@ func SetExpression(e: int) -> void:
 	var text: String
 	match e:
 		0:
-			text = ":|"
+			text = ":D"
 		1:
 			text = ":)"
 		2:
-			text = ":D"
+			text = ":|"
 		3:
-			text = "Follow"
-		4:
-			text = "Hello"
-		5:
 			text = ":("
-		6:
+		4:
 			text = ">:("
-		7:
+		5:
 			text = ">:O"
-		8:
+		6:
 			text = "Stop"
-		9:
+		7:
 			text = "STOP"
+		8:
+			text = "Hello"
+		9:
+			text = "Follow"
 	screen_label.text = text
 
 ## Moves to a point on the path, depending on the provided flag. [br]
@@ -116,7 +121,35 @@ func MoveToPoint(flag: StringName) -> void:
 ## Start the butler moving
 func StartMoving() -> void:
 	moving = true
+	can_move = false
+	MoveToPoint("Current")
 
 ## Stop the butler moving
 func StopMoving() -> void:
 	moving = false
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	if body is ThrowableObject and anger <= 7 and body != last_collision:
+		last_collision = body
+		if anger <= 6:
+			anger += 1
+		SetExpression(anger)
+		if anger == 7:
+			AttackPlayer()
+		
+func AttackPlayer() -> void:
+	print("Death 8")
+
+func callback() -> void:
+	if can_move:
+		StartMoving()
+		
+func GetInfo() -> Dictionary:
+	var dict: Dictionary = {"current_point": current_point, "target_coordinate": target_coordinate, "anger": anger}
+	return dict
+
+func SetInfo(dict: Dictionary) -> void:
+	current_point = dict["current_point"]
+	target_coordinate = dict["target_coordinate"]
+	anger = dict["anger"]
+	
