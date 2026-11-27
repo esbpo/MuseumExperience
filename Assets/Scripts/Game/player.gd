@@ -15,6 +15,7 @@ const JUMP_VELOCITY = 4.5
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	process_mode = Node.PROCESS_MODE_PAUSABLE
 
 func _physics_process(delta: float) -> void:
 	
@@ -49,3 +50,7 @@ func _unhandled_input(event):
 		player_camera_pivot.rotate_y(-event.relative.x * SENSITIViTY)
 		player_camera.rotate_x(-event.relative.y * SENSITIViTY)
 		player_camera.rotation.x = clamp(player_camera.rotation.x, deg_to_rad(-90), deg_to_rad(90))
+		
+func _process(delta):
+	if Input.is_action_just_pressed("ui_cancel"):
+		get_tree().quit()
