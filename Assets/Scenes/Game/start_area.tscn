@@ -229,5 +229,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.153609, 0.100000024, 39.9
 [node name="ButlerStopArea9" parent="." unique_id=1186315467 instance=ExtResource("6_1tyno")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.442167, 0.099999666, 39.91355)
 
-[node name="DrippingNode3D" parent="." unique_id=1886539456 instance=ExtResource("9_yyqdm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 50, 25)
+[node name="DrippingAudioStreamPlayer3D" parent="." unique_id=1886539456 instance=ExtResource("9_yyqdm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.69034, 2.8325872, 10.9976845)
+
+[node name="DrippingAudioStreamPlayer3D2" parent="." unique_id=1055064419 instance=ExtResource("9_yyqdm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.978191, 4.637903, 0)
+
+[node name="DrippingAudioStreamPlayer3D3" parent="." unique_id=400782889 instance=ExtResource("9_yyqdm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.353065, 5.123726, 28.366776)
+
+[node name="DrippingAudioStreamPlayer3D4" parent="." unique_id=517370586 instance=ExtResource("9_yyqdm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.242325, 4.2995443, 32.774456)
