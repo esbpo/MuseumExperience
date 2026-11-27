@@ -1,15 +1,20 @@
 [gd_scene format=3 uid="uid://vun30q81slre"]
 
 [ext_resource type="PackedScene" uid="uid://dqjie244vm10f" path="res://Assets/Scenes/Components/player.tscn" id="1_cmfxs"]
+[ext_resource type="Script" uid="uid://bkfk1gv5lfosm" path="res://Assets/Scripts/Game/death_3.gd" id="1_qc00m"]
 [ext_resource type="LightmapGIData" uid="uid://dh4aswulreqb3" path="res://_Internal/death_3.lmbake" id="1_xlqd3"]
 [ext_resource type="Material" uid="uid://dad7voqnlrcfw" path="res://Assets/Resources/Materials/material_rusty_surface.tres" id="2_uraxl"]
+[ext_resource type="Material" uid="uid://bob1p4knw1psp" path="res://Assets/Resources/Materials/material_floor.tres" id="3_fashp"]
+[ext_resource type="Material" uid="uid://dl7dw3rmapdns" path="res://Assets/Resources/Materials/material_wall.tres" id="4_2vkra"]
 [ext_resource type="PackedScene" uid="uid://d3gb3r1nn3c85" path="res://Assets/Scenes/Components/torch.tscn" id="4_fm5i8"]
+[ext_resource type="PackedScene" uid="uid://cbq3nn5tt6gln" path="res://Assets/Resources/Meshes/finished_snake_animation.glb" id="7_2vkra"]
 
 [sub_resource type="Environment" id="Environment_epa72"]
 fog_enabled = true
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_6cw5p"]
 lightmap_size_hint = Vector2i(60, 60)
+material = ExtResource("3_fashp")
 add_uv2 = true
 uv2_padding = 10.0
 size = Vector2(10, 10)
@@ -56,6 +61,7 @@ data = PackedVector3Array(-5, 2.5, 0.25, 5, 2.5, 0.25, -5, -2.5, 0.25, 5, 2.5, 0
 
 [sub_resource type="BoxMesh" id="BoxMesh_8nir0"]
 lightmap_size_hint = Vector2i(130, 90)
+material = ExtResource("3_fashp")
 add_uv2 = true
 uv2_padding = 10.0
 size = Vector3(11, 0.5, 11)
@@ -64,6 +70,7 @@ size = Vector3(11, 0.5, 11)
 data = PackedVector3Array(-5.5, 0.25, 5.5, 5.5, 0.25, 5.5, -5.5, -0.25, 5.5, 5.5, 0.25, 5.5, 5.5, -0.25, 5.5, -5.5, -0.25, 5.5, 5.5, 0.25, -5.5, -5.5, 0.25, -5.5, 5.5, -0.25, -5.5, -5.5, 0.25, -5.5, -5.5, -0.25, -5.5, 5.5, -0.25, -5.5, 5.5, 0.25, 5.5, 5.5, 0.25, -5.5, 5.5, -0.25, 5.5, 5.5, 0.25, -5.5, 5.5, -0.25, -5.5, 5.5, -0.25, 5.5, -5.5, 0.25, -5.5, -5.5, 0.25, 5.5, -5.5, -0.25, -5.5, -5.5, 0.25, 5.5, -5.5, -0.25, 5.5, -5.5, -0.25, -5.5, 5.5, 0.25, 5.5, -5.5, 0.25, 5.5, 5.5, 0.25, -5.5, -5.5, 0.25, 5.5, -5.5, 0.25, -5.5, 5.5, 0.25, -5.5, -5.5, -0.25, 5.5, 5.5, -0.25, 5.5, -5.5, -0.25, -5.5, 5.5, -0.25, 5.5, 5.5, -0.25, -5.5, -5.5, -0.25, -5.5)
 
 [node name="Death3" type="Node3D" unique_id=1964017330]
+script = ExtResource("1_qc00m")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=922718007]
 environment = SubResource("Environment_epa72")
@@ -90,6 +97,7 @@ shape = SubResource("ConcavePolygonShape3D_cmfxs")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 2.5, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Wall_x+" unique_id=1924874212]
+material_override = ExtResource("4_2vkra")
 mesh = SubResource("BoxMesh_6cw5p")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_x+" unique_id=1956508252]
@@ -99,6 +107,7 @@ shape = SubResource("ConcavePolygonShape3D_uraxl")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 5.25)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Wall_z+" unique_id=2079205177]
+material_override = ExtResource("4_2vkra")
 mesh = SubResource("BoxMesh_6pqxs")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_z+" unique_id=536991791]
@@ -108,6 +117,7 @@ shape = SubResource("ConcavePolygonShape3D_xlqd3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 2.5, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Wall_x-" unique_id=1029348480]
+material_override = ExtResource("4_2vkra")
 mesh = SubResource("BoxMesh_2uckb")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_x-" unique_id=776184275]
@@ -117,6 +127,7 @@ shape = SubResource("ConcavePolygonShape3D_fm5i8")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -5.25)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Wall_z-" unique_id=1988179869]
+material_override = ExtResource("4_2vkra")
 mesh = SubResource("BoxMesh_0511e")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_z-" unique_id=77945006]
@@ -136,3 +147,6 @@ transform = Transform3D(1, 0, 0, 0, 0.83022565, -0.5574274, 0, 0.5574274, 0.8302
 
 [node name="Torch2" parent="." unique_id=99373607 instance=ExtResource("4_fm5i8")]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0.43593025, 2.2346838, 4.938464)
+
+[node name="finished_snake_animation" parent="." unique_id=1038625901 instance=ExtResource("7_2vkra")]
+visible = false
