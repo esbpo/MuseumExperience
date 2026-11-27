@@ -13,6 +13,8 @@ const WALK_SPEED = 2.0
 const SENSITIViTY = 0.003
 const JUMP_VELOCITY = 4.5
 
+var max_look_angle: float = 90
+
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
@@ -68,4 +70,4 @@ func _unhandled_input(event):
 	if event is InputEventMouseMotion:
 		player_camera_pivot.rotate_y(-event.relative.x * SENSITIViTY)
 		player_camera.rotate_x(-event.relative.y * SENSITIViTY)
-		player_camera.rotation.x = clamp(player_camera.rotation.x, deg_to_rad(-90), deg_to_rad(90))
+		player_camera.rotation.x = clamp(player_camera.rotation.x, deg_to_rad(-max_look_angle), deg_to_rad(max_look_angle))
