@@ -1,16 +1,30 @@
 [gd_scene format=3 uid="uid://bnmnln63csadb"]
 
-[ext_resource type="Material" uid="uid://dl7dw3rmapdns" path="res://Assets/Resources/Materials/material_wall.tres" id="1_e5www"]
-[ext_resource type="Material" uid="uid://bob1p4knw1psp" path="res://Assets/Resources/Materials/material_floor.tres" id="2_voejd"]
-[ext_resource type="Material" uid="uid://bk8o4t4htc83k" path="res://Assets/Resources/Materials/material_bridge.tres" id="3_vhiyv"]
+[ext_resource type="LightmapGIData" uid="uid://cv5r8gfiui38w" path="res://_Internal/start_area.lmbake" id="1_7ivgu"]
+[ext_resource type="PackedScene" uid="uid://bnausqfwho1er" path="res://Assets/Scenes/Components/main_map.scn" id="2_mgl07"]
 [ext_resource type="PackedScene" uid="uid://do05m1j545a82" path="res://Assets/Scenes/Components/butler_npc.tscn" id="4_vhiyv"]
 [ext_resource type="PackedScene" uid="uid://dqjie244vm10f" path="res://Assets/Scenes/Components/player.tscn" id="5_k0fpo"]
 [ext_resource type="PackedScene" uid="uid://cd5gtl6wqb06w" path="res://Assets/Scenes/Components/butler_stop_area.tscn" id="6_1tyno"]
-[ext_resource type="PackedScene" uid="uid://lndrn6b7jaol" path="res://Assets/Scenes/Components/exhibition.tscn" id="7_s08gj"]
+[ext_resource type="PackedScene" uid="uid://d3h5skvj8rxca" path="res://Assets/Scenes/Components/exhibition.tscn" id="7_s08gj"]
+[ext_resource type="PackedScene" uid="uid://d3gb3r1nn3c85" path="res://Assets/Scenes/Components/torch.tscn" id="8_s08gj"]
+[ext_resource type="Texture2D" uid="uid://cml5d23xcrhc4" path="res://Assets/Resources/Textures/1.jpg" id="8_tviqx"]
 [ext_resource type="PackedScene" uid="uid://dxynpxoe8t4f0" path="res://Assets/Scenes/Game/death_1.tscn" id="8_yyqdm"]
 [ext_resource type="PackedScene" uid="uid://sll36jkmhhkr" path="res://Assets/Scenes/Components/dripping.tscn" id="9_yyqdm"]
+[ext_resource type="PackedScene" uid="uid://bqxqvhu5mc8mx" path="res://Assets/Scenes/Game/death_2.tscn" id="91_yyqdm"]
+[ext_resource type="Texture2D" uid="uid://bsctj40d53gtm" path="res://Assets/Resources/Textures/2.jpg" id="10_7ivgu"]
+[ext_resource type="PackedScene" uid="uid://vun30q81slre" path="res://Assets/Scenes/Game/death_3.tscn" id="12_eqile"]
+[ext_resource type="Texture2D" uid="uid://dx8vucerkdguy" path="res://Assets/Resources/Textures/3.jpg" id="13_43o3y"]
 
 [sub_resource type="Environment" id="Environment_epa72"]
+background_energy_multiplier = 0.5
+ambient_light_energy = 0.0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.72946596, 0.6718749, 0.6445814, 1)
+fog_density = 1.0
+fog_depth_begin = 0.0
+fog_depth_end = 20.0
+volumetric_fog_enabled = true
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_epa72"]
 
@@ -159,13 +173,50 @@ _data = {
 }
 point_count = 33
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_o446t"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_xdo38"]
+noise = SubResource("FastNoiseLite_o446t")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_yyqdm"]
+noise = SubResource("FastNoiseLite_o446t")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n5eui"]
+transparency = 1
+depth_draw_mode = 1
+albedo_color = Color(0, 0.1591036, 0.42640552, 0.58431375)
+roughness = 0.0
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_xdo38")
+subsurf_scatter_enabled = true
+subsurf_scatter_strength = 1.0
+refraction_enabled = true
+refraction_texture = SubResource("NoiseTexture2D_yyqdm")
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_epa72"]
+lightmap_size_hint = Vector2i(604, 430)
+add_uv2 = true
+size = Vector3(55.666306, 10.28418, 64.33864)
+
 [node name="StartArea" type="Node3D" unique_id=277110915]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=679154369]
 environment = SubResource("Environment_epa72")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=784158054]
-transform = Transform3D(1, 0, 0, 0, -2.9802322e-08, 1.0000001, 0, -1.0000001, -2.9802322e-08, 0, 6.7601476, 0)
+transform = Transform3D(1, 0, 0, 0, 1.5298e-07, 1, 0, -1, 1.5298e-07, 0, 3.3829205, 1.7794077)
+light_color = Color(0.38321832, 0.38321835, 0.38321832, 1)
+shadow_enabled = true
+
+[node name="LightmapGI" type="LightmapGI" parent="." unique_id=568433080]
+interior = true
+light_data = ExtResource("1_7ivgu")
 
 [node name="WorldFloor" type="StaticBody3D" parent="." unique_id=1693754036]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -70.76097, 0)
@@ -173,16 +224,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -70.76097, 0)
 [node name="FloorCollider" type="CollisionShape3D" parent="WorldFloor" unique_id=656047377]
 shape = SubResource("WorldBoundaryShape3D_epa72")
 
-[node name="WorldGrid" type="GridMap" parent="." unique_id=1463183125]
-mesh_library = SubResource("MeshLibrary_epa72")
-cell_size = Vector3(1, 1, 1)
-cell_center_x = false
-cell_center_y = false
-cell_center_z = false
-data = {
-"cells": PackedInt32Array(65534, 65534, 1, 0, 65534, 1, 2, 65534, 1, 2, 0, 1, 0, 0, 1, 65534, 0, 1, 65534, 2, 1, 0, 2, 1, 2, 2, 1, 0, 4, 1, 65534, 4, 1, 2, 4, 1, 131075, 4, 1441792, 131075, 2, 1441792, 131075, 0, 1441792, 131075, 65534, 1441792, 131074, 65533, 655360, 131072, 65533, 655360, 196606, 65533, 655360, 196605, 65534, 1048576, 196605, 0, 1048576, 196605, 2, 1048576, 196605, 4, 1048576, 196606, 5, 0, 131074, 5, 0, 0, 6, 1, 65534, 6, 1, 2, 6, 1, 65532, 6, 1, 65532, 8, 1, 65534, 8, 1, 0, 8, 1, 2, 8, 1, 65530, 6, 1, 65530, 8, 1, 65530, 10, 1048579, 65530, 12, 1048579, 65530, 14, 1, 65532, 14, 1, 65532, 16, 1, 65530, 16, 1, 65528, 14, 1, 65528, 16, 1, 65528, 18, 1, 65530, 18, 1, 65532, 18, 1, 65530, 20, 1, 65530, 22, 1, 65532, 22, 1, 65532, 24, 1, 65534, 24, 1, 0, 24, 1, 0, 22, 1, 0, 20, 1, 2, 20, 3, 4, 20, 3, 6, 20, 1, 6, 22, 1, 6, 24, 1, 8, 24, 1, 10, 24, 1, 10, 22, 1, 8, 22, 1, 8, 20, 1, 10, 20, 1, 10, 18, 1, 8, 18, 1, 6, 18, 1, 12, 18, 1, 12, 20, 1, 12, 22, 1, 12, 24, 1, 12, 26, 1441795, 12, 28, 1441795, 12, 30, 1441795, 12, 32, 1441795, 11, 34, 1441793, 13, 34, 1441793, 13, 36, 1441793, 11, 36, 1441793, 9, 36, 1441793, 9, 38, 1441793, 11, 38, 1441793, 7, 38, 655363, 5, 38, 655361, 3, 36, 655361, 3, 38, 655361, 1, 38, 655361, 3, 40, 655361, 1, 40, 655361, 1, 36, 655361, 65535, 40, 524289, 65535, 38, 524289, 65535, 36, 524289, 2, 34, 1179651, 2, 32, 1179651, 2, 30, 1310721, 2, 28, 1310721, 0, 28, 1310721, 0, 30, 1310721, 65534, 30, 1310721, 65534, 28, 1310721, 65532, 28, 1310721, 65532, 30, 1310721, 65532, 32, 1310721, 65530, 32, 1310721, 65530, 30, 1310721, 65530, 28, 1310721, 65531, 34, 1179651, 65531, 36, 1179651, 65532, 38, 1310721, 65530, 38, 1310721, 65530, 40, 1310721, 65532, 40, 1310721, 65528, 40, 1310721, 65528, 38, 1310721, 65526, 38, 1310721, 65526, 40, 1310721, 65526, 42, 1310721, 65528, 42, 1310721, 65530, 42, 1310721, 65532, 42, 1310721, 65524, 40, 524291, 65522, 40, 524291, 65520, 40, 524291, 65518, 42, 131073, 65518, 40, 131073, 65518, 38, 131073, 65518, 36, 131073, 65516, 36, 131073, 65516, 38, 131073, 65516, 40, 131073, 65516, 42, 131073, 65514, 42, 131073, 65514, 40, 131073, 65514, 38, 131073, 65514, 36, 131073, 65512, 36, 131073, 65512, 38, 131073, 65512, 40, 131073, 65512, 42, 131073, 65518, 44, 131073, 65516, 44, 131073, 65514, 44, 131073, 65512, 44, 131073, 196604, 13, 131072, 196600, 13, 131072, 196604, 9, 131072, 196606, 9, 131072, 131072, 9, 131072, 131074, 9, 131072, 131075, 8, 1179648, 131075, 6, 1179648, 196604, 5, 524288, 196602, 5, 524288, 196601, 6, 1310720, 196601, 8, 1310720, 196599, 14, 1310720, 196599, 16, 1310720, 196599, 18, 1310720, 196600, 19, 131072, 196604, 19, 131072, 196605, 14, 1179648, 196605, 16, 1179648, 196605, 18, 1179648, 196603, 20, 1179648, 196601, 20, 1179648, 196601, 22, 1179648, 196605, 22, 1179648, 196603, 24, 1179648, 196607, 22, 1179648, 196607, 20, 1179648, 131073, 22, 1179648, 131073, 24, 1179648, 131072, 25, 524288, 196606, 25, 524288, 196604, 25, 524288, 196604, 21, 524288, 196602, 23, 524288, 131072, 19, 524288, 131078, 17, 524288, 131080, 17, 524288, 131082, 17, 524288, 131084, 17, 524288, 131085, 18, 1310720, 131085, 20, 1310720, 131085, 22, 1310720, 131085, 24, 1310720, 131082, 25, 131072, 131080, 25, 131072, 131078, 25, 131072, 131077, 24, 1179648, 131077, 22, 1179648, 131077, 18, 1179648, 131086, 34, 1179648, 131086, 36, 1179648, 131082, 34, 1310720, 131081, 35, 131072, 131080, 36, 1179648, 131081, 39, 524288, 131083, 39, 524288, 131084, 38, 1310720, 131085, 37, 131072, 131077, 37, 131072, 131077, 39, 131072, 131076, 40, 1179648, 131076, 36, 1179648, 196606, 36, 1310720, 196606, 38, 1310720, 196606, 40, 1310720, 196607, 41, 131072, 131073, 41, 131072, 131075, 41, 131072, 131072, 31, 131072, 196606, 31, 131072, 196605, 32, 1179648, 131075, 30, 1179648, 131075, 28, 1179648, 131074, 27, 524288, 131072, 27, 524288, 196606, 27, 524288, 196604, 27, 524288, 196602, 27, 524288, 196601, 28, 1310720, 196601, 30, 1310720, 196601, 32, 1310720, 196597, 38, 1310720, 196605, 38, 1179648, 196605, 40, 1179648, 196605, 42, 1179648, 196604, 43, 524288, 196602, 43, 524288, 196600, 43, 524288, 196598, 43, 524288, 196597, 42, 1310720, 196583, 36, 1310720, 196584, 35, 131072, 196586, 35, 131072, 196588, 35, 131072, 196590, 35, 131072, 196591, 36, 1179648, 196591, 38, 1179648, 196591, 42, 1179648, 196591, 44, 1179648, 196590, 45, 524288, 196588, 45, 524288, 196586, 45, 524288, 196584, 45, 524288, 196583, 44, 1310720, 196583, 42, 1310720, 196583, 40, 1310720, 196583, 38, 1310720, 196606, 23, 131072, 131086, 33, 131072, 131082, 33, 131072, 131076, 35, 131072, 131072, 35, 131072, 196606, 35, 131072, 196605, 34, 1048576, 196605, 36, 1048576, 196601, 33, 0, 196605, 33, 0, 196597, 37, 524288, 196599, 37, 524288, 196601, 37, 524288, 196605, 37, 524288, 196606, 34, 1310720, 196606, 32, 1310720, 131077, 36, 1310720)
-}
-metadata/_editor_floor_ = Vector3(0, 2, 0)
+[node name="WorldGrid" parent="." unique_id=412852721 instance=ExtResource("2_mgl07")]
 
 [node name="ButlerPath" type="Path3D" parent="." unique_id=887012430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052, 0.45, 4.994)
@@ -207,6 +249,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0
 [node name="Exhibition" parent="." unique_id=432974244 instance=ExtResource("7_s08gj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8750005, 1.4825395, 7.0467205)
 packed_scene = ExtResource("8_yyqdm")
+image = ExtResource("8_tviqx")
 
 [node name="ButlerStopArea3" parent="." unique_id=1589703079 instance=ExtResource("6_1tyno")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2429744, 0.099999905, 20.006264)
@@ -240,3 +283,62 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.353065, 5.123726, 28.366776
 
 [node name="DrippingAudioStreamPlayer3D4" parent="." unique_id=517370586 instance=ExtResource("9_yyqdm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.242325, 4.2995443, 32.774456)
+[node name="Water" type="MeshInstance3D" parent="." unique_id=1347778066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3084793, -5.0924335, 20.428448)
+material_override = SubResource("StandardMaterial3D_n5eui")
+mesh = SubResource("BoxMesh_epa72")
+
+[node name="Torch" parent="." unique_id=1136608150 instance=ExtResource("8_s08gj")]
+transform = Transform3D(0.8660254, -0.5, 0, 0.5, 0.8660254, 0, 0, 0, 1, 2.8284006, 1.483027, 1.0508125)
+
+[node name="Torch2" parent="." unique_id=219461472 instance=ExtResource("8_s08gj")]
+transform = Transform3D(0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0, 1, -2.826029, 1.483027, 1.0508125)
+
+[node name="Torch3" parent="." unique_id=1455935824 instance=ExtResource("8_s08gj")]
+transform = Transform3D(-3.7855173e-08, -2.1855694e-08, 1, -0.5, 0.8660254, 0, -0.8660254, -0.5, -4.371139e-08, 1.3344238, 1.483027, 8.836459)
+
+[node name="Torch4" parent="." unique_id=472540748 instance=ExtResource("8_s08gj")]
+transform = Transform3D(-3.7855173e-08, -2.1855694e-08, 1, -0.5, 0.8660254, 0, -0.8660254, -0.5, -4.371139e-08, -4.53889, 1.483027, 8.836459)
+
+[node name="Torch5" parent="." unique_id=998100632 instance=ExtResource("8_s08gj")]
+transform = Transform3D(-0.8660254, -0.5, -8.742278e-08, -0.5, 0.8660254, 0, 7.5710346e-08, 4.371139e-08, -1, -3.187202, 1.483027, 15.777063)
+
+[node name="Torch6" parent="." unique_id=1749068976 instance=ExtResource("8_s08gj")]
+transform = Transform3D(0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0, 1, -8.843273, 1.483027, 15.777063)
+
+[node name="Torch7" parent="." unique_id=1070943331 instance=ExtResource("8_s08gj")]
+transform = Transform3D(-1.4901161e-08, 5.9604645e-08, 1, -0.5, 0.8660254, 0, -0.86602545, -0.50000006, 2.9802322e-08, -5.779331, 1.483027, 22.829206)
+
+[node name="Torch8" parent="." unique_id=713743185 instance=ExtResource("8_s08gj")]
+transform = Transform3D(0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0, 1, -0.8418423, 1.483027, 21.868103)
+
+[node name="Torch9" parent="." unique_id=1108554237 instance=ExtResource("8_s08gj")]
+transform = Transform3D(-0.8660254, -0.5, 8.742278e-08, -0.5, 0.8660254, 0, -7.5710346e-08, -4.371139e-08, -1, 4.8304124, 1.483027, 21.868103)
+
+[node name="Torch10" parent="." unique_id=740780442 instance=ExtResource("8_s08gj")]
+transform = Transform3D(-0.8660254, -0.5, 8.742278e-08, -0.5, 0.8660254, 0, -7.5710346e-08, -4.371139e-08, -1, 12.842983, 1.483027, 20.852285)
+
+[node name="Torch11" parent="." unique_id=915932244 instance=ExtResource("8_s08gj")]
+transform = Transform3D(-3.7855173e-08, -2.1855694e-08, -1, -0.5, 0.8660254, 0, 0.8660254, 0.5, -4.371139e-08, 9.204493, 1.483027, 17.158552)
+
+[node name="Torch12" parent="." unique_id=753717563 instance=ExtResource("8_s08gj")]
+transform = Transform3D(1.1356552e-07, 6.556708e-08, 1, -0.5, 0.8660254, 0, -0.8660254, -0.5, 1.3113416e-07, 7.3966465, 1.483027, 24.818695)
+
+[node name="Torch13" parent="." unique_id=920377214 instance=ExtResource("8_s08gj")]
+transform = Transform3D(1.1356552e-07, 6.556708e-08, 1, -0.5, 0.8660254, 0, -0.8660254, -0.5, 1.3113416e-07, 10.013793, 1.483027, 32.826817)
+
+[node name="Torch14" parent="." unique_id=1095167582 instance=ExtResource("8_s08gj")]
+transform = Transform3D(1.1356552e-07, 6.556708e-08, 1, -0.5, 0.8660254, 0, -0.8660254, -0.5, 1.3113416e-07, 10.418161, 1.483027, 38.837082)
+
+[node name="Torch15" parent="." unique_id=774780541 instance=ExtResource("8_s08gj")]
+transform = Transform3D(-0.8660254, -0.5, 8.742277e-08, -0.5, 0.8660254, 0, -7.5710346e-08, -4.3711385e-08, -1, 13.820255, 1.483027, 35.249756)
+
+[node name="Exhibition2" parent="." unique_id=420526784 instance=ExtResource("7_s08gj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.8739996, 1.0695493, 22.803055)
+packed_scene = ExtResource("9_yyqdm")
+image = ExtResource("10_7ivgu")
+
+[node name="Exhibition3" parent="." unique_id=1004366655 instance=ExtResource("7_s08gj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 12.874, 1.315965, 22.782713)
+packed_scene = ExtResource("12_eqile")
+image = ExtResource("13_43o3y")

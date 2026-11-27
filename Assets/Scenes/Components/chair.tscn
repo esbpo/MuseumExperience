@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://ex7ti52eh6qq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_k3f1e"]
+size = Vector3(0.1, 0.4, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6cw5p"]
+size = Vector3(0.1, 0.4, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6pqxs"]
+size = Vector3(0.1, 0.4, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oyixp"]
+size = Vector3(0.1, 0.4, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2uckb"]
+size = Vector3(0.5, 0.03, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0511e"]
+size = Vector3(0.05, 0.7, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0q336"]
+size = Vector3(0.4, 0.03, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8nir0"]
+size = Vector3(0.4, 0.03, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x0bv5"]
+size = Vector3(0.03, 0.275, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xtdh4"]
+size = Vector3(0.03, 0.275, 0.03)
+
+[node name="Node3D" type="Node3D" unique_id=562397479]
+
+[node name="chair_leg_1" type="StaticBody3D" parent="." unique_id=1988982424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.4)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="chair_leg_1" unique_id=304303309]
+mesh = SubResource("BoxMesh_k3f1e")
+
+[node name="chair_leg_2" type="StaticBody3D" parent="." unique_id=562389776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="chair_leg_2" unique_id=2081317089]
+mesh = SubResource("BoxMesh_6cw5p")
+
+[node name="chair_leg_3" type="StaticBody3D" parent="." unique_id=193068842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.2, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="chair_leg_3" unique_id=1257284596]
+mesh = SubResource("BoxMesh_6pqxs")
+
+[node name="chair_leg_4" type="StaticBody3D" parent="." unique_id=648279549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.2, 0.4)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="chair_leg_4" unique_id=125798854]
+mesh = SubResource("BoxMesh_oyixp")
+
+[node name="seat" type="StaticBody3D" parent="." unique_id=1908793453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.415, 0.2)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="seat" unique_id=1835326853]
+mesh = SubResource("BoxMesh_2uckb")
+
+[node name="back" type="StaticBody3D" parent="." unique_id=1510646065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025, 0.75, 0.2)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="back" unique_id=1676537858]
+mesh = SubResource("BoxMesh_0511e")
+
+[node name="arm_rest_left" type="StaticBody3D" parent="." unique_id=950526578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.7, -0.015)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="arm_rest_left" unique_id=591720224]
+mesh = SubResource("BoxMesh_0q336")
+
+[node name="arm_rest_right" type="StaticBody3D" parent="." unique_id=1200659388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.7, 0.415)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="arm_rest_right" unique_id=1436101388]
+mesh = SubResource("BoxMesh_8nir0")
+
+[node name="arm_rest_support_left" type="StaticBody3D" parent="." unique_id=2068943464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.56, -0.015)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="arm_rest_support_left" unique_id=897217263]
+mesh = SubResource("BoxMesh_x0bv5")
+
+[node name="arm_rest_support_right" type="StaticBody3D" parent="." unique_id=1876465101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.551, 0.413)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="arm_rest_support_right" unique_id=1511267282]
+mesh = SubResource("BoxMesh_xtdh4")
