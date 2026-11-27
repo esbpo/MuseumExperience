@@ -6,7 +6,7 @@ var timer_started: bool = false
 func _process(_delta: float) -> void:
 	if !timer_started:
 		var time: float = randf_range(2.0,10.0)
-		print(time)
+		#print(time)
 		$Timer.start(time)
 		timer_started = true
 

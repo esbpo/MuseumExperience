@@ -5,7 +5,7 @@
 [ext_resource type="LightmapGIData" uid="uid://dh4aswulreqb3" path="res://_Internal/death_3.lmbake" id="1_xlqd3"]
 [ext_resource type="Material" uid="uid://dad7voqnlrcfw" path="res://Assets/Resources/Materials/material_rusty_surface.tres" id="2_uraxl"]
 [ext_resource type="Material" uid="uid://bob1p4knw1psp" path="res://Assets/Resources/Materials/material_floor.tres" id="3_fashp"]
-[ext_resource type="PackedScene" uid="uid://d3gb3r1nn3c85" path="res://Assets/Scenes/Components/torch.tscn" id="4_fm5i8"]
+[ext_resource type="PackedScene" uid="uid://7iopgjw3fap0" path="res://Assets/Scenes/Components/torch.tscn" id="4_fm5i8"]
 [ext_resource type="Texture2D" uid="uid://c5tgjqxd0a3po" path="res://Assets/Resources/Textures/wall/damaged_plaster_diff_1k.png" id="5_tdjcq"]
 [ext_resource type="Texture2D" uid="uid://bdws1syipuc2i" path="res://Assets/Resources/Textures/wall/damaged_plaster_nor_gl_1k.png" id="6_piqpq"]
 [ext_resource type="Texture2D" uid="uid://dwd8sa2q8b8ao" path="res://Assets/Resources/Textures/wall/damaged_plaster_rough_1k.png" id="7_fj3hs"]
