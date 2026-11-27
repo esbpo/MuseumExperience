@@ -19,6 +19,7 @@ const JUMP_VELOCITY: float = 4.5
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	process_mode = Node.PROCESS_MODE_PAUSABLE
 	if get_tree().current_scene.name != "StartArea":
 		Inventory.hide()
 	
