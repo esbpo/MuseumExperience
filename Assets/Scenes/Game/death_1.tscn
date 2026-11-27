@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://1u3jhvq8yn34" path="res://Assets/Scripts/Game/interactable_object.gd" id="5_1tihg"]
 [ext_resource type="Script" uid="uid://bvcajrxjtxcre" path="res://Assets/Scripts/Game/give_heart_attack.gd" id="5_mncfe"]
 [ext_resource type="StyleBox" uid="uid://0qfwwp2586be" path="res://Assets/Resources/Styles/style_damage_tick.tres" id="7_32tqj"]
+[ext_resource type="PackedScene" uid="uid://0m4l2ew3ppsw" path="res://Assets/Scenes/Components/opera_player.tscn" id="9_c4g1f"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xdo38"]
 
@@ -280,3 +281,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = ExtResource("7_32tqj")
+
+[node name="OperaPlayer" parent="." unique_id=2119189370 instance=ExtResource("9_c4g1f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4386895, -4.0062923)
+track = 1

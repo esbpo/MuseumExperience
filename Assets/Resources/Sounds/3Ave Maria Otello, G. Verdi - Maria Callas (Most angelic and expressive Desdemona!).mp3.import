@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://4qaqn2ja8qvu"
+path="res://.godot/imported/3Ave Maria Otello, G. Verdi - Maria Callas (Most angelic and expressive Desdemona!).mp3-83e18c3c525fc6e728bece854f6f89a6.mp3str"
+
+[deps]
+
+source_file="res://Assets/Resources/Sounds/3Ave Maria Otello, G. Verdi - Maria Callas (Most angelic and expressive Desdemona!).mp3"
+dest_files=["res://.godot/imported/3Ave Maria Otello, G. Verdi - Maria Callas (Most angelic and expressive Desdemona!).mp3-83e18c3c525fc6e728bece854f6f89a6.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=3.5
+bpm=0.0
+beat_count=0
+bar_beats=4
