@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bqxqvhu5mc8mx"]
 
-[ext_resource type="Script" uid="uid://bsbdg7b7chlmh" path="res://Assets/Scenes/Game/fade_out.gd" id="1_2ghb5"]
+[ext_resource type="Script" uid="uid://bsbdg7b7chlmh" path="res://Assets/Scripts/Game/fade_out.gd" id="1_2ghb5"]
 [ext_resource type="Material" uid="uid://bob1p4knw1psp" path="res://Assets/Resources/Materials/material_floor.tres" id="1_b8rdj"]
 [ext_resource type="Material" uid="uid://dl7dw3rmapdns" path="res://Assets/Resources/Materials/material_wall.tres" id="2_tv1wy"]
 [ext_resource type="PackedScene" uid="uid://cv1a3cyges6hr" path="res://Assets/Scenes/Components/elevator.tscn" id="4_gt8dx"]
