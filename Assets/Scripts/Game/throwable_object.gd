@@ -15,13 +15,13 @@ func create(mesh_name: String, min_speed: float = 0.5, scene: bool = false) -> v
 	speed_tresh = min_speed
 
 	if scene:
-		var mesh: PackedScene = PreloadThrowableobjects.meshes[mesh_name]
+		var mesh: PackedScene = Preload.meshes[mesh_name]
 		var loadedmesh: Node3D = mesh.instantiate()
 		add_child(loadedmesh)
 	else:
 		# Mesh
 		var mesh: MeshInstance3D = MeshInstance3D.new()
-		mesh.mesh = PreloadThrowableobjects.meshes[mesh_name]
+		mesh.mesh = Preload.meshes[mesh_name]
 		add_child(mesh)
 	
 	# CollisionShape
