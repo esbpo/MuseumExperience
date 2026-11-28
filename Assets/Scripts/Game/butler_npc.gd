@@ -24,6 +24,10 @@ var player: CharacterBody3D
 var anger: int = 0
 var last_collision: ThrowableObject
 
+# Voice line
+var current_voice_line: int = 0
+var played_voice_line: bool = false
+
 func _ready() -> void:
 	left_wheel = $Wheel2
 	right_wheel = $Wheel
@@ -35,6 +39,7 @@ func _ready() -> void:
 	for i in range(len(path_points)):
 		path_points[i] += path.global_position
 	target_coordinate = path_points[0]
+	$VoiceTimer.start(2)
 
 func _process(delta: float) -> void:
 	var pos2: Vector2 = Vector2(global_position.x, global_position.z)
@@ -48,6 +53,7 @@ func _process(delta: float) -> void:
 			tar2 = Vector2(player.global_position.x, player.global_position.z)
 			angle = pos2.angle_to_point(tar2)
 			rotation.y = -angle + PI/2
+			play_voice_line()
 	if moving:
 		_rotate_wheels(speed * delta)
 		var movement: Vector3 = Vector3(tar2.x - pos2.x, 0, tar2.y - pos2.y).normalized()
@@ -143,13 +149,25 @@ func AttackPlayer() -> void:
 func callback() -> void:
 	if can_move:
 		StartMoving()
+		played_voice_line = false
 		
 func GetInfo() -> Dictionary:
-	var dict: Dictionary = {"current_point": current_point, "target_coordinate": target_coordinate, "anger": anger}
+	var dict: Dictionary = {"current_point": current_point, "target_coordinate": target_coordinate, "anger": anger, "current_voice_line": current_voice_line}
 	return dict
 
 func SetInfo(dict: Dictionary) -> void:
 	current_point = dict["current_point"]
 	target_coordinate = dict["target_coordinate"]
 	anger = dict["anger"]
-	
+	current_voice_line = dict["current_voice_line"]
+
+func play_voice_line() -> void:
+	if not played_voice_line:
+		$%ButlerVoice.stream = Preload.voice_lines[current_voice_line]
+		$%ButlerVoice.play()
+		current_voice_line += 1
+		played_voice_line = true
+
+
+func _on_voice_timer_timeout() -> void:
+	play_voice_line()
