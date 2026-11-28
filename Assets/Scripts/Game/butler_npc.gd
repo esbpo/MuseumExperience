@@ -27,6 +27,8 @@ var last_collision: ThrowableObject
 # Voice line
 var current_voice_line: int = 0
 var played_voice_line: bool = false
+var _interrupted_voiceline: bool = false
+var _interrupted_timestamp: float = 0.0
 
 func _ready() -> void:
 	left_wheel = $Wheel2
@@ -60,6 +62,9 @@ func _process(delta: float) -> void:
 		movement *= delta * speed
 		global_position += movement
 		rotation.y = -angle + PI/2
+	
+	if _interrupted_voiceline and not $%ButlerVoice.playing:
+		play_interrupted_voiceline()
 
 func _rotate_wheels(s: float):
 	left_wheel.rotate_x(s)
@@ -138,6 +143,7 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is ThrowableObject and anger <= 7 and body != last_collision:
 		last_collision = body
 		if anger <= 6:
+			play_hit()
 			anger += 1
 		SetExpression(anger)
 		if anger == 7:
@@ -168,6 +174,18 @@ func play_voice_line() -> void:
 		current_voice_line += 1
 		played_voice_line = true
 
+func play_hit() -> void:
+	var _play_index: int = clamp(randi_range(anger-1,anger+1),0,len(Preload.butler_hit))
+	if $%ButlerVoice.playing:
+		_interrupted_voiceline = true
+		_interrupted_timestamp = $%ButlerVoice.get_playback_position()
+	$%ButlerVoice.stream = Preload.butler_hit[_play_index]
+	$%ButlerVoice.play()
+
+func play_interrupted_voiceline() -> void:
+	$%ButlerVoice.stream = Preload.voice_lines[current_voice_line-1]
+	$%ButlerVoice.play(_interrupted_timestamp-1)
+	_interrupted_voiceline = false
 
 func _on_voice_timer_timeout() -> void:
 	play_voice_line()
