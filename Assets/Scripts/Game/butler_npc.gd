@@ -150,7 +150,7 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 			AttackPlayer()
 		
 func AttackPlayer() -> void:
-	print("Death 8")
+	play_hit(4)
 
 func callback() -> void:
 	if can_move:
@@ -174,8 +174,9 @@ func play_voice_line() -> void:
 		current_voice_line += 1
 		played_voice_line = true
 
-func play_hit() -> void:
-	var _play_index: int = clamp(randi_range(anger-1,anger+1),0,len(Preload.butler_hit))
+func play_hit(_play_index: int = 3) -> void:
+	if anger < len(Preload.butler_hit)-2:
+		_play_index = clamp(randi_range(anger-1,anger+1),0,len(Preload.butler_hit)-2)
 	if $%ButlerVoice.playing:
 		_interrupted_voiceline = true
 		_interrupted_timestamp = $%ButlerVoice.get_playback_position()
