@@ -7,7 +7,13 @@
 [ext_resource type="PackedScene" uid="uid://cd5gtl6wqb06w" path="res://Assets/Scenes/Components/butler_stop_area.tscn" id="6_1tyno"]
 [ext_resource type="PackedScene" uid="uid://lndrn6b7jaol" path="res://Assets/Scenes/Components/exhibition.tscn" id="7_s08gj"]
 [ext_resource type="PackedScene" uid="uid://7iopgjw3fap0" path="res://Assets/Scenes/Components/torch.tscn" id="8_s08gj"]
+[ext_resource type="Texture2D" uid="uid://cml5d23xcrhc4" path="res://Assets/Resources/Textures/1.jpg" id="8_tviqx"]
 [ext_resource type="PackedScene" uid="uid://dxynpxoe8t4f0" path="res://Assets/Scenes/Game/death_1.tscn" id="8_yyqdm"]
+[ext_resource type="PackedScene" uid="uid://sll36jkmhhkr" path="res://Assets/Scenes/Components/dripping.tscn" id="9_yyqdm"]
+[ext_resource type="Texture2D" uid="uid://bsctj40d53gtm" path="res://Assets/Resources/Textures/2.jpg" id="10_7ivgu"]
+[ext_resource type="PackedScene" uid="uid://bqxqvhu5mc8mx" path="res://Assets/Scenes/Game/death_2.tscn" id="11_43o3y"]
+[ext_resource type="PackedScene" uid="uid://vun30q81slre" path="res://Assets/Scenes/Game/death_3.tscn" id="12_eqile"]
+[ext_resource type="Texture2D" uid="uid://dx8vucerkdguy" path="res://Assets/Resources/Textures/3.jpg" id="13_43o3y"]
 
 [sub_resource type="Environment" id="Environment_epa72"]
 background_energy_multiplier = 0.5
@@ -71,6 +77,7 @@ light_color = Color(0.38321832, 0.38321835, 0.38321832, 1)
 shadow_enabled = true
 
 [node name="LightmapGI" type="LightmapGI" parent="." unique_id=568433080]
+visible = false
 interior = true
 light_data = ExtResource("1_7ivgu")
 
@@ -105,6 +112,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0
 [node name="Exhibition" parent="." unique_id=432974244 instance=ExtResource("7_s08gj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8750005, 1.4825395, 7.0467205)
 packed_scene = ExtResource("8_yyqdm")
+image = ExtResource("8_tviqx")
 
 [node name="ButlerStopArea3" parent="." unique_id=1589703079 instance=ExtResource("6_1tyno")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2429744, 0.099999905, 20.006264)
@@ -126,6 +134,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.153609, 0.100000024, 39.9
 
 [node name="ButlerStopArea9" parent="." unique_id=1186315467 instance=ExtResource("6_1tyno")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.442167, 0.099999666, 39.91355)
+
+[node name="DrippingAudioStreamPlayer3D" parent="." unique_id=1886539456 instance=ExtResource("9_yyqdm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.69034, 2.8325872, 10.9976845)
+
+[node name="DrippingAudioStreamPlayer3D2" parent="." unique_id=1055064419 instance=ExtResource("9_yyqdm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.978191, 4.637903, 0)
+
+[node name="DrippingAudioStreamPlayer3D3" parent="." unique_id=400782889 instance=ExtResource("9_yyqdm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.353065, 5.123726, 28.366776)
+
+[node name="DrippingAudioStreamPlayer3D4" parent="." unique_id=517370586 instance=ExtResource("9_yyqdm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.242325, 4.2995443, 32.774456)
 
 [node name="Water" type="MeshInstance3D" parent="." unique_id=1347778066]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3084793, -5.0924335, 20.428448)
@@ -176,3 +196,13 @@ transform = Transform3D(1.1356552e-07, 6.556708e-08, 1, -0.5, 0.8660254, 0, -0.8
 
 [node name="Torch15" parent="." unique_id=774780541 instance=ExtResource("8_s08gj")]
 transform = Transform3D(-0.8660254, -0.5, 8.742277e-08, -0.5, 0.8660254, 0, -7.5710346e-08, -4.3711385e-08, -1, 13.820255, 1.483027, 35.249756)
+
+[node name="Exhibition2" parent="." unique_id=420526784 instance=ExtResource("7_s08gj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.8739996, 1.0695493, 22.803055)
+packed_scene = ExtResource("11_43o3y")
+image = ExtResource("10_7ivgu")
+
+[node name="Exhibition3" parent="." unique_id=1004366655 instance=ExtResource("7_s08gj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 12.874, 1.315965, 22.782713)
+packed_scene = ExtResource("12_eqile")
+image = ExtResource("13_43o3y")

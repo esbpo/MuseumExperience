@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cr4oyqygcjgxw"
+path="res://.godot/imported/2Tosca - Vissi d'arte (Angela Gheorghiu, The Royal Opera).mp3-c7fb6a2246b22d78370b8c317ed838c1.mp3str"
+
+[deps]
+
+source_file="res://Assets/Resources/Sounds/2Tosca - Vissi d'arte (Angela Gheorghiu, The Royal Opera).mp3"
+dest_files=["res://.godot/imported/2Tosca - Vissi d'arte (Angela Gheorghiu, The Royal Opera).mp3-c7fb6a2246b22d78370b8c317ed838c1.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

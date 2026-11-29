@@ -17,8 +17,11 @@ const JUMP_VELOCITY: float = 4.5
 
 @onready var Inventory = $InventoryCanvasLayer/Inventory
 
+var max_look_angle: float = 90
+
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	process_mode = Node.PROCESS_MODE_PAUSABLE
 	if get_tree().current_scene.name != "StartArea":
 		Inventory.hide()
 	
@@ -91,7 +94,7 @@ func _input(event):
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		player_camera_pivot.rotate_y(-event.relative.x * SENSITIViTY)
 		player_camera.rotate_x(-event.relative.y * SENSITIViTY)
-		player_camera.rotation.x = clamp(player_camera.rotation.x, deg_to_rad(-90), deg_to_rad(90))
+		player_camera.rotation.x = clamp(player_camera.rotation.x, deg_to_rad(-max_look_angle), deg_to_rad(max_look_angle))
 
 func Die(item: String, for_real_for_real: bool = false):
 	if not for_real_for_real:

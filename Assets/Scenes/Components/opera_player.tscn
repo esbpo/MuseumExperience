@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://0m4l2ew3ppsw"]
+
+[ext_resource type="Script" uid="uid://ch8ub3dpcfh5w" path="res://Assets/Scripts/Game/opera_player.gd" id="1_8mggw"]
+
+[node name="OperaPlayer" type="AudioStreamPlayer3D" unique_id=2119189370]
+volume_db = -12.0
+script = ExtResource("1_8mggw")

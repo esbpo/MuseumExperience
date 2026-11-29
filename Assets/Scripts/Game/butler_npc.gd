@@ -24,6 +24,12 @@ var player: CharacterBody3D
 var anger: int = 0
 var last_collision: ThrowableObject
 
+# Voice line
+var current_voice_line: int = 0
+var played_voice_line: bool = false
+var _interrupted_voiceline: bool = false
+var _interrupted_timestamp: float = 0.0
+
 func _ready() -> void:
 	left_wheel = $Wheel2
 	right_wheel = $Wheel
@@ -35,6 +41,7 @@ func _ready() -> void:
 	for i in range(len(path_points)):
 		path_points[i] += path.global_position
 	target_coordinate = path_points[0]
+	$VoiceTimer.start(2)
 
 func _process(delta: float) -> void:
 	var pos2: Vector2 = Vector2(global_position.x, global_position.z)
@@ -48,12 +55,16 @@ func _process(delta: float) -> void:
 			tar2 = Vector2(player.global_position.x, player.global_position.z)
 			angle = pos2.angle_to_point(tar2)
 			rotation.y = -angle + PI/2
+			play_voice_line()
 	if moving:
 		_rotate_wheels(speed * delta)
 		var movement: Vector3 = Vector3(tar2.x - pos2.x, 0, tar2.y - pos2.y).normalized()
 		movement *= delta * speed
 		global_position += movement
 		rotation.y = -angle + PI/2
+	
+	if _interrupted_voiceline and not $%ButlerVoice.playing:
+		play_interrupted_voiceline()
 
 func _rotate_wheels(s: float):
 	left_wheel.rotate_x(s)
@@ -132,24 +143,50 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is ThrowableObject and anger <= 7 and body != last_collision:
 		last_collision = body
 		if anger <= 6:
+			play_hit()
 			anger += 1
 		SetExpression(anger)
 		if anger == 7:
 			AttackPlayer()
 		
 func AttackPlayer() -> void:
-	print("Death 8")
+	play_hit(4)
 
 func callback() -> void:
 	if can_move:
 		StartMoving()
+		played_voice_line = false
 		
 func GetInfo() -> Dictionary:
-	var dict: Dictionary = {"current_point": current_point, "target_coordinate": target_coordinate, "anger": anger}
+	var dict: Dictionary = {"current_point": current_point, "target_coordinate": target_coordinate, "anger": anger, "current_voice_line": current_voice_line}
 	return dict
 
 func SetInfo(dict: Dictionary) -> void:
 	current_point = dict["current_point"]
 	target_coordinate = dict["target_coordinate"]
 	anger = dict["anger"]
-	
+	current_voice_line = dict["current_voice_line"]
+
+func play_voice_line() -> void:
+	if not played_voice_line:
+		$%ButlerVoice.stream = Preload.voice_lines[current_voice_line]
+		$%ButlerVoice.play()
+		current_voice_line += 1
+		played_voice_line = true
+
+func play_hit(_play_index: int = 3) -> void:
+	if anger < len(Preload.butler_hit)-2:
+		_play_index = clamp(randi_range(anger-1,anger+1),0,len(Preload.butler_hit)-2)
+	if $%ButlerVoice.playing:
+		_interrupted_voiceline = true
+		_interrupted_timestamp = $%ButlerVoice.get_playback_position()
+	$%ButlerVoice.stream = Preload.butler_hit[_play_index]
+	$%ButlerVoice.play()
+
+func play_interrupted_voiceline() -> void:
+	$%ButlerVoice.stream = Preload.voice_lines[current_voice_line-1]
+	$%ButlerVoice.play(_interrupted_timestamp-1)
+	_interrupted_voiceline = false
+
+func _on_voice_timer_timeout() -> void:
+	play_voice_line()
