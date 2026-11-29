@@ -15,5 +15,23 @@ var operas: Dictionary = {
 	3: preload("res://Assets/Resources/Sounds/3Ave Maria Otello, G. Verdi - Maria Callas (Most angelic and expressive Desdemona!).mp3")
 }
 
+var butler_hit: Array = [
+	preload("res://Assets/Resources/Sounds/hit1.mp3"),
+	preload("res://Assets/Resources/Sounds/hit4.mp3"),
+	preload("res://Assets/Resources/Sounds/hit2.mp3"),
+	preload("res://Assets/Resources/Sounds/hit3.mp3"),
+	preload("res://Assets/Resources/Sounds/hit5.mp3")
+]
+
+var voice_lines: Array = [
+	preload("res://Assets/Resources/Sounds/intro.mp3"),
+	preload("res://Assets/Resources/Sounds/death1-1.mp3"),
+	preload("res://Assets/Resources/Sounds/death1-2.mp3"),
+	preload("res://Assets/Resources/Sounds/death2-1.mp3"),
+	preload("res://Assets/Resources/Sounds/death2-2.mp3"),
+	preload("res://Assets/Resources/Sounds/death3-1.mp3"),
+	preload("res://Assets/Resources/Sounds/death3-2.mp3")
+]
+
 func _ready() -> void:
 	pass

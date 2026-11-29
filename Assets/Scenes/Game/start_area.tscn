@@ -76,6 +76,7 @@ light_color = Color(0.38321832, 0.38321835, 0.38321832, 1)
 shadow_enabled = true
 
 [node name="LightmapGI" type="LightmapGI" parent="." unique_id=568433080]
+visible = false
 interior = true
 light_data = ExtResource("1_7ivgu")
 
