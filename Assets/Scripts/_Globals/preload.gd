@@ -30,7 +30,8 @@ var voice_lines: Array = [
 	preload("res://Assets/Resources/Sounds/death2-1.mp3"),
 	preload("res://Assets/Resources/Sounds/death2-2.mp3"),
 	preload("res://Assets/Resources/Sounds/death3-1.mp3"),
-	preload("res://Assets/Resources/Sounds/death3-2.mp3")
+	preload("res://Assets/Resources/Sounds/death3-2.mp3"),
+	preload("res://Assets/Resources/Sounds/hit5.mp3")
 ]
 
 func _ready() -> void:

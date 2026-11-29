@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://c5tgjqxd0a3po" path="res://Assets/Resources/Textures/wall/damaged_plaster_diff_1k.png" id="5_tdjcq"]
 [ext_resource type="Texture2D" uid="uid://bdws1syipuc2i" path="res://Assets/Resources/Textures/wall/damaged_plaster_nor_gl_1k.png" id="6_piqpq"]
 [ext_resource type="Texture2D" uid="uid://dwd8sa2q8b8ao" path="res://Assets/Resources/Textures/wall/damaged_plaster_rough_1k.png" id="7_fj3hs"]
+[ext_resource type="PackedScene" uid="uid://0m4l2ew3ppsw" path="res://Assets/Scenes/Components/opera_player.tscn" id="10_piqpq"]
 
 [sub_resource type="Environment" id="Environment_epa72"]
 fog_enabled = true
@@ -4857,3 +4858,7 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 4.5846825, 1.5131687, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="finished_snake_animation" unique_id=1729967241]
 libraries/ = SubResource("AnimationLibrary_0w6v5")
+
+[node name="OperaPlayer" parent="." unique_id=2119189370 instance=ExtResource("10_piqpq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.894, 0)
+track = 3

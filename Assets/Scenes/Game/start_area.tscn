@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dxynpxoe8t4f0" path="res://Assets/Scenes/Game/death_1.tscn" id="8_yyqdm"]
 [ext_resource type="PackedScene" uid="uid://sll36jkmhhkr" path="res://Assets/Scenes/Components/dripping.tscn" id="9_yyqdm"]
 [ext_resource type="Texture2D" uid="uid://bsctj40d53gtm" path="res://Assets/Resources/Textures/2.jpg" id="10_7ivgu"]
+[ext_resource type="PackedScene" uid="uid://bqxqvhu5mc8mx" path="res://Assets/Scenes/Game/death_2.tscn" id="11_43o3y"]
 [ext_resource type="PackedScene" uid="uid://vun30q81slre" path="res://Assets/Scenes/Game/death_3.tscn" id="12_eqile"]
 [ext_resource type="Texture2D" uid="uid://dx8vucerkdguy" path="res://Assets/Resources/Textures/3.jpg" id="13_43o3y"]
 
@@ -198,7 +199,7 @@ transform = Transform3D(-0.8660254, -0.5, 8.742277e-08, -0.5, 0.8660254, 0, -7.5
 
 [node name="Exhibition2" parent="." unique_id=420526784 instance=ExtResource("7_s08gj")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.8739996, 1.0695493, 22.803055)
-packed_scene = ExtResource("9_yyqdm")
+packed_scene = ExtResource("11_43o3y")
 image = ExtResource("10_7ivgu")
 
 [node name="Exhibition3" parent="." unique_id=1004366655 instance=ExtResource("7_s08gj")]
